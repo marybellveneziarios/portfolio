@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marybell's Coding Journey</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        transition: all 1.2s ease-in-out; /* Extra slow and smooth */
+        /* Start with a soft Lavender background */
+        background-color: #f3e5f5; 
+        color: #4a148c; /* Deep purple text for contrast */
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* --- THE DRAMATIC DARK MODE --- */
+      .dark-mode-bg {
+        background-color: #1a0a2e; /* Deep dark plum/black */
+        color: #f3e5f5;
+      }
+
+      .verse-container {
+        max-width: 700px;
+      }
+
+      h1 {
+        font-size: 32px;
+        font-weight: 300;
+        transition: all 1s ease;
+      }
+
+      /* --- THE "NEON" GLOW EFFECT --- */
+      .dark-mode-bg h1 {
+        color: #ffca28; /* Gold */
+        /* Multiple layers of shadow make it look like it's glowing! */
+        text-shadow: 
+          0 0 10px #ffca28, 
+          0 0 20px #ffca28, 
+          0 0 40px #ffa000; 
+      }
+
+      /* --- LAVENDER BUTTON --- */
+      button {
+        margin-top: 30px;
+        padding: 15px 40px;
+        font-size: 18px;
+        cursor: pointer;
+        border: none;
+        border-radius: 50px;
+        /* Lavender color */
+        background-color: #9575cd; 
+        color: white;
+        box-shadow: 0 5px 15px rgba(149, 117, 205, 0.4);
+        transition: all 0.4s ease;
+      }
+
+      button:hover {
+        transform: scale(1.1); /* Grows when you hover */
+        background-color: #7e57c2;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="verse-container">
+      <h1 id="bible-verse">"The heart of the prudent gets knowledge; and the ear of the wise seeks knowledge."</h1>
+      <p>— Proverbs 18:15 —</p>
+    </div>
+
+    <button class="theme-toggle">Change Theme</button>
+
+   <script>
+      function toggleTheme() {
+        let body = document.querySelector("body");
+        let btn = document.querySelector(".theme-toggle");
+
+        body.classList.toggle("dark-mode-bg");
+
+        if (body.classList.contains("dark-mode-bg")) {
+          btn.innerHTML = "Turn on the Light ☀️";
+          // Match the button to the gold glow in dark mode
+          btn.style.backgroundColor = "#ffca28"; 
+          btn.style.color = "#1a0a2e";
+        } else {
+          btn.innerHTML = "Restful Mode 🌙";
+          // Change back to Lavender
+          btn.style.backgroundColor = "#9575cd";
+          btn.style.color = "white";
+        }
+      }
+
+      let themeButton = document.querySelector(".theme-toggle");
+      themeButton.addEventListener("click", toggleTheme);
+    </script>
+  </body>
+</html>
