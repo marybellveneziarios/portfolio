@@ -1,0 +1,132 @@
+body {
+  /* The url() function links directly to your hosted image */
+  background-image: url('https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=2000&auto=format&fit=crop'); 
+  
+  /* 'cover' tells the browser to scale the image to fill the screen without squishing it */
+  background-size: cover; 
+  
+  /* Keeps the most important part of the image in the middle of the screen */
+  background-position: center; 
+  
+  /* Prevents the image from tiling like a mosaic */
+  background-repeat: no-repeat; 
+  
+  /* Keeps the image locked in place if the user scrolls down the page */
+  background-attachment: fixed; 
+  
+  font-family: 'Poppins', sans-serif;
+  color: #272142;
+  min-height: 100vh; /* Ensures the background covers the whole screen height */
+}
+
+a {
+  color: #a78b1a;
+  transition: color 0.2s ease-in-out; /* Smoothly animates the color change */
+}
+
+a:hover {
+  color: #f65282; 
+}
+
+.weather-app {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 30px 50px rgba(65, 50, 100, 0.08);
+  background: rgba(255, 255, 255, 0.9); /* Slightly transparent to let the background peek through */
+}
+
+header {
+  border-bottom: 1px solid #f9f7fe;
+  padding-bottom: 30px;
+}
+
+.search-input {
+  background-color: #f9f7fe;
+  border: none;
+  color: rgba(39, 33, 66, 0.4);
+  font-size: 16px;
+  padding: 20px;
+  width: 75%;
+  border-radius: 6px;
+  transition: outline 0.2s ease; /* Prepares the input for a smooth focus state */
+}
+
+.search-input:focus {
+  /* Adds a visible pink ring so keyboard users know they are typing here */
+  outline: 2px solid #f65282; 
+}
+
+.search-button {
+  margin-left: 5px;
+  font-size: 16px;
+  background-color: #d2ae1c;
+  color: #272142; /* Darkened the text for much better accessibility/contrast */
+  border: none;
+  padding: 20px;
+  line-height: 1;
+  border-radius: 5px;
+  cursor: pointer; /* Turns the mouse arrow into a pointing hand */
+  transition: all 0.2s ease-in-out; /* Tells the browser to animate hover changes smoothly */
+}
+
+.search-button:hover {
+  background-color: #dcb839; /* Slightly darkens the yellow on hover */
+  transform: translateY(-2px); /* Physically lifts the button up by 2 pixels! */
+}
+
+main {
+  padding: 30px 0;
+}
+
+.current-temperature {
+  font-size: 48px;
+}
+
+.current-weather {
+  display: flex;
+  justify-content: space-between;
+}
+
+.current-city {
+  font-size: 38px;
+  font-weight: 900;
+  margin: 0;
+}
+
+.current-details {
+  color: rgba(39, 33, 66, 0.4);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.current-details strong {
+  color: #f65282;
+}
+
+.current-temperature-icon {
+  position: relative;
+  top: -8px;
+  font-size: 40px;
+  margin-right: 10px;
+}
+
+.current-temperature-value {
+  font-size: 80px;
+  font-weight: bold;
+}
+
+.current-temperature-unit {
+  font-size: 28px;
+  position: relative;
+  top: -38px;
+}
+
+footer {
+  border-top: 1px solid #f9f7fe;
+  text-align: center;
+  padding-top: 15px;
+  color: rgba(39, 33, 66, 0.4);
+}

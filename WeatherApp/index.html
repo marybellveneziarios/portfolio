@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles.css" />
+    <title>My weather application</title>
+  </head>
+  <body>
+
+    <div class="weather-app">
+      <header>
+        <form id="search-form">
+          <input
+            type="search"
+            placeholder="Enter a city.."
+            required
+            class="search-input"
+            id="search-input"
+          />
+          <input type="submit" value="Search" class="search-button" />
+        </form>
+      </header>
+      <main>
+        <div class="current-weather">
+          <div>
+            <h1 class="current-city" id="current-city">Paris</h1>
+            <p class="current-details">
+              <span id="current-date"></span> <span id="description">moderate rain</span> <br />
+              <!-- We added id="humidity" and id="wind-speed" to the strong tags -->
+              Humidity: <strong id="humidity">87%</strong>, Wind:
+              <strong id="wind-speed">7.2km/h</strong>
+            </p>
+          </div>
+          <div class="current-temperature">
+            <img src="" alt="" id="weather-icon" />
+            <span class="current-temperature-value">24</span>
+            <span class="current-temperature-unit">°C</span>
+          </div>
+        </div>
+        <div class="wikipedia-info">
+          <h2>About <span id="wikipedia-city">Paris</span></h2>
+          <p id="wikipedia-summary">
+            Paris is the capital and most populous city of France, with an
+            estimated population of 2,165,423 residents in 2019 in an area of
+            more than 105 km² (41 sq mi), making it the fourth-largest city in
+            the European Union by population within city limits. Since the
+            17th century, Paris has been one of Europe's major centres of
+            finance, diplomacy, commerce, fashion, science and the arts.
+          </p>
+        </div>
+        <div class="guardian-news">
+          <h2>Latest news about <span id="guardian-city">Paris</span></h2>
+          <ul id="guardian-news-list">
+            <li>
+              <a href="https://www.theguardian.com/world/2023/sep/14/paris-attack-suspect-identified-as-18-year-old-man"
+                >Paris attack suspect identified as 18-year-old man</a
+              >
+            </li>
+          </ul>
+        </div>
+      </main>
+      <footer>
+        <p>
+          This project was coded by
+          <a href="#" target="_blank">Marybell Venezia Rios</a> and is
+          <a href="#" target="_blank"> on GitHub</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+  <script src="src/index.js"></script>
+</html>
