@@ -93,8 +93,8 @@
     </div>
 </section>
 
-<div id="project-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-slate-950/90 p-6">
-    <div class="relative w-full max-w-6xl overflow-hidden rounded-[1.25rem] border border-primary/20 bg-background-dark/95 shadow-2xl">
+    <div id="project-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-slate-950/75 p-4">
+    <div class="relative w-full max-w-7xl overflow-hidden rounded-[1.25rem] border border-primary/20 bg-background-dark/95 shadow-2xl">
         <button id="modal-close" type="button" class="absolute right-4 top-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 bg-background-light/90 text-white transition hover:border-primary hover:text-primary">
             <span class="material-symbols-outlined">close</span>
         </button>
@@ -103,8 +103,9 @@
         <div id="modal-inner" class="flex flex-col md:flex-row items-stretch">
             <div class="modal-carousel w-full md:w-2/3 bg-slate-900 flex items-center justify-center relative">
                 <button id="carousel-prev" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full bg-background-light/80 text-white border border-primary/20">◀</button>
-                <div id="carousel-wrapper" class="w-full flex items-center justify-center p-6">
+                <div id="carousel-wrapper" class="w-full flex items-center justify-center p-6 flex-col">
                     <!-- images will be injected here -->
+                    <div id="carousel-indicators" class="mt-4 flex gap-2 flex-wrap"></div>
                 </div>
                 <button id="carousel-next" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full bg-background-light/80 text-white border border-primary/20">▶</button>
             </div>
@@ -112,7 +113,6 @@
             <div class="modal-copy w-full md:w-1/3 p-6 flex flex-col justify-start">
                 <h2 id="modal-title" class="text-3xl font-bold text-white mb-3"></h2>
                 <p id="modal-copy" class="text-sm text-slate-300 leading-relaxed"></p>
-                <div id="carousel-indicators" class="mt-4 flex gap-2 flex-wrap"></div>
             </div>
         </div>
     </div>
@@ -153,6 +153,7 @@
 
     function createIndicators(n) {
         carouselIndicators.innerHTML = '';
+        if (n <= 1) return; // hide indicators for single-image overlays
         for (let i = 0; i < n; i++) {
             const btn = document.createElement('button');
             btn.className = 'h-2 w-8 bg-primary rounded-full transition-opacity ' + (i !== 0 ? 'opacity-50' : '');
@@ -197,8 +198,18 @@
             createIndicators(images.length);
             showSlide(0);
 
-            // animate modal (grow) by toggling class
-            // ensure small delay so CSS transition is visible
+            // hide prev/next when only one image
+            if (images.length <= 1) {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+                carouselIndicators.style.display = 'none';
+            } else {
+                prevBtn.style.display = '';
+                nextBtn.style.display = '';
+                carouselIndicators.style.display = '';
+            }
+
+            // animate modal (grow) by toggling class after images set
             requestAnimationFrame(() => {
                 modal.classList.add('active');
             });
