@@ -22,8 +22,15 @@
 <style type="text/tailwindcss">
     .nav-item-hover:hover { color: #FFC107; text-shadow: 0 0 8px rgba(255, 193, 7, 0.6); }
     body { min-height: max(884px, 100dvh); }
-    .modal-overlay { display: none; }
-    .modal-overlay.active { display: flex; }
+    .modal-overlay { display: none; align-items: center; justify-content: center; opacity: 0; transform: scale(0.98); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .modal-overlay.active { display: flex; opacity: 1; transform: scale(1); }
+    #carousel-wrapper img.hidden { display: none; }
+    @media (min-width: 768px) {
+        /* on desktop, show copy on the right */
+        #modal-inner { align-items: stretch; }
+        .modal-carousel { min-height: 420px; }
+        .modal-copy { padding-left: 1.5rem; }
+    }
 </style>
 </head>
 
@@ -61,7 +68,7 @@
             <div class="p-6 flex-grow">
                 <h3 class="text-xl font-bold text-white mb-2">Movie Poster Project</h3>
                 <p class="text-xs text-slate-400 mb-4 line-clamp-2">This project was created in English, Spanish, French, Italian and Korean with Adobe Photoshop and Nano Banana Pro (characters).</p>
-                <button type="button" data-modal-image="assets/poster-us-displayed.jpeg" data-modal-title="Movie Poster" data-modal-description="🎨 Design Speaks Every Language — For my Digital Image Compositing project, I explored inclusivity through art: bringing people to life in Photoshop and presenting the poster in four languages to show creativity knows no borders." class="text-primary text-xs font-bold uppercase border-b border-primary hover:text-white transition-colors">View Image</button>
+                <button type="button" data-modal-images="assets/poster-ko.jpeg,assets/poster-ko-displayed.jpeg,assets/poster-es.jpeg,assets/poster-es-displayed.jpeg,assets/poster-fr.jpeg,assets/poster-fr-displayed.jpeg,assets/poster-us.jpeg,assets/poster-us-displayed.jpeg" data-modal-title="Movie Poster" data-modal-description="🎨 Design Speaks Every Language — For my Digital Image Compositing project, I explored inclusivity through art: bringing people to life in Photoshop and presenting the poster in four languages to show creativity knows no borders." class="text-primary text-xs font-bold uppercase border-b border-primary hover:text-white transition-colors">View Images</button>
             </div>
         </div>
 
@@ -87,42 +94,154 @@
 </section>
 
 <div id="project-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center bg-slate-950/90 p-6">
-    <div class="relative w-full max-w-5xl overflow-hidden rounded-[2rem] border border-primary/20 bg-background-dark/95 shadow-2xl">
+    <div class="relative w-full max-w-6xl overflow-hidden rounded-[1.25rem] border border-primary/20 bg-background-dark/95 shadow-2xl">
         <button id="modal-close" type="button" class="absolute right-4 top-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 bg-background-light/90 text-white transition hover:border-primary hover:text-primary">
             <span class="material-symbols-outlined">close</span>
         </button>
-        <img id="modal-image" src="" alt="" class="w-full max-h-[65vh] object-contain bg-slate-950" />
-        <div class="p-6">
-            <h2 id="modal-title" class="text-3xl font-bold text-white mb-3"></h2>
-            <p id="modal-copy" class="text-sm text-slate-300 leading-relaxed"></p>
+
+        <!-- Modal inner: carousel (left) + copy (right on desktop, below on mobile) -->
+        <div id="modal-inner" class="flex flex-col md:flex-row items-stretch">
+            <div class="modal-carousel w-full md:w-2/3 bg-slate-900 flex items-center justify-center relative">
+                <button id="carousel-prev" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full bg-background-light/80 text-white border border-primary/20">◀</button>
+                <div id="carousel-wrapper" class="w-full flex items-center justify-center p-6">
+                    <!-- images will be injected here -->
+                </div>
+                <button id="carousel-next" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full bg-background-light/80 text-white border border-primary/20">▶</button>
+            </div>
+
+            <div class="modal-copy w-full md:w-1/3 p-6 flex flex-col justify-start">
+                <h2 id="modal-title" class="text-3xl font-bold text-white mb-3"></h2>
+                <p id="modal-copy" class="text-sm text-slate-300 leading-relaxed"></p>
+                <div id="carousel-indicators" class="mt-4 flex gap-2 flex-wrap"></div>
+            </div>
         </div>
     </div>
 </div>
 
 <script>
     const modal = document.querySelector('#project-modal');
-    const modalImage = document.querySelector('#modal-image');
+    const modalInner = document.querySelector('#modal-inner');
+    const carouselWrapper = document.querySelector('#carousel-wrapper');
+    const carouselIndicators = document.querySelector('#carousel-indicators');
     const modalTitle = document.querySelector('#modal-title');
     const modalCopy = document.querySelector('#modal-copy');
     const closeButton = document.querySelector('#modal-close');
+    const prevBtn = document.querySelector('#carousel-prev');
+    const nextBtn = document.querySelector('#carousel-next');
 
-    document.querySelectorAll('[data-modal-image]').forEach(button => {
+    let currentIndex = 0;
+    let carouselImages = [];
+
+    function clearCarousel() {
+        carouselWrapper.innerHTML = '';
+        carouselIndicators.innerHTML = '';
+        carouselImages = [];
+        currentIndex = 0;
+    }
+
+    function showSlide(index) {
+        const slides = carouselWrapper.querySelectorAll('img');
+        if (!slides.length) return;
+        slides.forEach((s, i) => {
+            s.classList.toggle('hidden', i !== index);
+        });
+        // update indicators
+        const dots = carouselIndicators.querySelectorAll('button');
+        dots.forEach((d, i) => d.classList.toggle('opacity-50', i !== index));
+        currentIndex = index;
+    }
+
+    function createIndicators(n) {
+        carouselIndicators.innerHTML = '';
+        for (let i = 0; i < n; i++) {
+            const btn = document.createElement('button');
+            btn.className = 'h-2 w-8 bg-primary rounded-full transition-opacity ' + (i !== 0 ? 'opacity-50' : '');
+            btn.addEventListener('click', () => showSlide(i));
+            carouselIndicators.appendChild(btn);
+        }
+    }
+
+    function preloadImages(urls) {
+        const loaders = urls.map(src => new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve({src, status:'ok'});
+            img.onerror = () => resolve({src, status:'error'});
+            img.src = src;
+        }));
+        return Promise.all(loaders);
+    }
+
+    function openModalWithImages(images, title, description) {
+        clearCarousel();
+        modalTitle.textContent = title || '';
+        modalCopy.textContent = description || '';
+
+        // create image elements but don't show modal until images are loaded
+        images.forEach((src, i) => {
+            const img = document.createElement('img');
+            img.src = '';
+            img.alt = title + ' ' + (i + 1);
+            img.className = 'w-full object-contain max-h-[60vh] ' + (i === 0 ? '' : 'hidden');
+            carouselWrapper.appendChild(img);
+            carouselImages.push({el: img, src});
+        });
+
+        // show modal (display) then wait for preload
+        modal.style.display = 'flex';
+        // preload all images then set src and animate
+        preloadImages(images).then(results => {
+            results.forEach((res, i) => {
+                const item = carouselImages[i];
+                if (item) item.el.src = res.src;
+            });
+            createIndicators(images.length);
+            showSlide(0);
+
+            // animate modal (grow) by toggling class
+            // ensure small delay so CSS transition is visible
+            requestAnimationFrame(() => {
+                modal.classList.add('active');
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-modal-images],[data-modal-image]').forEach(button => {
         button.addEventListener('click', () => {
-            modalImage.src = button.dataset.modalImage;
-            modalImage.alt = button.dataset.modalTitle;
-            modalTitle.textContent = button.dataset.modalTitle;
-            modalCopy.textContent = button.dataset.modalDescription;
-            modal.classList.add('active');
+            // prefer modal-images (carousel) if present
+            const imagesAttr = button.dataset.modalImages;
+            const single = button.dataset.modalImage;
+            const title = button.dataset.modalTitle || '';
+            const description = button.dataset.modalDescription || '';
+            const images = imagesAttr ? imagesAttr.split(',').map(s => s.trim()) : (single ? [single] : []);
+            openModalWithImages(images, title, description);
         });
     });
 
-    const closeModal = () => modal.classList.remove('active');
+    const closeModal = () => {
+        modal.classList.remove('active');
+        // wait for transition then hide
+        modal.addEventListener('transitionend', function handler() {
+            modal.style.display = 'none';
+            modal.removeEventListener('transitionend', handler);
+            clearCarousel();
+        });
+    };
+
     closeButton.addEventListener('click', closeModal);
     modal.addEventListener('click', event => {
         if (event.target === modal) closeModal();
     });
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape') closeModal();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        const n = carouselWrapper.querySelectorAll('img').length;
+        showSlide((currentIndex - 1 + n) % n);
+    });
+    nextBtn.addEventListener('click', () => {
+        const n = carouselWrapper.querySelectorAll('img').length;
+        showSlide((currentIndex + 1) % n);
     });
 </script>
 
