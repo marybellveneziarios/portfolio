@@ -1,0 +1,171 @@
+
+    /* Smooth glide navigation: anchor jumps glide instead of snapping,
+       and sections stop below the sticky header instead of under it. */
+    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+    section[id], footer[id] { scroll-margin-top: 0; }
+    .glide-in { opacity: 0.18; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .glide-in.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .glide-in { opacity: 1; transform: none; transition: none; }
+    }
+    .bg-notebook-ruled {
+      background-color: #FAF6EF;
+      background-image:
+        linear-gradient(to right, rgba(220, 100, 100, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, #E8DFCE 1px, transparent 1px);
+      background-size: 100% 100%, 100% 28px;
+      background-position: 48px 0, 0 14px;
+    }
+    .notebook-paper-ruled {
+      background-color: #FAF5E8;
+      background-image: linear-gradient(to bottom, #DFD4C1 1.2px, transparent 1.2px);
+      background-size: 100% 26px;
+      background-position: 0 10px;
+    }
+    .notebook-shadow {
+      box-shadow:
+        0 24px 48px -12px rgba(20, 56, 42, 0.28),
+        0 12px 24px -6px rgba(0, 0, 0, 0.16),
+        0 2px 6px rgba(0,0,0,0.1),
+        inset 0 0 0 1px rgba(180, 160, 130, 0.35);
+    }
+    .spine-gradient {
+      background: linear-gradient(to right,
+        rgba(50, 40, 30, 0.28) 0%,
+        rgba(30, 25, 20, 0.45) 45%,
+        rgba(15, 12, 10, 0.6) 50%,
+        rgba(30, 25, 20, 0.45) 55%,
+        rgba(50, 40, 30, 0.28) 100%
+      );
+    }
+    .hand-drawn-circle {
+      position: relative;
+      border: 2px solid #14382A;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+      background: rgba(242, 196, 187, 0.18);
+      box-shadow: 1px 2px 0px rgba(20, 56, 42, 0.15);
+    }
+    /* Magnifying glass cursor - desktop mouse only, enabled by JS */
+    html.magnifier-enabled,
+    html.magnifier-enabled * {
+      cursor: none !important;
+    }
+    #magnifier-root {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 90px;
+      height: 90px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+      opacity: 0;
+      overflow: visible;
+      contain: none;
+    }
+    #magnifier-root.is-visible {
+      display: block;
+      opacity: 1;
+    }
+    .magnifier-handle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 32px;
+      margin-left: -4px;
+      margin-top: -16px;
+      background: #14382A;
+      border: 1px solid #0E291E;
+      border-radius: 999px;
+      box-shadow: 0 3px 7px rgba(20, 56, 42, 0.35);
+      transform: translate(37px, 37px) rotate(-45deg);
+      z-index: 1;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+    .magnifier-lens {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid #14382A;
+      background: transparent;
+      box-shadow:
+        0 6px 14px rgba(20, 56, 42, 0.32),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+    .magnifier-clone-viewport {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+    .magnifier-clone-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .magnifier-clone-content * {
+      pointer-events: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    .magnifier-clone-content header {
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+    }
+    .magnifier-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.20), rgba(255,255,255,0) 44%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .magnifier-center-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #14382A;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #magnifier-root { display: none !important; }
+      html.magnifier-enabled,
+      html.magnifier-enabled * { cursor: auto !important; }
+    }
+  
+    /* Active nav link: shows which section you are on, so it reads as one page */
+    header nav a.nav-active, header a.nav-active {
+      color: #14382A !important;
+      background: rgba(20, 56, 42, 0.07);
+    }
+    /* Skip link: visible only when keyboard users tab to it */
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 10000;
+      background: #14382A; color: #fff; padding: 10px 16px; border-radius: 8px;
+      font-weight: 700; font-size: 14px;
+    }
+    .skip-link:focus { left: 16px; top: 16px; }
+    /* Clear keyboard focus everywhere */
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #DDA136; outline-offset: 2px; border-radius: 4px;
+    }
