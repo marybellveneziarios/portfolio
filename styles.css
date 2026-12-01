@@ -174,3 +174,8 @@
        Padding pushes the heading down from the section top, so it
        cannot land under the sticky header, whatever the scroll does. */
     #methods { padding-top: 120px !important; }
+
+    /* Research plate: sharp-cornered framed preview, palette only */
+    .research-plate { border: 1px solid #D9D2C4; border-radius: 0; background: #FAF6EF; padding: 12px; margin: 0; }
+    .research-plate svg { display: block; width: 100%; height: auto; }
+    .research-plate figcaption { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: #3A4A41; margin-top: 8px; text-transform: uppercase; }
