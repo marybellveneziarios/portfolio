@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App | Marybell Venezia Rios, UX Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            notebookBg: '#FAF6EF',
+            forest: '#14382A',
+            forestDark: '#0E291E',
+            bodyColor: '#1E2E25',
+            secondaryText: '#3A4A41',
+            paperCream: '#FBF7EE',
+            paperWarm: '#F5EFE0',
+            cardBorder: '#D9D2C4',
+            blush: '#F2C4BB',
+            blushSoft: '#FDF1EE',
+            goldenHeader: '#E8A838',
+            goldenAccent: '#DDA136',
+            ruleLine: '#D8CEC0',
+            inkBlue: '#1F3A4B'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+            mono: ['Space Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .bg-notebook-ruled {
+      background-color: #FAF6EF;
+      background-image:
+        linear-gradient(to right, rgba(220, 100, 100, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, #E8DFCE 1px, transparent 1px);
+      background-size: 100% 100%, 100% 28px;
+      background-position: 48px 0, 0 14px;
+    }
+    .notebook-paper-ruled {
+      background-color: #FAF5E8;
+      background-image: linear-gradient(to bottom, #DFD4C1 1.2px, transparent 1.2px);
+      background-size: 100% 26px;
+      background-position: 0 10px;
+    }
+    .notebook-shadow {
+      box-shadow:
+        0 24px 48px -12px rgba(20, 56, 42, 0.28),
+        0 12px 24px -6px rgba(0, 0, 0, 0.16),
+        0 2px 6px rgba(0,0,0,0.1),
+        inset 0 0 0 1px rgba(180, 160, 130, 0.35);
+    }
+    .spine-gradient {
+      background: linear-gradient(to right,
+        rgba(50, 40, 30, 0.28) 0%,
+        rgba(30, 25, 20, 0.45) 45%,
+        rgba(15, 12, 10, 0.6) 50%,
+        rgba(30, 25, 20, 0.45) 55%,
+        rgba(50, 40, 30, 0.28) 100%
+      );
+    }
+    .hand-drawn-circle {
+      position: relative;
+      border: 2px solid #14382A;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+      background: rgba(242, 196, 187, 0.18);
+      box-shadow: 1px 2px 0px rgba(20, 56, 42, 0.15);
+    }
+    /* Magnifying glass cursor - desktop mouse only, enabled by JS */
+    html.magnifier-enabled,
+    html.magnifier-enabled * {
+      cursor: none !important;
+    }
+    #magnifier-root {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 90px;
+      height: 90px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+      opacity: 0;
+      overflow: visible;
+      contain: none;
+    }
+    #magnifier-root.is-visible {
+      display: block;
+      opacity: 1;
+    }
+    .magnifier-handle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 32px;
+      margin-left: -4px;
+      margin-top: -16px;
+      background: #14382A;
+      border: 1px solid #0E291E;
+      border-radius: 999px;
+      box-shadow: 0 3px 7px rgba(20, 56, 42, 0.35);
+      transform: translate(37px, 37px) rotate(-45deg);
+      z-index: 1;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+    .magnifier-lens {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid #14382A;
+      background: transparent;
+      box-shadow:
+        0 6px 14px rgba(20, 56, 42, 0.32),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+    .magnifier-clone-viewport {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+    .magnifier-clone-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .magnifier-clone-content * {
+      pointer-events: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    .magnifier-clone-content header {
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+    }
+    .magnifier-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.20), rgba(255,255,255,0) 44%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .magnifier-center-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #14382A;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #magnifier-root { display: none !important; }
+      html.magnifier-enabled,
+      html.magnifier-enabled * { cursor: auto !important; }
+    }
+  </style>
+</head>
+<body class="bg-notebook-ruled text-bodyColor font-sans antialiased min-h-screen selection:bg-blush selection:text-forest">
+
+  <header class="sticky top-0 z-40 bg-[#FAF6EF]/95 backdrop-blur-md border-b-2 border-goldenAccent/40 shadow-sm">
+    <div class="h-1.5 w-full bg-gradient-to-r from-goldenHeader via-[#F5BD55] to-goldenAccent"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 group">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blush/40 text-forest border border-forest/20 shadow-xs" title="Bloom mark">
+          <svg class="w-4 h-4 text-forest transform group-hover:rotate-45 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2.5" fill="#14382A" />
+            <path d="M12 2C12 7 7 12 2 12C7 12 12 17 12 22C12 17 17 12 22 12C17 12 12 7 12 2Z" />
+          </svg>
+        </span>
+        <span class="font-serif font-bold text-xl sm:text-2xl text-forest tracking-tight">Marybell Venezia Rios</span>
+      </a>
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <a href="index.html#work" class="px-3 py-1.5 rounded-md text-sm font-semibold text-secondaryText hover:text-forest hover:bg-forest/5 transition-colors">Work</a>
+        <a href="index.html#methods" class="px-3 py-1.5 rounded-md text-sm font-semibold text-secondaryText hover:text-forest hover:bg-forest/5 transition-colors">Methods</a>
+        <a href="index.html#about" class="px-3 py-1.5 rounded-md text-sm font-semibold text-secondaryText hover:text-forest hover:bg-forest/5 transition-colors">About</a>
+        <a href="index.html#contact" class="px-3 py-1.5 rounded-md text-sm font-semibold text-forest bg-blush hover:bg-[#eab3a9] transition-colors border border-forest/15 shadow-xs">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+
+    <section class="space-y-6">
+      <a href="index.html" class="inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-forestDark underline underline-offset-4 decoration-goldenAccent">&larr; Back to portfolio</a>
+      <div class="bg-paperCream rounded-xl border border-cardBorder p-6 sm:p-8 shadow-sm relative overflow-hidden">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-forest/10 text-forest font-mono text-xs font-bold border border-forest/20">UX Engineering</span>
+            <span class="font-mono text-xs text-secondaryText">03 / 03</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-blush text-forest font-mono text-xs font-bold border border-forest/15">Live Interactive Dashboard</span>
+          </div>
+          <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] text-forest tracking-tight">Weather App</h1>
+          <p class="text-base sm:text-lg text-bodyColor font-medium leading-relaxed">I built a live weather dashboard where I can search any city, see its current weather, read about the place, and read news about it, all on one page.</p>
+          <p class="text-sm text-secondaryText leading-relaxed">I built it with HTML, CSS, JavaScript, and Axios. It brings together three APIs, so the weather, the background reading, and the news sit side by side instead of in three separate tabs.</p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="WeatherApp/index.html" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-forest text-white font-semibold text-base shadow-md">Open the live demo &rarr;</a>
+            <a href="https://marybellveneziarios.github.io/portfolio/WeatherApp/index.html" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-white text-forest font-semibold text-base border border-forest/30 shadow-sm">Live demo, full URL</a>
+          </div>
+          <p class="text-xs font-mono text-secondaryText">The live demo is the way to see it work. The code lives in the portfolio repo under WeatherApp/.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="border-b border-cardBorder pb-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-secondaryText font-semibold">Layout preview, not a screenshot</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">What the app looks like</h2>
+        <p class="text-sm text-secondaryText pt-1">This is a clean HTML and CSS preview of the layout, with Paris as the example city. It is not a screenshot. The default city in the file is Paris, with current weather, humidity, wind, a Wikipedia summary, and Guardian news. I show it as the default view in the file, not as live weather right now.</p>
+      </div>
+      <div class="bg-white rounded-xl border border-cardBorder p-5 sm:p-6 shadow-sm">
+        <div class="max-w-xl mx-auto space-y-4">
+          <div class="flex gap-2">
+            <span class="flex-1 px-4 py-2.5 rounded-lg border border-cardBorder bg-notebookBg text-sm text-secondaryText">Enter a city..</span>
+            <span class="px-4 py-2.5 rounded-lg bg-forest text-white text-sm font-semibold">Search</span>
+          </div>
+          <div class="rounded-lg border border-cardBorder bg-notebookBg p-4 space-y-2">
+            <p class="font-serif font-bold text-2xl text-forest">Paris</p>
+            <p class="text-sm text-bodyColor">Current weather, with humidity and wind shown below it.</p>
+            <div class="flex flex-wrap gap-2 text-xs font-mono text-secondaryText">
+              <span class="px-2 py-1 rounded bg-white border border-cardBorder">Humidity</span>
+              <span class="px-2 py-1 rounded bg-white border border-cardBorder">Wind</span>
+              <span class="px-2 py-1 rounded bg-white border border-cardBorder">Temperature</span>
+            </div>
+          </div>
+          <div class="rounded-lg border border-cardBorder bg-notebookBg p-4 space-y-1.5">
+            <p class="text-xs font-mono uppercase tracking-wider text-secondaryText font-bold">About Paris</p>
+            <p class="text-sm text-bodyColor leading-relaxed">A Wikipedia summary about the area, so I can read about the place I searched for.</p>
+          </div>
+          <div class="rounded-lg border border-cardBorder bg-notebookBg p-4 space-y-1.5">
+            <p class="text-xs font-mono uppercase tracking-wider text-secondaryText font-bold">Latest news about Paris</p>
+            <p class="text-sm text-bodyColor leading-relaxed">Guardian news about the area, so the page gives context as well as conditions.</p>
+          </div>
+          <p class="text-xs text-secondaryText text-center">Values in the live app update when I search a city. This preview shows the layout only.</p>
+        </div>
+        <div class="text-center pt-4">
+          <a href="WeatherApp/index.html" class="inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-forestDark underline underline-offset-4 decoration-goldenAccent">Try it live: search a city in the demo &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="border-b border-cardBorder pb-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-secondaryText font-semibold">Three APIs, one page</span>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">How I put it together</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-white rounded-xl border border-cardBorder p-6 shadow-sm">
+          <div class="h-1.5 absolute top-0 left-0 right-0 bg-forest"></div>
+          <h3 class="font-serif font-bold text-xl text-forest">SheCodes Weather API</h3>
+          <p class="text-sm text-bodyColor leading-relaxed pt-2">I use this API for the current weather. When I search a city, I get its current conditions, including temperature, humidity, and wind, in one place.</p>
+        </article>
+        <article class="bg-white rounded-xl border border-cardBorder p-6 shadow-sm relative overflow-hidden">
+          <div class="h-1.5 absolute top-0 left-0 right-0 bg-forest"></div>
+          <h3 class="font-serif font-bold text-xl text-forest">Wikipedia API</h3>
+          <p class="text-sm text-bodyColor leading-relaxed pt-2">I use this API for a short summary about the area. It gives me background on the place, so the page is about more than the forecast.</p>
+        </article>
+        <article class="bg-white rounded-xl border border-cardBorder p-6 shadow-sm relative overflow-hidden">
+          <div class="h-1.5 absolute top-0 left-0 right-0 bg-forest"></div>
+          <h3 class="font-serif font-bold text-xl text-forest">Guardian API</h3>
+          <p class="text-sm text-bodyColor leading-relaxed pt-2">I use this API for news about the area. It adds recent Guardian stories, so I can see what is happening in the place I searched for.</p>
+        </article>
+      </div>
+      <div class="bg-paperCream rounded-xl border border-cardBorder p-6 shadow-sm">
+        <h3 class="font-serif font-bold text-xl text-forest">My process, in four steps</h3>
+        <ol class="list-decimal list-inside space-y-2 pt-3 text-sm sm:text-base text-bodyColor leading-relaxed">
+          <li><strong class="text-forest">I search a city.</strong> I type a city name in the search box and submit it.</li>
+          <li><strong class="text-forest">I see the current conditions.</strong> I read the current weather for that city, with humidity and wind.</li>
+          <li><strong class="text-forest">I read about the place.</strong> I read the Wikipedia summary about the area.</li>
+          <li><strong class="text-forest">I read the news about it.</strong> I scan Guardian news about the area, all on the same page.</li>
+        </ol>
+        <p class="text-sm text-secondaryText pt-3">I built it with HTML, CSS, JavaScript, and Axios, and I kept the layout simple so the search, the weather, the summary, and the news stay easy to scan.</p>
+        <div class="flex flex-wrap gap-2.5 pt-3">
+          <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">HTML</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">CSS</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">JavaScript</span>
+          <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">Axios</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-xl border border-cardBorder p-6 sm:p-8 shadow-sm space-y-3">
+      <h2 class="font-serif font-bold text-2xl text-forest">What I can say honestly about it</h2>
+      <p class="text-sm sm:text-base text-bodyColor leading-relaxed">I built this as a working app, and I can show it live. I did not run a formal usability test for this project, and I do not have usability results to report for it, so I am not claiming any. What I can show is the live demo, the three APIs working together, and the code in the portfolio repo under WeatherApp/.</p>
+      <p class="text-sm sm:text-base text-bodyColor leading-relaxed">The live demo link is <a href="WeatherApp/index.html" class="font-bold text-forest underline underline-offset-2">WeatherApp/index.html</a>. I am not adding a separate GitHub code link here, because the app footer in the code has placeholder links, and I do not want to link to a page I have not verified.</p>
+    </section>
+
+    <section class="space-y-4 pt-2">
+      <div class="flex flex-wrap items-baseline justify-between border-b border-cardBorder pb-3 gap-2">
+        <div>
+          <h3 class="font-serif font-bold text-2xl text-forest">More Coding Work</h3>
+          <p class="text-xs font-mono text-secondaryText">The other coding projects in this repo</p>
+        </div>
+        <a href="index.html#work" class="text-xs font-mono font-bold text-forest hover:text-goldenAccent underline underline-offset-2">See Weather App on the homepage &uarr;</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white/90 rounded-lg border border-cardBorder p-4 shadow-2xs hover:border-forest/40 transition-colors">
+          <h4 class="font-serif font-bold text-lg text-forest mb-1"><a href="coffee-webpage.html" class="hover:underline">Coffee Webpage</a></h4>
+          <p class="text-xs text-bodyColor leading-relaxed">A simple HTML, CSS, and JavaScript page called <strong class="text-forest">Coffee is Delicious</strong>, with a Buy Coffee button that asks for a name and shows a thank you message.</p>
+        </div>
+        <div class="bg-white/90 rounded-lg border border-cardBorder p-4 shadow-2xs hover:border-forest/40 transition-colors">
+          <h4 class="font-serif font-bold text-lg text-forest mb-1"><a href="korean-weather.html" class="hover:underline">Korean Weather Page</a></h4>
+          <p class="text-xs text-bodyColor leading-relaxed">A static HTML and CSS page for Seoul, South Korea only, with fixed temperatures and a 7 day forecast. It has no JavaScript and no live data, so it is distinct from this live Weather App.</p>
+        </div>
+        <div class="bg-white/90 rounded-lg border border-cardBorder p-4 shadow-2xs hover:border-forest/40 transition-colors">
+          <h4 class="font-serif font-bold text-lg text-forest mb-1"><a href="background-button.html" class="hover:underline">Theme Toggle Page</a></h4>
+          <p class="text-xs text-bodyColor leading-relaxed">An interactive HTML, CSS, and JavaScript page with a Change Theme button that switches between light and dark modes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+      <a href="index.html" class="inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-forestDark underline underline-offset-4 decoration-goldenAccent">&larr; Back to portfolio</a>
+      <a href="revive.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-forest text-white font-semibold text-base shadow-md">Next case study: Revive &rarr;</a>
+    </section>
+
+  </main>
+
+
+  <footer id="contact" class="bg-blush border-t-2 border-forest/20 mt-20 pt-12 pb-14 text-forest">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <div class="space-y-2">
+        <span class="font-mono text-xs uppercase tracking-widest text-forest/80 font-bold block">Inquiries &amp; Collaboration</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-forest tracking-tight">Let's work together.</h2>
+        <p class="text-sm sm:text-base text-forest/90 max-w-xl mx-auto font-medium">Interested in discussing human-computer interaction, health tech accessibility, or UX engineering?</p>
+      </div>
+      <div class="pt-2 flex flex-col items-center justify-center gap-4">
+        <span class="inline-flex items-center justify-center px-8 py-3.5 rounded-lg bg-forest text-white font-semibold text-base shadow-md">Contact Me</span>
+        <div class="text-xs font-mono text-forest/80 flex items-center justify-center gap-3 pt-2"><span>Direct Contact: [Placeholder]</span><span>&bull;</span><span>Location: San Diego, CA</span></div>
+      </div>
+      <div class="pt-8 border-t border-forest/15 flex flex-col sm:flex-row items-center justify-between text-xs text-forest/70 font-mono gap-2">
+        <span>&copy; 2026 Marybell Venezia Rios. UX Engineer.</span>
+        <span>Humanitarian Health Tech &amp; HCI</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var finePointer = window.matchMedia('(pointer: fine)');
+      var coarsePointer = window.matchMedia('(pointer: coarse)');
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!finePointer.matches || coarsePointer.matches || reducedMotion.matches) return;
+
+      var ZOOM = 1.8;
+      var SIZE = 90;
+
+      document.documentElement.classList.add('magnifier-enabled');
+
+      var root = document.createElement('div');
+      root.id = 'magnifier-root';
+      root.setAttribute('aria-hidden', 'true');
+
+      var handle = document.createElement('div');
+      handle.className = 'magnifier-handle';
+
+      var lens = document.createElement('div');
+      lens.className = 'magnifier-lens';
+
+      var viewport = document.createElement('div');
+      viewport.className = 'magnifier-clone-viewport';
+
+      var cloneContent = document.createElement('div');
+      cloneContent.className = 'magnifier-clone-content ' + document.body.className;
+      cloneContent.setAttribute('aria-hidden', 'true');
+
+      var glare = document.createElement('div');
+      glare.className = 'magnifier-glare';
+
+      var dot = document.createElement('div');
+      dot.className = 'magnifier-center-dot';
+
+      viewport.appendChild(cloneContent);
+      lens.appendChild(viewport);
+      lens.appendChild(glare);
+      root.appendChild(handle);
+      root.appendChild(lens);
+      root.appendChild(dot);
+      document.body.appendChild(root);
+
+      var clonedHeader = null;
+
+      function buildClone() {
+        while (cloneContent.firstChild) cloneContent.removeChild(cloneContent.firstChild);
+        var width = document.body.offsetWidth || document.documentElement.clientWidth;
+        var height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+        cloneContent.style.width = width + 'px';
+        cloneContent.style.minWidth = width + 'px';
+        cloneContent.style.height = height + 'px';
+        cloneContent.style.minHeight = height + 'px';
+
+        var nodes = [];
+        for (var i = 0; i < document.body.childNodes.length; i++) {
+          var n = document.body.childNodes[i];
+          if (n === root || n === undefined) continue;
+          if (n.nodeType === 1 && (n.tagName === 'SCRIPT' || n.id === 'magnifier-root')) continue;
+          nodes.push(n);
+        }
+        for (var j = 0; j < nodes.length; j++) {
+          var cloned = nodes[j].cloneNode(true);
+          if (cloned.nodeType === 1) {
+            cloned.removeAttribute('id');
+            var descendants = cloned.querySelectorAll ? cloned.querySelectorAll('[id]') : [];
+            for (var k = 0; k < descendants.length; k++) descendants[k].removeAttribute('id');
+            var focusables = cloned.querySelectorAll ? cloned.querySelectorAll('a, button, input, textarea, select, [tabindex]') : [];
+            for (var m = 0; m < focusables.length; m++) {
+              focusables[m].setAttribute('tabindex', '-1');
+              focusables[m].setAttribute('aria-hidden', 'true');
+            }
+          }
+          cloneContent.appendChild(cloned);
+        }
+        clonedHeader = cloneContent.querySelector('header');
+        if (clonedHeader) {
+          clonedHeader.style.top = window.scrollY + 'px';
+          // The cloned header is positioned absolutely (see CSS), which takes
+          // it out of the clone's flow. In the real page the sticky header
+          // still occupies its height at the top of the document, so reserve
+          // exactly that height at the top of the clone. Without this spacer
+          // every cloned element below the header sits one header-height too
+          // high, and the lens shows content well below the cursor instead of
+          // the content directly underneath it.
+          var realHeader = document.querySelector('header');
+          var headerHeight = realHeader ? realHeader.offsetHeight : 0;
+          cloneContent.style.paddingTop = headerHeight + 'px';
+        } else {
+          cloneContent.style.paddingTop = '';
+        }
+      }
+
+      buildClone();
+
+      var lastX = -9999, lastY = -9999, visible = false, ticking = false;
+
+      function update() {
+        ticking = false;
+        if (!visible) return;
+        root.style.left = lastX + 'px';
+        root.style.top = lastY + 'px';
+        var pageX = lastX + window.scrollX;
+        var pageY = lastY + window.scrollY;
+        // Center of the lens viewport in its own coordinates. The viewport
+        // sits inside the lens border, so its size is the outer size minus
+        // the border on both sides; using the outer size here would push
+        // the magnified point down and to the right of center. The clone is
+        // translated so the document point under the cursor (pageX, pageY)
+        // lands exactly on this center: straight up and down, no diagonal
+        // or sideways offset, and correct at any scroll position.
+        var centerX = (viewport.clientWidth || (SIZE - 4)) / 2;
+        var centerY = (viewport.clientHeight || (SIZE - 4)) / 2;
+        var offsetX = centerX - pageX * ZOOM;
+        var offsetY = centerY - pageY * ZOOM;
+        cloneContent.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + ZOOM + ')';
+        if (clonedHeader) clonedHeader.style.top = window.scrollY + 'px';
+      }
+      function requestUpdate() {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      }
+      function show() {
+        if (!visible) { visible = true; root.classList.add('is-visible'); }
+      }
+      function hide() {
+        visible = false;
+        root.classList.remove('is-visible');
+      }
+
+      document.addEventListener('mousemove', function (e) {
+        lastX = e.clientX; lastY = e.clientY;
+        show();
+        requestUpdate();
+      }, { passive: true });
+      document.addEventListener('mouseleave', hide, { passive: true });
+      document.documentElement.addEventListener('mouseleave', hide, { passive: true });
+      window.addEventListener('blur', hide);
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+
+      var resizeTimer = null;
+      window.addEventListener('resize', function () {
+        if (resizeTimer) window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () { buildClone(); requestUpdate(); }, 180);
+      }, { passive: true });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { buildClone(); requestUpdate(); });
+      }
+      window.addEventListener('load', function () { buildClone(); requestUpdate(); });
+    })();
+  </script>
+</body>
+</html>
