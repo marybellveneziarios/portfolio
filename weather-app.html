@@ -42,7 +42,7 @@
     /* Smooth glide navigation: anchor jumps glide instead of snapping,
        and sections stop below the sticky header instead of under it. */
     html { scroll-behavior: smooth; }
-    section[id], footer[id] { scroll-margin-top: 96px; }
+    section[id], footer[id] { scroll-margin-top: 160px; }
     .glide-in { opacity: 0.18; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .glide-in.is-visible { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
@@ -540,6 +540,27 @@
       }, { threshold: 0.08, rootMargin: '0px 0px 160px 0px' });
       sections.forEach(function (el) { observer.observe(el); });
       setTimeout(showAll, 1500);
+    })();
+  </script>
+
+  <script>
+    /* Anchor glide with header offset: measure the sticky header at click
+       time (it wraps taller on narrow screens) and land the section below it. */
+    (function () {
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          var id = link.getAttribute('href');
+          if (!id || id.length < 2) return;
+          var target = document.querySelector(id);
+          if (!target) return;
+          event.preventDefault();
+          var header = document.querySelector('header');
+          var offset = (header ? header.offsetHeight : 80) + 16;
+          var top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: top, behavior: 'smooth' });
+          history.pushState(null, '', id);
+        });
+      });
     })();
   </script>
 </body>
