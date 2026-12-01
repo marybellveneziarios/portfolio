@@ -39,6 +39,16 @@
     }
   </script>
   <style>
+    /* Smooth glide navigation: anchor jumps glide instead of snapping,
+       and sections stop below the sticky header instead of under it. */
+    html { scroll-behavior: smooth; }
+    section[id], footer[id] { scroll-margin-top: 96px; }
+    .glide-in { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .glide-in.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .glide-in { opacity: 1; transform: none; transition: none; }
+    }
     .bg-notebook-ruled {
       background-color: #FAF6EF;
       background-image:
@@ -486,6 +496,24 @@
         document.fonts.ready.then(function () { buildClone(); requestUpdate(); });
       }
       window.addEventListener('load', function () { buildClone(); requestUpdate(); });
+    })();
+  </script>
+
+  <script>
+    /* Glide-in on scroll: sections fade and slide up gently as they arrive.
+       Falls back to showing everything if IntersectionObserver is unavailable. */
+    (function () {
+      var sections = document.querySelectorAll('main section, main article, footer');
+      sections.forEach(function (el) { el.classList.add('glide-in'); });
+      function showAll() { sections.forEach(function (el) { el.classList.add('is-visible'); }); }
+      if (!('IntersectionObserver' in window)) { showAll(); return; }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12 });
+      sections.forEach(function (el) { observer.observe(el); });
+      setTimeout(showAll, 1500);
     })();
   </script>
 </body>
