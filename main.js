@@ -1,0 +1,207 @@
+(function () {
+      var finePointer = window.matchMedia('(pointer: fine)');
+      var coarsePointer = window.matchMedia('(pointer: coarse)');
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!finePointer.matches || coarsePointer.matches || reducedMotion.matches) return;
+
+      var ZOOM = 1.8;
+      var SIZE = 90;
+
+      document.documentElement.classList.add('magnifier-enabled');
+
+      var root = document.createElement('div');
+      root.id = 'magnifier-root';
+      root.setAttribute('aria-hidden', 'true');
+
+      var handle = document.createElement('div');
+      handle.className = 'magnifier-handle';
+
+      var lens = document.createElement('div');
+      lens.className = 'magnifier-lens';
+
+      var viewport = document.createElement('div');
+      viewport.className = 'magnifier-clone-viewport';
+
+      var cloneContent = document.createElement('div');
+      cloneContent.className = 'magnifier-clone-content ' + document.body.className;
+      cloneContent.setAttribute('aria-hidden', 'true');
+
+      var glare = document.createElement('div');
+      glare.className = 'magnifier-glare';
+
+      var dot = document.createElement('div');
+      dot.className = 'magnifier-center-dot';
+
+      viewport.appendChild(cloneContent);
+      lens.appendChild(viewport);
+      lens.appendChild(glare);
+      root.appendChild(handle);
+      root.appendChild(lens);
+      root.appendChild(dot);
+      document.body.appendChild(root);
+
+      var clonedHeader = null;
+
+      function buildClone() {
+        while (cloneContent.firstChild) cloneContent.removeChild(cloneContent.firstChild);
+        var width = document.body.offsetWidth || document.documentElement.clientWidth;
+        var height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+        cloneContent.style.width = width + 'px';
+        cloneContent.style.minWidth = width + 'px';
+        cloneContent.style.height = height + 'px';
+        cloneContent.style.minHeight = height + 'px';
+
+        var nodes = [];
+        for (var i = 0; i < document.body.childNodes.length; i++) {
+          var n = document.body.childNodes[i];
+          if (n === root || n === undefined) continue;
+          if (n.nodeType === 1 && (n.tagName === 'SCRIPT' || n.id === 'magnifier-root')) continue;
+          nodes.push(n);
+        }
+        for (var j = 0; j < nodes.length; j++) {
+          var cloned = nodes[j].cloneNode(true);
+          if (cloned.nodeType === 1) {
+            cloned.removeAttribute('id');
+            var descendants = cloned.querySelectorAll ? cloned.querySelectorAll('[id]') : [];
+            for (var k = 0; k < descendants.length; k++) descendants[k].removeAttribute('id');
+            var focusables = cloned.querySelectorAll ? cloned.querySelectorAll('a, button, input, textarea, select, [tabindex]') : [];
+            for (var m = 0; m < focusables.length; m++) {
+              focusables[m].setAttribute('tabindex', '-1');
+              focusables[m].setAttribute('aria-hidden', 'true');
+            }
+          }
+          cloneContent.appendChild(cloned);
+        }
+        clonedHeader = cloneContent.querySelector('header');
+        if (clonedHeader) {
+          clonedHeader.style.top = window.scrollY + 'px';
+          // The cloned header is positioned absolutely (see CSS), which takes
+          // it out of the clone's flow. In the real page the sticky header
+          // still occupies its height at the top of the document, so reserve
+          // exactly that height at the top of the clone. Without this spacer
+          // every cloned element below the header sits one header-height too
+          // high, and the lens shows content well below the cursor instead of
+          // the content directly underneath it.
+          var realHeader = document.querySelector('header');
+          var headerHeight = realHeader ? realHeader.offsetHeight : 0;
+          cloneContent.style.paddingTop = headerHeight + 'px';
+        } else {
+          cloneContent.style.paddingTop = '';
+        }
+      }
+
+      buildClone();
+
+      var lastX = -9999, lastY = -9999, visible = false, ticking = false;
+
+      function update() {
+        ticking = false;
+        if (!visible) return;
+        root.style.left = lastX + 'px';
+        root.style.top = lastY + 'px';
+        var pageX = lastX + window.scrollX;
+        var pageY = lastY + window.scrollY;
+        // Center of the lens viewport in its own coordinates. The viewport
+        // sits inside the lens border, so its size is the outer size minus
+        // the border on both sides; using the outer size here would push
+        // the magnified point down and to the right of center. The clone is
+        // translated so the document point under the cursor (pageX, pageY)
+        // lands exactly on this center: straight up and down, no diagonal
+        // or sideways offset, and correct at any scroll position.
+        var centerX = (viewport.clientWidth || (SIZE - 4)) / 2;
+        var centerY = (viewport.clientHeight || (SIZE - 4)) / 2;
+        var offsetX = centerX - pageX * ZOOM;
+        var offsetY = centerY - pageY * ZOOM;
+        cloneContent.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + ZOOM + ')';
+        if (clonedHeader) clonedHeader.style.top = window.scrollY + 'px';
+      }
+      function requestUpdate() {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      }
+      function show() {
+        if (!visible) { visible = true; root.classList.add('is-visible'); }
+      }
+      function hide() {
+        visible = false;
+        root.classList.remove('is-visible');
+      }
+
+      document.addEventListener('mousemove', function (e) {
+        lastX = e.clientX; lastY = e.clientY;
+        show();
+        requestUpdate();
+      }, { passive: true });
+      document.addEventListener('mouseleave', hide, { passive: true });
+      document.documentElement.addEventListener('mouseleave', hide, { passive: true });
+      window.addEventListener('blur', hide);
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+
+      var resizeTimer = null;
+      window.addEventListener('resize', function () {
+        if (resizeTimer) window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () { buildClone(); requestUpdate(); }, 180);
+      }, { passive: true });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { buildClone(); requestUpdate(); });
+      }
+      window.addEventListener('load', function () { buildClone(); requestUpdate(); });
+    })();
+
+/* Glide-in on scroll: sections fade and slide up gently as they arrive.
+       Falls back to showing everything if IntersectionObserver is unavailable. */
+    (function () {
+      var sections = document.querySelectorAll('main section, main article, footer');
+      sections.forEach(function (el) { el.classList.add('glide-in'); });
+      function showAll() { sections.forEach(function (el) { el.classList.add('is-visible'); }); }
+      if (!('IntersectionObserver' in window)) { showAll(); return; }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px 160px 0px' });
+      sections.forEach(function (el) { observer.observe(el); });
+      setTimeout(showAll, 1500);
+    })();
+
+/* Anchor glide: one mechanism only. scrollIntoView respects the
+       scroll-padding-top on html, so sections land below the sticky
+       header on every screen size. Focus moves to the section heading
+       so keyboard and screen reader users know they have moved. */
+    (function () {
+      var links = document.querySelectorAll('a[href^="#"], a[href^="index.html#"]');
+      links.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          var href = link.getAttribute('href');
+          var hash = href.indexOf('#') >= 0 ? href.slice(href.indexOf('#')) : '';
+          if (!hash) return;
+          if (href.indexOf('index.html') === 0 && window.location.pathname.indexOf('index.html') < 0 && window.location.pathname !== '/portfolio/' && window.location.pathname !== '/portfolio') return;
+          var target = document.querySelector(hash);
+          if (!target) return;
+          event.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, '', hash);
+          var heading = target.querySelector('h1, h2, h3');
+          if (heading) {
+            if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+            window.setTimeout(function () { heading.focus({ preventScroll: true }); }, 650);
+          }
+        });
+      });
+      /* Active nav: highlight the section currently in view */
+      var sections = document.querySelectorAll('main section[id], footer[id]');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      var navObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var id = '#' + entry.target.id;
+          document.querySelectorAll('header nav a, header a').forEach(function (a) {
+            var h = a.getAttribute('href') || '';
+            a.classList.toggle('nav-active', h === id || h === 'index.html' + id);
+            if (h === id || h === 'index.html' + id) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      sections.forEach(function (s) { navObserver.observe(s); });
+    })();
