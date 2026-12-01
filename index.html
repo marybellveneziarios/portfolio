@@ -1,168 +1,583 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Home - Golden Hour Studio</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marybell Venezia Rios | UX Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
     tailwind.config = {
-        darkMode: "class",
-        theme: {
-            extend: {
-                colors: { "primary": "#FFC107", "background-light": "#f8f8f5", "background-dark": "#2A2826" },
-                fontFamily: { "display": ["Plus Jakarta Sans", "sans-serif"], "nav": ["Plus Jakarta Sans", "sans-serif"], "serif": ["Playfair Display", "serif"], "mono": ["JetBrains Mono", "monospace"] },
-                boxShadow: { 'glow': '0 0 15px -3px rgba(255, 193, 7, 0.4)', 'bloom': '0 0 25px 2px rgba(255, 193, 7, 0.5)' }
-            },
-        },
+      theme: {
+        extend: {
+          colors: {
+            notebookBg: '#FAF6EF',
+            forest: '#14382A',
+            forestDark: '#0E291E',
+            bodyColor: '#1E2E25',
+            secondaryText: '#3A4A41',
+            paperCream: '#FBF7EE',
+            paperWarm: '#F5EFE0',
+            cardBorder: '#D9D2C4',
+            blush: '#F2C4BB',
+            blushSoft: '#FDF1EE',
+            goldenHeader: '#E8A838',
+            goldenAccent: '#DDA136',
+            ruleLine: '#D8CEC0',
+            inkBlue: '#1F3A4B'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+            mono: ['Space Mono', 'monospace']
+          }
+        }
+      }
     }
-</script>
-<style type="text/tailwindcss">
-    .nav-item-hover:hover { color: #FFC107; text-shadow: 0 0 8px rgba(255, 193, 7, 0.6); }
-    body { min-height: max(884px, 100dvh); }
-    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
-    .delay-100 { animation-delay: 0.1s; }
-    .delay-200 { animation-delay: 0.2s; }
-    .delay-300 { animation-delay: 0.3s; }
-    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
-</style>
+  </script>
+  <style>
+    .bg-notebook-ruled {
+      background-color: #FAF6EF;
+      background-image:
+        linear-gradient(to right, rgba(220, 100, 100, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, #E8DFCE 1px, transparent 1px);
+      background-size: 100% 100%, 100% 28px;
+      background-position: 48px 0, 0 14px;
+    }
+    .notebook-paper-ruled {
+      background-color: #FAF5E8;
+      background-image: linear-gradient(to bottom, #DFD4C1 1.2px, transparent 1.2px);
+      background-size: 100% 26px;
+      background-position: 0 10px;
+    }
+    .notebook-shadow {
+      box-shadow:
+        0 24px 48px -12px rgba(20, 56, 42, 0.28),
+        0 12px 24px -6px rgba(0, 0, 0, 0.16),
+        0 2px 6px rgba(0,0,0,0.1),
+        inset 0 0 0 1px rgba(180, 160, 130, 0.35);
+    }
+    .spine-gradient {
+      background: linear-gradient(to right,
+        rgba(50, 40, 30, 0.28) 0%,
+        rgba(30, 25, 20, 0.45) 45%,
+        rgba(15, 12, 10, 0.6) 50%,
+        rgba(30, 25, 20, 0.45) 55%,
+        rgba(50, 40, 30, 0.28) 100%
+      );
+    }
+    .hand-drawn-circle {
+      position: relative;
+      border: 2px solid #14382A;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+      background: rgba(242, 196, 187, 0.18);
+      box-shadow: 1px 2px 0px rgba(20, 56, 42, 0.15);
+    }
+    /* Magnifying glass cursor - desktop mouse only, enabled by JS */
+    html.magnifier-enabled,
+    html.magnifier-enabled * {
+      cursor: none !important;
+    }
+    #magnifier-root {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 90px;
+      height: 90px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+      opacity: 0;
+      overflow: visible;
+      contain: none;
+    }
+    #magnifier-root.is-visible {
+      display: block;
+      opacity: 1;
+    }
+    .magnifier-handle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 32px;
+      margin-left: -4px;
+      margin-top: -16px;
+      background: #14382A;
+      border: 1px solid #0E291E;
+      border-radius: 999px;
+      box-shadow: 0 3px 7px rgba(20, 56, 42, 0.35);
+      transform: translate(37px, 37px) rotate(-45deg);
+      z-index: 1;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+    .magnifier-lens {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid #14382A;
+      background: transparent;
+      box-shadow:
+        0 6px 14px rgba(20, 56, 42, 0.32),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+    .magnifier-clone-viewport {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+    .magnifier-clone-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .magnifier-clone-content * {
+      pointer-events: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    .magnifier-clone-content header {
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+    }
+    .magnifier-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.20), rgba(255,255,255,0) 44%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .magnifier-center-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #14382A;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #magnifier-root { display: none !important; }
+      html.magnifier-enabled,
+      html.magnifier-enabled * { cursor: auto !important; }
+    }
+  </style>
 </head>
+<body class="bg-notebook-ruled text-bodyColor font-sans antialiased min-h-screen selection:bg-blush selection:text-forest">
 
-<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased flex flex-col min-h-screen">
+  <header class="sticky top-0 z-40 bg-[#FAF6EF]/95 backdrop-blur-md border-b-2 border-goldenAccent/40 shadow-sm">
+    <div class="h-1.5 w-full bg-gradient-to-r from-goldenHeader via-[#F5BD55] to-goldenAccent"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2 group">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blush/40 text-forest border border-forest/20 shadow-xs" title="Bloom mark">
+          <svg class="w-4 h-4 text-forest transform group-hover:rotate-45 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2.5" fill="#14382A" />
+            <path d="M12 2C12 7 7 12 2 12C7 12 12 17 12 22C12 17 17 12 22 12C17 12 12 7 12 2Z" />
+          </svg>
+        </span>
+        <span class="font-serif font-bold text-xl sm:text-2xl text-forest tracking-tight">Marybell Venezia Rios</span>
+      </a>
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <a href="#work" class="px-3 py-1.5 rounded-md text-sm font-semibold text-secondaryText hover:text-forest hover:bg-forest/5 transition-colors">Work</a>
+        <a href="#methods" class="px-3 py-1.5 rounded-md text-sm font-semibold text-secondaryText hover:text-forest hover:bg-forest/5 transition-colors">Methods</a>
+        <a href="#about" class="px-3 py-1.5 rounded-md text-sm font-semibold text-secondaryText hover:text-forest hover:bg-forest/5 transition-colors">About</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-md text-sm font-semibold text-forest bg-blush hover:bg-[#eab3a9] transition-colors border border-forest/15 shadow-xs">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
-    <div class="flex items-center justify-between px-4 py-4 max-w-7xl mx-auto">
-        <a href="index.html" class="flex items-center gap-2 shrink-0 group">
-            <div class="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-background-dark shadow-glow group-hover:scale-110 transition-transform">
-                <span class="material-symbols-outlined text-base font-bold">flare</span>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+    <section class="relative pt-2 pb-6">
+      <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-4/5 h-44 bg-gradient-to-b from-[#FAD889]/30 via-transparent to-transparent blur-3xl pointer-events-none rounded-full"></div>
+      <div class="relative mx-auto rounded-2xl p-2.5 sm:p-4 bg-[#6A5A4A]/80 notebook-shadow border-4 border-[#4E3F33]">
+        <div class="rounded-xl overflow-hidden bg-[#2D241D] p-1.5 sm:p-2.5 shadow-2xl relative">
+          <div class="absolute top-0 right-16 w-4 h-9 bg-blush shadow-md rounded-b-sm border-x border-b border-forest/20 z-30 transform -rotate-1 hidden sm:block"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 rounded-lg overflow-hidden border border-[#D5C9B3] relative">
+            <div class="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 spine-gradient pointer-events-none z-20"></div>
+
+            <div class="notebook-paper-ruled p-6 sm:p-8 md:p-10 relative flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#D9D0BE] min-h-[460px]">
+              <div class="absolute left-6 top-0 bottom-0 w-[1.5px] bg-[#E78A8A]/35 pointer-events-none hidden sm:block"></div>
+              <div>
+                <div class="flex items-center justify-between text-xs font-mono text-[#7A6B56] pb-3 mb-4 border-b border-[#DFD4C1]">
+                  <span class="flex items-center gap-1.5 tracking-wider uppercase"><span class="w-2 h-2 rounded-full bg-forest"></span> FIELD NOTEBOOK // OCT 29</span>
+                  <span class="font-hand text-base text-forest font-bold tracking-wide">p. 01</span>
+                </div>
+                <div class="space-y-4">
+                  <div class="inline-block px-2.5 py-0.5 rounded-full bg-forest/10 text-forest text-xs font-mono font-bold tracking-wide uppercase border border-forest/20">Role &amp; Discipline</div>
+                  <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] text-forest tracking-tight">Marybell Venezia Rios, <span class="italic text-forest">UX Engineer</span></h1>
+                  <p class="text-base sm:text-lg text-bodyColor font-medium leading-relaxed pt-1">I study how people use health technology, then I design and build clearer, safer ways to use it.</p>
+                </div>
+              </div>
+              <div class="my-6 p-4 sm:p-5 hand-drawn-circle">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="font-hand font-bold text-lg text-forest tracking-wide">Key Research Question</span>
+                </div>
+                <p class="text-sm sm:text-base font-serif italic text-forestDark font-semibold leading-relaxed">"How can health technology feel safer and easier to use, especially when people are stressed, busy, or new to the system?"</p>
+              </div>
+              <div class="pt-3 border-t border-[#DFD4C1] flex items-center justify-between text-xs text-secondaryText">
+                <span class="font-mono text-[11px] text-[#7A6B56]">FOCUS: HUMAN-COMPUTER INTERACTION</span>
+                <span class="font-hand text-sm text-forest font-semibold">Humanitarian Health Tech</span>
+              </div>
             </div>
-            <h2 class="text-lg font-bold tracking-tight group-hover:text-primary transition-colors">MVR</h2>
-        </a>
-        <div class="flex items-center gap-4 md:gap-8 ml-auto">
-            <a class="text-[11px] font-nav font-bold uppercase tracking-wider text-slate-400 nav-item-hover transition-all duration-300" href="portfolio.html">Portfolio</a>
-            <a class="text-[11px] font-nav font-bold uppercase tracking-wider text-slate-400 nav-item-hover transition-all duration-300" href="skills.html">Skills</a>
-            <a class="text-[11px] font-nav font-bold uppercase tracking-wider text-slate-400 nav-item-hover transition-all duration-300" href="about.html">About</a>
-            <a class="text-[11px] font-nav font-bold uppercase tracking-wider text-slate-400 nav-item-hover transition-all duration-300" href="contact.html">Contact</a>
+
+            <div class="notebook-paper-ruled p-6 sm:p-8 md:p-10 relative flex flex-col justify-between min-h-[460px]">
+              <div class="absolute right-6 top-0 bottom-0 w-[1.5px] bg-[#E78A8A]/35 pointer-events-none hidden sm:block"></div>
+              <div>
+                <div class="flex items-center justify-between text-xs font-mono text-[#7A6B56] pb-3 mb-4 border-b border-[#DFD4C1]">
+                  <span class="tracking-wider uppercase text-forest font-semibold">CURRENT LOG // CASE STUDY 01</span>
+                  <span class="font-hand text-base text-forest font-bold tracking-wide">p. 02</span>
+                </div>
+                <div class="space-y-4">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-blush text-forest font-mono text-xs font-bold uppercase border border-forest/15">Capstone Project</span>
+                    <span class="text-xs font-mono text-secondaryText">Research &amp; Prototyping</span>
+                  </div>
+                  <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest tracking-tight">Revive, mental health app for young men</h2>
+                  <div class="p-3.5 bg-paperCream/90 rounded-lg border border-cardBorder shadow-xs">
+                    <p class="text-xs font-mono uppercase tracking-wider text-secondaryText mb-1 font-bold">Capstone Context</p>
+                    <p class="text-sm text-bodyColor leading-relaxed font-medium">A National University final capstone about psychologically safe onboarding.</p>
+                  </div>
+                  <div class="space-y-2 pt-1 text-sm text-bodyColor">
+                    <div class="flex items-start gap-2"><span class="font-mono font-bold text-forest text-xs mt-0.5">QUESTION:</span><span class="text-sm text-secondaryText">How can onboarding feel psychologically safe and reduce stigma for young men seeking emotional support?</span></div>
+                    <div class="flex items-start gap-2"><span class="font-mono font-bold text-forest text-xs mt-0.5">EVIDENCE:</span><span class="text-sm text-secondaryText">Survey with 66 responses, high-fidelity Figma prototype, and usability testing.</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-[#DFD4C1] flex items-center justify-between">
+                <a href="#revive" class="inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-forestDark underline underline-offset-4 decoration-goldenAccent"><span>Read Full Revive Case Study</span><span aria-hidden="true">&rarr;</span></a>
+                <span class="font-hand text-sm text-forest font-bold">Reviewed &amp; Tested</span>
+              </div>
+            </div>
+
+          </div>
         </div>
-    </div>
-</nav>
+      </div>
+    </section>
 
-<section class="max-w-4xl mx-auto px-6 py-20 flex flex-col items-center justify-center min-h-[60vh] text-center">
-    
-    <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-primary/20 mb-8 shadow-glow animate-fade-in-up">
-        <img src="biopic.jpg" 
-             alt="Profile Photo" 
-             class="w-full h-full object-cover">
-    </div>
-
-    <span class="text-primary text-xs font-bold uppercase tracking-[0.2em] mb-4 animate-fade-in-up delay-100">UX Engineer & Digital Designer</span>
-    <h1 class="font-serif text-5xl md:text-6xl text-white mb-6 leading-tight animate-fade-in-up delay-200">
-        Designing with <br/>
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-amber-200">Empathy & Code.</span>
-    </h1>
-    <p class="text-slate-400 max-w-lg text-lg mb-10 leading-relaxed animate-fade-in-up delay-300">
-        I bridge the gap between human needs and technical possibility, creating accessible digital experiences that feel natural.
-    </p>
-    
-    <div class="animate-fade-in-up delay-300">
-        <a href="portfolio.html" class="bg-primary text-background-dark px-10 py-4 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-white transition-all duration-300 shadow-glow hover:scale-105 inline-block">
-            View Portfolio
-        </a>
-    </div>
-</section>
-
-<section class="max-w-7xl mx-auto px-6 pb-24">
-    <div class="grid md:grid-cols-3 gap-6">
-        
-        <a href="coding.html" class="group block relative rounded-xl overflow-hidden aspect-[4/3] border border-primary/20 shadow-lg">
-            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style='background-image: url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop");'></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
-            <div class="absolute bottom-6 left-6">
-                <p class="text-primary text-[10px] font-bold uppercase tracking-widest mb-2">Development</p>
-                <h3 class="text-white font-serif text-2xl group-hover:translate-x-1 transition-transform">Coding Projects</h3>
-            </div>
-        </a>
-
-        <a href="ux-design.html" class="group block relative rounded-xl overflow-hidden aspect-[4/3] border border-primary/20 shadow-lg">
-            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style='background-image: url("https://images.unsplash.com/photo-1586717791821-3f44a5638d48?q=80&w=800&auto=format&fit=crop");'></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
-            <div class="absolute bottom-6 left-6">
-                <p class="text-primary text-[10px] font-bold uppercase tracking-widest mb-2">Research & Design</p>
-                <h3 class="text-white font-serif text-2xl group-hover:translate-x-1 transition-transform">UX Case Studies</h3>
-            </div>
-        </a>
-
-        <a href="visual-design.html" class="group block relative rounded-xl overflow-hidden aspect-[4/3] border border-primary/20 shadow-lg">
-            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style='background-image: url("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop");'></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
-            <div class="absolute bottom-6 left-6">
-                <p class="text-primary text-[10px] font-bold uppercase tracking-widest mb-2">Creative Arts</p>
-                <h3 class="text-white font-serif text-2xl group-hover:translate-x-1 transition-transform">Visual Design</h3>
-            </div>
-        </a>
-
-    </div>
-</section>
-    <section class="max-w-7xl mx-auto px-6 pb-24">
-    <div class="group relative rounded-xl overflow-hidden border border-primary/20 bg-black/20 flex flex-col">
-            <div class="h-48 w-full bg-cover bg-center" style="background-image: url('https://media.licdn.com/dms/image/v2/D5622AQEC3fRmJ-vwqw/feedshare-shrink_2048_1536/B56Zo7VpzTIcAw-/0/1761932182786?e=1771459200&v=beta&t=TF_cQeCORltQnu8MIbMY4-WzemkfNdRY7-ivy8rMH08');"></div>
-            <div class="p-6 flex-grow">
-                <h3 class="text-xl font-bold text-white mb-2">Movie Poster Project</h3>
-                <p class="text-xs text-slate-400 mb-4 line-clamp-2">This project was created in English, Spanish, French, Italian and Korean with Adobe Photoshop and Nano Banana Pro (characters).</p>
-                <a href="https://www.linkedin.com/posts/marybell-rios_uxdesign-accessibility-inclusivedesign-activity-7390079865200246784-Rclh?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABAy-fAB3P9ByQmr4a5IZEHEBtMMEgiVrCs" class="text-primary text-xs font-bold uppercase border-b border-primary hover:text-white transition-colors">View Project</a>
-            </div>
+    <section id="work" class="space-y-6">
+      <div class="bg-forest text-notebookBg px-5 sm:px-8 py-4 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-3 border border-forestDark">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-blush font-semibold block">Portfolio Index</span>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-white tracking-tight">Selected Case Studies</h2>
         </div>
+        <div class="text-xs font-mono text-paperCream/80 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-goldenHeader"></span><span>3 Documented Systems</span></div>
+      </div>
 
-        <div class="group relative rounded-xl overflow-hidden border border-primary/20 bg-black/20 flex flex-col">
-            <div class="h-48 w-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=800&auto=format&fit=crop');"></div>
-            <div class="p-6 flex-grow">
-                <h3 class="text-xl font-bold text-white mb-2">Weather App</h3>
-                <p class="text-xs text-slate-400 mb-4 line-clamp-2">A live weather dashboard built with HTML, CSS, JavaScript, and Axios. It integrates SheCodes Weather, Wikipedia, and Guardian APIs.</p>
-                <a href="WeatherApp/index.html" class="text-primary text-xs font-bold uppercase border-b border-primary hover:text-white transition-colors">Open App</a>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <article id="revive" class="bg-white rounded-xl border border-cardBorder p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between relative overflow-hidden group">
+          <div class="h-1.5 absolute top-0 left-0 right-0 bg-forest"></div>
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-forest/10 text-forest font-mono text-xs font-bold border border-forest/20">Research and Prototyping</span><span class="font-mono text-xs text-secondaryText">01 / 03</span></div>
+            <h3 class="font-serif font-bold text-2xl text-forest tracking-tight">Revive</h3>
+            <p class="text-xs font-mono text-secondaryText uppercase tracking-wider font-semibold">National University Final Capstone</p>
+            <p class="text-sm font-semibold text-forestDark">A mental health app for young men.</p>
+            <div class="bg-notebookBg/80 p-3 rounded-lg border border-cardBorder/80 space-y-2">
+              <p class="text-xs text-secondaryText"><strong class="text-forest font-semibold">Research question:</strong> How can onboarding feel psychologically safe and reduce stigma for young men seeking emotional support?</p>
+              <p class="text-xs text-secondaryText"><strong class="text-forest font-semibold">Methods:</strong> Survey with 66 responses, Figma prototype, and usability testing.</p>
             </div>
-        </div>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cardBorder/60 flex items-center justify-between text-xs"><span class="font-mono text-secondaryText">Status: Capstone Completed</span><span class="font-bold text-forest">Details &rarr;</span></div>
+        </article>
 
-        <div class="group relative rounded-xl overflow-hidden border border-primary/20 bg-black/20 flex flex-col">
-            <div class="p-6 flex-grow">
-                <h3 class="text-xl font-bold text-white mb-2">Album Cover Redesign</h3>
-                <p class="text-xs text-slate-400 mb-4 line-clamp-2">This is a album cover redesign of Regina Spektor's album "Begin to Hope". The program used was Adobe Illustrator.</p>
-                <a href="https://www.linkedin.com/posts/marybell-rios_digitalmediadesign-vectorgraphics-adobeillustrator-activity-7376386962271735808-gxCY?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABAy-fAB3P9ByQmr4a5IZEHEBtMMEgiVrCs" class="text-primary text-xs font-bold uppercase border-b border-primary hover:text-white transition-colors">View Redesign</a>
+        <article class="bg-white rounded-xl border border-cardBorder p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between relative overflow-hidden group">
+          <div class="h-1.5 absolute top-0 left-0 right-0 bg-forest"></div>
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-forest/10 text-forest font-mono text-xs font-bold border border-forest/20">UX Research and Accessibility</span><span class="font-mono text-xs text-secondaryText">02 / 03</span></div>
+            <h3 class="font-serif font-bold text-2xl text-forest tracking-tight leading-snug">Orange Blossom Alliance, TeleClinic-Ops</h3>
+            <p class="text-xs font-mono text-secondaryText uppercase tracking-wider font-semibold">UX &amp; Accessibility Micro-Internship &bull; Nov 9 &ndash; Dec 6, 2026</p>
+            <p class="text-sm text-bodyColor leading-relaxed">Evaluated patient and clinician workflows for intake, active cases, urgent escalation, follow-up, and archive.</p>
+            <div class="bg-notebookBg/80 p-3 rounded-lg border border-cardBorder/80 space-y-1.5 text-xs text-secondaryText">
+              <p><strong class="text-forest font-semibold">Data Scope:</strong> Tested with test data only; used no real patient data, and did not build the software.</p>
+              <p><strong class="text-forest font-semibold">Deliverables:</strong> Prioritized findings, accessibility recommendations, and final presentation and handover.</p>
             </div>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cardBorder/60 flex items-center justify-between text-xs"><span class="font-mono text-secondaryText">Focus: Workflow Auditing</span><span class="font-bold text-forest">Details &rarr;</span></div>
+        </article>
+
+        <article class="bg-white rounded-xl border border-cardBorder p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between relative overflow-hidden group">
+          <div class="h-1.5 absolute top-0 left-0 right-0 bg-forest"></div>
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-forest/10 text-forest font-mono text-xs font-bold border border-forest/20">UX Engineering</span><span class="font-mono text-xs text-secondaryText">03 / 03</span></div>
+            <h3 class="font-serif font-bold text-2xl text-forest tracking-tight">Weather App</h3>
+            <p class="text-xs font-mono text-secondaryText uppercase tracking-wider font-semibold">Live Interactive Dashboard</p>
+            <p class="text-sm text-bodyColor leading-relaxed">A live weather dashboard built with HTML, CSS, JavaScript, and Axios.</p>
+            <div class="bg-notebookBg/80 p-3 rounded-lg border border-cardBorder/80 space-y-1.5 text-xs text-secondaryText">
+              <p class="font-semibold text-forest">API Integrations:</p>
+              <ul class="list-disc list-inside space-y-0.5 text-secondaryText"><li>SheCodes Weather API</li><li>Wikipedia API</li><li>Guardian API</li></ul>
+            </div>
+          </div>
+          <div class="pt-4 mt-4 border-t border-cardBorder/60 flex items-center justify-between text-xs"><span class="font-mono text-secondaryText">Stack: JS + Axios</span><a href="WeatherApp/index.html" class="font-bold text-forest">View live app &rarr;</a></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="space-y-4 pt-2">
+      <div class="flex flex-wrap items-baseline justify-between border-b border-cardBorder pb-3 gap-2">
+        <div>
+          <h3 class="font-serif font-bold text-2xl text-forest">More Coding Work</h3>
+          <p class="text-xs font-mono text-secondaryText">Lightweight technical experiments &amp; interaction implementations</p>
         </div>
-
-</section>
-
-<footer class="bg-background-light dark:bg-background-dark border-t border-primary/5 mt-auto">
-    <div class="flex justify-around items-center px-6 pt-4 pb-4">
-        <a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="index.html">
-            <span class="material-symbols-outlined">home</span>
-            <span class="text-[10px] font-bold uppercase">Home</span>
-        </a>
-        <a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="portfolio.html">
-            <span class="material-symbols-outlined">grid_view</span>
-            <span class="text-[10px] font-bold uppercase">Work</span>
-        </a>
-        <a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="skills.html">
-            <span class="material-symbols-outlined">terminal</span>
-            <span class="text-[10px] font-bold uppercase">skills</span>
-        </a>
-        <a class="flex flex-col items-center gap-1 text-slate-500 hover:text-primary transition-colors" href="contact.html">
-            <span class="material-symbols-outlined">mail</span>
-            <span class="text-[10px] font-bold uppercase">Contact</span>
-        </a>
-    </div>
-    <div class="flex flex-col items-center justify-center py-6 border-t border-primary/5 bg-primary/5">
-        <div class="flex items-center gap-6 mb-4">
-            <a href="#" class="text-slate-500 hover:text-primary transition-colors"><span class="text-xs font-bold uppercase tracking-widest">LinkedIn</span></a>
-            <a href="#" class="text-slate-500 hover:text-primary transition-colors"><span class="text-xs font-bold uppercase tracking-widest">GitHub</span></a>
-            <a href="#" class="text-slate-500 hover:text-primary transition-colors"><span class="text-xs font-bold uppercase tracking-widest">Instagram</span></a>
+        <a href="#work" class="text-xs font-mono font-bold text-forest hover:text-goldenAccent underline underline-offset-2">See Weather App above &uarr;</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white/90 rounded-lg border border-cardBorder p-4 shadow-2xs hover:border-forest/40 transition-colors">
+          <div class="flex items-center justify-between mb-2"><span class="px-2 py-0.5 rounded bg-notebookBg text-secondaryText font-mono text-[11px] font-bold border border-cardBorder">Coding Sample</span></div>
+          <h4 class="font-serif font-bold text-lg text-forest mb-1"><a href="coffee-webpage.html" class="hover:underline">Coffee Webpage</a></h4>
+          <p class="text-xs text-bodyColor leading-relaxed">A simple HTML, CSS, and JavaScript page called <strong class="text-forest">Coffee is Delicious</strong>, with a Buy Coffee button that asks for a name and shows a thank you message.</p>
         </div>
-        <h3 class="text-xl font-bold tracking-tight text-slate-300">MVR</h3>
-        <p class="text-[9px] font-mono leading-relaxed text-slate-500 mt-2">©2026 Marybell Venezia Rios.</p>
-    </div>
-</footer>
+        <div class="bg-white/90 rounded-lg border border-cardBorder p-4 shadow-2xs hover:border-forest/40 transition-colors">
+          <div class="flex items-center justify-between mb-2"><span class="px-2 py-0.5 rounded bg-notebookBg text-secondaryText font-mono text-[11px] font-bold border border-cardBorder">Coding Sample</span></div>
+          <h4 class="font-serif font-bold text-lg text-forest mb-1"><a href="korean-weather.html" class="hover:underline">Korean Weather Page</a></h4>
+          <p class="text-xs text-bodyColor leading-relaxed">A static HTML and CSS page for Seoul, South Korea only, with fixed temperatures and a 7 day forecast. It has no JavaScript and no live data.</p>
+        </div>
+        <div class="bg-white/90 rounded-lg border border-cardBorder p-4 shadow-2xs hover:border-forest/40 transition-colors">
+          <div class="flex items-center justify-between mb-2"><span class="px-2 py-0.5 rounded bg-notebookBg text-secondaryText font-mono text-[11px] font-bold border border-cardBorder">Coding Sample</span></div>
+          <h4 class="font-serif font-bold text-lg text-forest mb-1"><a href="background-button.html" class="hover:underline">Theme Toggle Page</a></h4>
+          <p class="text-xs text-bodyColor leading-relaxed">An interactive HTML, CSS, and JavaScript page with a Change Theme button that switches between light and dark modes.</p>
+        </div>
+      </div>
+    </section>
 
+    <section class="space-y-6 pt-4">
+      <div class="border-b border-cardBorder pb-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-secondaryText font-semibold">Process &amp; Methodology</span>
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-forest">How I Work</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-cardBorder p-5 shadow-2xs relative"><div class="flex items-center gap-2 mb-3"><span class="w-6 h-6 rounded-full bg-forest text-white font-mono text-xs flex items-center justify-center font-bold">1</span><h4 class="font-serif font-bold text-xl text-forest">Discover</h4></div><p class="text-sm text-bodyColor leading-relaxed">Understand the problem, the users, and the constraints through research and conversation.</p></div>
+        <div class="bg-white rounded-xl border border-cardBorder p-5 shadow-2xs relative"><div class="flex items-center gap-2 mb-3"><span class="w-6 h-6 rounded-full bg-forest text-white font-mono text-xs flex items-center justify-center font-bold">2</span><h4 class="font-serif font-bold text-xl text-forest">Design</h4></div><p class="text-sm text-bodyColor leading-relaxed">Sketch, wireframe, and prototype a clear solution.</p></div>
+        <div class="bg-white rounded-xl border border-cardBorder p-5 shadow-2xs relative"><div class="flex items-center gap-2 mb-3"><span class="w-6 h-6 rounded-full bg-forest text-white font-mono text-xs flex items-center justify-center font-bold">3</span><h4 class="font-serif font-bold text-xl text-forest">Build</h4></div><p class="text-sm text-bodyColor leading-relaxed">Make a working version with clean, maintainable code.</p></div>
+        <div class="bg-white rounded-xl border border-cardBorder p-5 shadow-2xs relative"><div class="flex items-center gap-2 mb-3"><span class="w-6 h-6 rounded-full bg-forest text-white font-mono text-xs flex items-center justify-center font-bold">4</span><h4 class="font-serif font-bold text-xl text-forest">Test</h4></div><p class="text-sm text-bodyColor leading-relaxed">Check it with real tasks, accessibility checks, and iteration.</p></div>
+      </div>
+    </section>
+
+    <section id="methods" class="bg-white rounded-xl border border-cardBorder p-6 sm:p-8 shadow-sm">
+      <div class="border-b border-cardBorder pb-3 mb-5">
+        <span class="text-xs font-mono uppercase tracking-widest text-secondaryText font-semibold">Practices &amp; Technologies</span>
+        <h3 class="font-serif font-bold text-2xl text-forest">Methods and Tools</h3>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-semibold text-forest">User Research</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-semibold text-forest">Usability Testing</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-semibold text-forest">Accessibility Audits including WCAG and Lighthouse</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-semibold text-forest">Wireframing and Prototyping</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-semibold text-forest">Figma</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-semibold text-forest">Miro</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">HTML</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">CSS</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">JavaScript</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">Python</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">GitHub</span>
+        <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">Visual Studio Code</span>
+      </div>
+    </section>
+
+    <section id="about" class="bg-paperCream rounded-xl border border-cardBorder p-6 sm:p-8 relative overflow-hidden shadow-sm">
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/10 text-forest text-xs font-mono font-bold uppercase border border-forest/20"><span>Background &amp; Clinical Perspective</span></div>
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-forest tracking-tight">About Marybell</h3>
+        <div class="space-y-4 text-base sm:text-lg text-bodyColor leading-relaxed font-normal">
+          <p>Marybell is a National University Digital Media Design senior based in San Diego, California, graduating in March 2027.</p>
+          <p>She spent about eight years as a behavioral technician providing cognitive care for people with developmental disabilities, and she previously worked as a telemetry technician.</p>
+          <p class="font-medium text-forest italic border-l-2 border-goldenAccent pl-4 py-1">"That work taught her to listen closely, notice where people get stuck, and design support around the person, not around the system."</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact" class="bg-blush border-t-2 border-forest/20 mt-20 pt-12 pb-14 text-forest">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <div class="space-y-2">
+        <span class="font-mono text-xs uppercase tracking-widest text-forest/80 font-bold block">Inquiries &amp; Collaboration</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-forest tracking-tight">Let's work together.</h2>
+        <p class="text-sm sm:text-base text-forest/90 max-w-xl mx-auto font-medium">Interested in discussing human-computer interaction, health tech accessibility, or UX engineering?</p>
+      </div>
+      <div class="pt-2 flex flex-col items-center justify-center gap-4">
+        <span class="inline-flex items-center justify-center px-8 py-3.5 rounded-lg bg-forest text-white font-semibold text-base shadow-md">Contact Marybell</span>
+        <div class="text-xs font-mono text-forest/80 flex items-center justify-center gap-3 pt-2"><span>Direct Contact: [Placeholder]</span><span>&bull;</span><span>Location: San Diego, CA</span></div>
+      </div>
+      <div class="pt-8 border-t border-forest/15 flex flex-col sm:flex-row items-center justify-between text-xs text-forest/70 font-mono gap-2">
+        <span>&copy; 2026 Marybell Venezia Rios. UX Engineer.</span>
+        <span>Humanitarian Health Tech &amp; HCI</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var finePointer = window.matchMedia('(pointer: fine)');
+      var coarsePointer = window.matchMedia('(pointer: coarse)');
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!finePointer.matches || coarsePointer.matches || reducedMotion.matches) return;
+
+      var ZOOM = 1.8;
+      var SIZE = 90;
+
+      document.documentElement.classList.add('magnifier-enabled');
+
+      var root = document.createElement('div');
+      root.id = 'magnifier-root';
+      root.setAttribute('aria-hidden', 'true');
+
+      var handle = document.createElement('div');
+      handle.className = 'magnifier-handle';
+
+      var lens = document.createElement('div');
+      lens.className = 'magnifier-lens';
+
+      var viewport = document.createElement('div');
+      viewport.className = 'magnifier-clone-viewport';
+
+      var cloneContent = document.createElement('div');
+      cloneContent.className = 'magnifier-clone-content ' + document.body.className;
+      cloneContent.setAttribute('aria-hidden', 'true');
+
+      var glare = document.createElement('div');
+      glare.className = 'magnifier-glare';
+
+      var dot = document.createElement('div');
+      dot.className = 'magnifier-center-dot';
+
+      viewport.appendChild(cloneContent);
+      lens.appendChild(viewport);
+      lens.appendChild(glare);
+      root.appendChild(handle);
+      root.appendChild(lens);
+      root.appendChild(dot);
+      document.body.appendChild(root);
+
+      var clonedHeader = null;
+
+      function buildClone() {
+        while (cloneContent.firstChild) cloneContent.removeChild(cloneContent.firstChild);
+        var width = document.body.offsetWidth || document.documentElement.clientWidth;
+        var height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+        cloneContent.style.width = width + 'px';
+        cloneContent.style.minWidth = width + 'px';
+        cloneContent.style.height = height + 'px';
+        cloneContent.style.minHeight = height + 'px';
+
+        var nodes = [];
+        for (var i = 0; i < document.body.childNodes.length; i++) {
+          var n = document.body.childNodes[i];
+          if (n === root || n === undefined) continue;
+          if (n.nodeType === 1 && (n.tagName === 'SCRIPT' || n.id === 'magnifier-root')) continue;
+          nodes.push(n);
+        }
+        for (var j = 0; j < nodes.length; j++) {
+          var cloned = nodes[j].cloneNode(true);
+          if (cloned.nodeType === 1) {
+            cloned.removeAttribute('id');
+            var descendants = cloned.querySelectorAll ? cloned.querySelectorAll('[id]') : [];
+            for (var k = 0; k < descendants.length; k++) descendants[k].removeAttribute('id');
+            var focusables = cloned.querySelectorAll ? cloned.querySelectorAll('a, button, input, textarea, select, [tabindex]') : [];
+            for (var m = 0; m < focusables.length; m++) {
+              focusables[m].setAttribute('tabindex', '-1');
+              focusables[m].setAttribute('aria-hidden', 'true');
+            }
+          }
+          cloneContent.appendChild(cloned);
+        }
+        clonedHeader = cloneContent.querySelector('header');
+        if (clonedHeader) {
+          clonedHeader.style.top = window.scrollY + 'px';
+          // The cloned header is positioned absolutely (see CSS), which takes
+          // it out of the clone's flow. In the real page the sticky header
+          // still occupies its height at the top of the document, so reserve
+          // exactly that height at the top of the clone. Without this spacer
+          // every cloned element below the header sits one header-height too
+          // high, and the lens shows content well below the cursor instead of
+          // the content directly underneath it.
+          var realHeader = document.querySelector('header');
+          var headerHeight = realHeader ? realHeader.offsetHeight : 0;
+          cloneContent.style.paddingTop = headerHeight + 'px';
+        } else {
+          cloneContent.style.paddingTop = '';
+        }
+      }
+
+      buildClone();
+
+      var lastX = -9999, lastY = -9999, visible = false, ticking = false;
+
+      function update() {
+        ticking = false;
+        if (!visible) return;
+        root.style.left = lastX + 'px';
+        root.style.top = lastY + 'px';
+        var pageX = lastX + window.scrollX;
+        var pageY = lastY + window.scrollY;
+        // Center of the lens viewport in its own coordinates. The viewport
+        // sits inside the lens border, so its size is the outer size minus
+        // the border on both sides; using the outer size here would push
+        // the magnified point down and to the right of center. The clone is
+        // translated so the document point under the cursor (pageX, pageY)
+        // lands exactly on this center: straight up and down, no diagonal
+        // or sideways offset, and correct at any scroll position.
+        var centerX = (viewport.clientWidth || (SIZE - 4)) / 2;
+        var centerY = (viewport.clientHeight || (SIZE - 4)) / 2;
+        var offsetX = centerX - pageX * ZOOM;
+        var offsetY = centerY - pageY * ZOOM;
+        cloneContent.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + ZOOM + ')';
+        if (clonedHeader) clonedHeader.style.top = window.scrollY + 'px';
+      }
+      function requestUpdate() {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      }
+      function show() {
+        if (!visible) { visible = true; root.classList.add('is-visible'); }
+      }
+      function hide() {
+        visible = false;
+        root.classList.remove('is-visible');
+      }
+
+      document.addEventListener('mousemove', function (e) {
+        lastX = e.clientX; lastY = e.clientY;
+        show();
+        requestUpdate();
+      }, { passive: true });
+      document.addEventListener('mouseleave', hide, { passive: true });
+      document.documentElement.addEventListener('mouseleave', hide, { passive: true });
+      window.addEventListener('blur', hide);
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+
+      var resizeTimer = null;
+      window.addEventListener('resize', function () {
+        if (resizeTimer) window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () { buildClone(); requestUpdate(); }, 180);
+      }, { passive: true });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { buildClone(); requestUpdate(); });
+      }
+      window.addEventListener('load', function () { buildClone(); requestUpdate(); });
+    })();
+  </script>
 </body>
 </html>
