@@ -73,6 +73,17 @@
           cloneContent.appendChild(cloned);
         }
         clonedHeader = cloneContent.querySelector('header');
+        // Show the finished page inside the lens: any cloned section
+        // still in its pre-fade-in state (opacity 0.18, shifted down
+        // 14px) must read as fully visible and unshifted, and lazy
+        // images (the footer Polaroid) must actually load in the clone.
+        var faded = cloneContent.querySelectorAll('.glide-in');
+        for (var f = 0; f < faded.length; f++) faded[f].classList.add('is-visible');
+        var imgs = cloneContent.querySelectorAll('img');
+        for (var im = 0; im < imgs.length; im++) {
+          imgs[im].setAttribute('loading', 'eager');
+          imgs[im].removeAttribute('fetchpriority');
+        }
         if (clonedHeader) {
           clonedHeader.style.top = window.scrollY + 'px';
           // The cloned header is positioned absolutely (see CSS), which takes
@@ -91,6 +102,20 @@
       }
 
       buildClone();
+
+      // Let the fade-in code rebuild the lens copy once a section has
+      // finished fading in, so the lens never keeps a stale faint copy.
+      window.__rebuildMagnifier = function () { buildClone(); requestUpdate(); };
+      var rebuildTimer = null;
+      function rebuildSoon() {
+        if (rebuildTimer) window.clearTimeout(rebuildTimer);
+        rebuildTimer = window.setTimeout(function () { buildClone(); requestUpdate(); }, 650);
+      }
+      window.addEventListener('magnifier-rebuild', rebuildSoon);
+      window.addEventListener('scroll', function () {
+        if (rebuildTimer) window.clearTimeout(rebuildTimer);
+        rebuildTimer = window.setTimeout(function () { buildClone(); requestUpdate(); }, 600);
+      }, { passive: true });
 
       var lastX = -9999, lastY = -9999, visible = false, ticking = false;
 
@@ -157,11 +182,11 @@
       if (!('IntersectionObserver' in window)) { showAll(); return; }
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); window.dispatchEvent(new Event('magnifier-rebuild')); }
         });
       }, { threshold: 0.08, rootMargin: '0px 0px 160px 0px' });
       sections.forEach(function (el) { observer.observe(el); });
-      setTimeout(showAll, 1500);
+      setTimeout(function () { showAll(); window.dispatchEvent(new Event('magnifier-rebuild')); }, 1500);
     })();
 
 /* Anchor glide: one mechanism only. scrollIntoView respects the

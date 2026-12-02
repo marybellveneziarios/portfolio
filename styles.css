@@ -121,6 +121,16 @@
       animation: none !important;
       transition: none !important;
     }
+    /* The lens must always show the finished page, never the faint
+       pre-fade-in copy: sections below the fold start at opacity 0.18
+       with a 14px downward shift, and the clone used to keep that
+       half-faded state. Force every cloned section fully visible and
+       unshifted, so Methods, About and the footer magnify clearly. */
+    .magnifier-clone-content .glide-in,
+    .magnifier-clone-content .glide-in.is-visible {
+      opacity: 1 !important;
+      transform: none !important;
+    }
     .magnifier-clone-content header {
       position: absolute !important;
       left: 0 !important;
@@ -131,7 +141,7 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.20), rgba(255,255,255,0) 44%);
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.08), rgba(255,255,255,0) 44%);
       pointer-events: none;
       z-index: 3;
     }
