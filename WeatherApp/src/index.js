@@ -49,8 +49,10 @@ function displayWeatherData(response) {
 
 function displayWikipediaData(response, city) {
   let summary = response.data.extract;
-  let backgroundImageUrl = response.data.originalimage.source; // Fallback image if no original image is available
-  document.body.style.backgroundImage = `url(${backgroundImageUrl})`;
+  // Some pages have no image, so only set a background when one exists.
+  if (response.data.originalimage && response.data.originalimage.source) {
+    document.body.style.backgroundImage = `url(${response.data.originalimage.source})`;
+  }
   let wikipediaElement = document.querySelector("#wikipedia-summary");
   let wikipediaCityElement = document.querySelector("#wikipedia-city");
 
@@ -58,37 +60,74 @@ function displayWikipediaData(response, city) {
   wikipediaElement.innerHTML = summary;
 }
 
-function displayGuardianNewsData(response, city) {
-  let articles = response.data.response.results;
-  let newsListElement = document.querySelector("#guardian-news-list");
-  let guardianCityElement = document.querySelector("#guardian-city");
+// Hacker News (Algolia search) replaced The Guardian, whose test API key
+// is rejected with a 401. No key or signup is needed for this one.
+// It returns tech stories, so we keep only stories that actually mention
+// the searched city as a whole word, for example Madrid, not madrigal.
+function displayNewsData(response, city) {
+  let newsListElement = document.querySelector("#news-list");
+  let newsCityElement = document.querySelector("#news-city");
   newsListElement.innerHTML = ""; // Clear previous results
 
-  guardianCityElement.innerHTML = city;
+  newsCityElement.innerHTML = city;
+
+  let cityPattern = new RegExp("\\b" + city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+  let articles = (response.data.hits || []).filter(function (article) {
+    return article.title && article.url && cityPattern.test(article.title);
+  });
+
+  if (articles.length === 0) {
+    let listItem = document.createElement("li");
+    listItem.textContent = "No recent Hacker News stories found for " + city + ".";
+    newsListElement.appendChild(listItem);
+    return;
+  }
 
   articles.slice(0, 3).forEach((article) => {
     let listItem = document.createElement("li");
     let link = document.createElement("a");
-    link.href = article.webUrl;
-    link.textContent = article.webTitle;
+    link.href = article.url;
+    link.textContent = article.title;
     link.target = "_blank"; // Open in a new tab
     listItem.appendChild(link);
     newsListElement.appendChild(listItem);
   });
 }
 
+function displayNewsError(city) {
+  let newsListElement = document.querySelector("#news-list");
+  let newsCityElement = document.querySelector("#news-city");
+  newsCityElement.innerHTML = city;
+  newsListElement.innerHTML = "";
+  let listItem = document.createElement("li");
+  listItem.textContent = "News is unavailable right now. Please try searching again.";
+  newsListElement.appendChild(listItem);
+}
+
 // Function that makes the API request using Axios
 function searchCity(city) {
   // Your SheCodes API credentials (make sure to use your unique key from the lesson!)
   let weatherApiKey = "o44a093bd43a3f62a8tb81a54c5381d0";
-  let weatherApiUrl = `https://api.shecodes.io/weather/v1/current?query=${city}&key=${weatherApiKey}&units=metric`;
-  let wikipediaApiUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${city}`;
-  let guardianNewsApiUrl = `https://content.guardianapis.com/search?q=${city}&api-key=test`;
+  let encodedCity = encodeURIComponent(city);
+  // Wikipedia page titles do not include the country, so "Madrid, Spain"
+  // looks up the Madrid page instead of failing.
+  let wikiCity = encodeURIComponent(city.split(",")[0].trim());
+  let weatherApiUrl = `https://api.shecodes.io/weather/v1/current?query=${encodedCity}&key=${weatherApiKey}&units=metric`;
+  let wikipediaApiUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${wikiCity}`;
+  // Hacker News search, no API key needed. Relevance order, so the most
+  // on-topic stories come first.
+  let newsApiUrl = `https://hn.algolia.com/api/v1/search?query=${encodedCity}&tags=story&hitsPerPage=10`;
 
   // Send a GET request to the API server, then run displayWeatherData when it responds
-  axios.get(weatherApiUrl).then(displayWeatherData);
-  axios.get(wikipediaApiUrl).then((response) => displayWikipediaData(response, city));
-  axios.get(guardianNewsApiUrl).then((response) => displayGuardianNewsData(response, city));
+  axios.get(weatherApiUrl).then(displayWeatherData).catch(function (error) {
+    console.log("Weather request failed.", error);
+  });
+  axios.get(wikipediaApiUrl).then((response) => displayWikipediaData(response, city)).catch(function (error) {
+    console.log("Wikipedia request failed.", error);
+  });
+  axios.get(newsApiUrl).then((response) => displayNewsData(response, city)).catch(function () {
+    displayNewsError(city);
+  });
 }
 
 // Your original search function, now upgraded to trigger our API call!
