@@ -188,7 +188,9 @@
     /* Polaroid contact photo: white frame, wavy squiggly outer edge, long bottom */
     .polaroid-photo { width: 288px; max-width: 100%; flex-shrink: 0; transform: rotate(-2deg); filter: drop-shadow(0 10px 18px rgba(20, 56, 42, 0.28)); }
     @media (min-width: 640px) { .polaroid-photo { width: 340px; } }
-    .polaroid-frame { background: #FFFFFF; padding: 14px 14px 0 14px; clip-path: polygon(0% 2%, 4% 0%, 9% 1.5%, 15% 0%, 22% 1.5%, 30% 0%, 38% 1.5%, 46% 0%, 54% 1.5%, 62% 0%, 70% 1.5%, 78% 0%, 86% 1.5%, 93% 0%, 98% 2%, 100% 8%, 98.5% 15%, 100% 23%, 98.5% 31%, 100% 40%, 98.5% 48%, 100% 57%, 98.5% 65%, 100% 74%, 98.5% 82%, 100% 90%, 98% 98%, 93% 100%, 86% 98.5%, 78% 100%, 70% 98.5%, 62% 100%, 54% 98.5%, 46% 100%, 38% 98.5%, 30% 100%, 22% 98.5%, 15% 100%, 9% 98.5%, 4% 100%, 0% 97%, 1.5% 90%, 0% 82%, 1.5% 74%, 0% 65%, 1.5% 57%, 0% 48%, 1.5% 40%, 0% 31%, 1.5% 23%, 0% 15%, 1.5% 8%); }
+    .polaroid-frame { background: transparent; padding: 14px 14px 0 14px; position: relative; }
+    .polaroid-frame::before { content: ""; position: absolute; inset: 0; background: #FFFFFF; z-index: 0; clip-path: polygon(0% 2%, 4% 0%, 9% 1.5%, 15% 0%, 22% 1.5%, 30% 0%, 38% 1.5%, 46% 0%, 54% 1.5%, 62% 0%, 70% 1.5%, 78% 0%, 86% 1.5%, 93% 0%, 98% 2%, 100% 8%, 98.5% 15%, 100% 23%, 98.5% 31%, 100% 40%, 98.5% 48%, 100% 57%, 98.5% 65%, 100% 74%, 98.5% 82%, 100% 90%, 98% 98%, 93% 100%, 86% 98.5%, 78% 100%, 70% 98.5%, 62% 100%, 54% 98.5%, 46% 100%, 38% 98.5%, 30% 100%, 22% 98.5%, 15% 100%, 9% 98.5%, 4% 100%, 0% 97%, 1.5% 90%, 0% 82%, 1.5% 74%, 0% 65%, 1.5% 57%, 0% 48%, 1.5% 40%, 0% 31%, 1.5% 23%, 0% 15%, 1.5% 8%); }
+    .polaroid-frame > * { position: relative; z-index: 1; }
     .polaroid-image { border: 2px solid #000000; box-sizing: border-box; }
     .polaroid-image img { display: block; width: 100%; height: auto; }
-    .polaroid-frame figcaption { font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700; color: #14382A; text-align: center; padding: 34px 8px 52px 8px; }
+    .polaroid-frame figcaption { font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700; color: #14382A; text-align: center; padding: 34px 8px 64px 8px; line-height: 1.2; }
