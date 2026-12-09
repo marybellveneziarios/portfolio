@@ -13,15 +13,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Weather App | Marybell Venezia Rios, UX Engineer</title>
-  <meta name="description" content="Weather App is a live dashboard Marybell Venezia Rios built with HTML, CSS, JavaScript, and Axios, using the SheCodes Weather, Wikipedia, and Guardian APIs.">
+  <meta name="description" content="Weather App is a live dashboard Marybell Venezia Rios built with HTML, CSS, JavaScript, and Axios, using the SheCodes Weather, Wikipedia, and Hacker News search (Algolia) APIs.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Weather App | Marybell Venezia Rios, UX Engineer">
-  <meta property="og:description" content="Weather App is a live dashboard Marybell Venezia Rios built with HTML, CSS, JavaScript, and Axios, using the SheCodes Weather, Wikipedia, and Guardian APIs.">
+  <meta property="og:description" content="Weather App is a live dashboard Marybell Venezia Rios built with HTML, CSS, JavaScript, and Axios, using the SheCodes Weather, Wikipedia, and Hacker News search (Algolia) APIs.">
   <meta property="og:url" content="https://marybellveneziarios.github.io/portfolio/weather-app.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Weather App | Marybell Venezia Rios, UX Engineer">
-  <meta name="twitter:description" content="Weather App is a live dashboard Marybell Venezia Rios built with HTML, CSS, JavaScript, and Axios, using the SheCodes Weather, Wikipedia, and Guardian APIs.">
+  <meta name="twitter:description" content="Weather App is a live dashboard Marybell Venezia Rios built with HTML, CSS, JavaScript, and Axios, using the SheCodes Weather, Wikipedia, and Hacker News search (Algolia) APIs.">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,7 +112,7 @@
       <div class="border-b border-cardBorder pb-2">
         <span class="text-xs font-mono uppercase tracking-widest text-secondaryText font-semibold">Layout preview, not a screenshot</span>
         <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">What the app looks like</h2>
-        <p class="text-sm text-secondaryText pt-1">This is a clean HTML and CSS preview of the layout, with Paris as the example city. It is not a screenshot. The default city in the file is Paris, with current weather, humidity, wind, a Wikipedia summary, and Guardian news. I show it as the default view in the file, not as live weather right now.</p>
+        <p class="text-sm text-secondaryText pt-1">This is a clean HTML and CSS preview of the layout, with Paris as the example city. It is not a screenshot. The default city in the file is Paris, with current weather, humidity, wind, a Wikipedia summary, and Hacker News stories. I show it as the default view in the file, not as live weather right now.</p>
       </div>
       <div class="bg-white rounded-xl border border-cardBorder p-5 sm:p-6 shadow-sm">
         <div class="max-w-xl mx-auto space-y-4">
@@ -134,8 +134,8 @@
             <p class="text-sm text-bodyColor leading-relaxed">A Wikipedia summary about the area, so I can read about the place I searched for.</p>
           </div>
           <div class="rounded-lg border border-cardBorder bg-notebookBg p-4 space-y-1.5">
-            <p class="text-xs font-mono uppercase tracking-wider text-secondaryText font-bold">Latest news about Paris</p>
-            <p class="text-sm text-bodyColor leading-relaxed">Guardian news about the area, so the page gives context as well as conditions.</p>
+            <p class="text-xs font-mono uppercase tracking-wider text-secondaryText font-bold">Hacker News stories about Paris</p>
+            <p class="text-sm text-bodyColor leading-relaxed">Hacker News stories that mention Paris, so the page gives context as well as conditions.</p>
           </div>
           <p class="text-xs text-secondaryText text-center">Values in the live app update when I search a city. This preview shows the layout only.</p>
         </div>
@@ -163,8 +163,8 @@
         </article>
         <article class="bg-white rounded-xl border border-cardBorder p-6 shadow-sm relative overflow-hidden">
           <div class="h-1.5 absolute top-0 left-0 right-0 bg-forest"></div>
-          <h3 class="font-serif font-bold text-xl text-forest">Guardian API</h3>
-          <p class="text-sm text-bodyColor leading-relaxed pt-2">I use this API for news about the area. It adds recent Guardian stories, so I can see what is happening in the place I searched for.</p>
+          <h3 class="font-serif font-bold text-xl text-forest">Hacker News Search (Algolia)</h3>
+          <p class="text-sm text-bodyColor leading-relaxed pt-2">I use Hacker News search, through Algolia, for news. It needs no API key. Stories are ranked by relevance, not by date, so some can be years old. I keep only stories that mention the searched city as a whole word.</p>
         </article>
       </div>
       <div class="bg-paperCream rounded-xl border border-cardBorder p-6 shadow-sm">
@@ -173,7 +173,7 @@
           <li><strong class="text-forest">I search a city.</strong> I type a city name in the search box and submit it.</li>
           <li><strong class="text-forest">I see the current conditions.</strong> I read the current weather for that city, with humidity and wind.</li>
           <li><strong class="text-forest">I read about the place.</strong> I read the Wikipedia summary about the area.</li>
-          <li><strong class="text-forest">I read the news about it.</strong> I scan Guardian news about the area, all on the same page.</li>
+          <li><strong class="text-forest">I read the news about it.</strong> I scan Hacker News stories that mention the city, all on the same page.</li>
         </ol>
         <p class="text-sm text-secondaryText pt-3">I built it with HTML, CSS, JavaScript, and Axios, and I kept the layout simple so the search, the weather, the summary, and the news stay easy to scan.</p>
         <div class="flex flex-wrap gap-2.5 pt-3">
@@ -187,8 +187,8 @@
 
     <section class="bg-white rounded-xl border border-cardBorder p-6 sm:p-8 shadow-sm space-y-3">
       <h2 class="font-serif font-bold text-2xl text-forest">What I can say honestly about it</h2>
-      <p class="text-sm sm:text-base text-bodyColor leading-relaxed">I built this as a working app, and I can show it live. I did not run a formal usability test for this project, and I do not have usability results to report for it, so I am not claiming any. What I can show is the live demo, the three APIs working together, and the code in the portfolio repo under WeatherApp/.</p>
-      <p class="text-sm sm:text-base text-bodyColor leading-relaxed">The live demo link is <a href="WeatherApp/index.html" class="font-bold text-forest underline underline-offset-2">WeatherApp/index.html</a>. I am not adding a separate GitHub code link here, because the app footer in the code has placeholder links, and I do not want to link to a page I have not verified.</p>
+      <p class="text-sm sm:text-base text-bodyColor leading-relaxed">I built this as a working app, and I can show it live. I did not run a formal usability test for this project, and I do not have usability results to report for it, so I am not claiming any. What I can show is the live demo, the three sources working together, SheCodes Weather, Wikipedia, and Hacker News search, and the code in the portfolio repo under WeatherApp/.</p>
+      <p class="text-sm sm:text-base text-bodyColor leading-relaxed">The live demo link is <a href="WeatherApp/index.html" class="font-bold text-forest underline underline-offset-2">WeatherApp/index.html</a>. I am not adding a separate GitHub code link here, because I have not verified that link yet.</p>
     </section>
 
     <section class="space-y-4 pt-2">
