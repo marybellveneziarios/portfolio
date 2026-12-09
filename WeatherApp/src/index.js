@@ -78,7 +78,7 @@ function displayNewsData(response, city) {
 
   if (articles.length === 0) {
     let listItem = document.createElement("li");
-    listItem.textContent = "No recent Hacker News stories found for " + city + ".";
+    listItem.textContent = "No Hacker News stories found for " + city + ".";
     newsListElement.appendChild(listItem);
     return;
   }
