@@ -473,10 +473,6 @@ body.pv-home .pv-statement-kicker {
 body.pv-home .pv-statement-last {
   font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700; color: #14382A; transform: rotate(-2deg);
 }
-body.pv-home .pv-statement-note {
-  font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: #D67A72;
-  margin: 10px 0 0; transform: rotate(-1deg);
-}
 body.pv-home .pv-statement-title {
   font-family: 'Fraunces', Georgia, serif; font-weight: 700; color: #14382A;
   font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.01em; margin: 6px 0 20px;
