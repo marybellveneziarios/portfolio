@@ -68,6 +68,23 @@
         cloneContent.style.height = height + 'px';
         cloneContent.style.minHeight = height + 'px';
 
+        // Capture real rendered sizes before cloning. Cloned images start
+        // with no height until they decode, which collapsed cloned sections
+        // and shifted everything below them, worst at the last section
+        // (Designer Statement): the lens showed fragments or blank space.
+        // Pinning cloned images and sections to the real sizes keeps the
+        // clone in exact register with the page at every scroll depth.
+        var pinSizes = document.body.classList.contains('pv-home');
+        var realImgs = pinSizes ? document.querySelectorAll('img') : [];
+        var realImgSizes = [];
+        for (var ri = 0; ri < realImgs.length; ri++) {
+          if (root.contains(realImgs[ri])) continue;
+          realImgSizes.push([realImgs[ri].offsetWidth, realImgs[ri].offsetHeight]);
+        }
+        var realBlocks = pinSizes ? document.querySelectorAll('main section, main article, footer') : [];
+        var realBlockHeights = [];
+        for (var rb = 0; rb < realBlocks.length; rb++) realBlockHeights.push(realBlocks[rb].offsetHeight);
+
         var nodes = [];
         for (var i = 0; i < document.body.childNodes.length; i++) {
           var n = document.body.childNodes[i];
@@ -102,6 +119,20 @@
         for (var im = 0; im < imgs.length; im++) {
           imgs[im].setAttribute('loading', 'eager');
           imgs[im].removeAttribute('fetchpriority');
+        }
+        if (pinSizes) {
+          for (var pi = 0; pi < imgs.length && pi < realImgSizes.length; pi++) {
+            if (realImgSizes[pi][0] > 0) {
+              imgs[pi].style.width = realImgSizes[pi][0] + 'px';
+              imgs[pi].style.height = realImgSizes[pi][1] + 'px';
+              imgs[pi].style.maxWidth = 'none';
+            }
+          }
+          var clonedBlocks = cloneContent.querySelectorAll('main section, main article, footer');
+          for (var pb = 0; pb < clonedBlocks.length && pb < realBlockHeights.length; pb++) {
+            clonedBlocks[pb].style.height = realBlockHeights[pb] + 'px';
+            clonedBlocks[pb].style.boxSizing = 'border-box';
+          }
         }
         if (clonedHeader) {
           clonedHeader.style.top = window.scrollY + 'px';
