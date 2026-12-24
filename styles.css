@@ -249,71 +249,84 @@ body.pv-home { color-scheme: light only; }
   body.pv-home #work .grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
 }
 
-/* Tiny brain traveling the dotted Research to Design to Engineer path */
-.pv-brainpath { position: relative; height: 80px; margin-top: 18px; width: 100%; max-width: 560px; }
+/* Tiny brain traveling the dotted Research to Design to Engineer path: exact preview brain */
+.pv-brainpath { position: relative; height: 72px; width: 100%; max-width: 560px; margin: -4px auto -2px; }
 .pv-brainpath .pv-track {
-  position: absolute; left: 14%; right: 14%; top: 29px; height: 0;
-  border-top: 3px dotted rgba(214,122,114,0.65);
+  position: absolute; left: 14%; right: 14%; top: 31px; height: 0;
+  border-top: 3px dotted rgba(20,56,42,0.5);
 }
 .pv-brainpath .pv-stop {
-  position: absolute; top: 29px; width: 9px; height: 9px; border-radius: 50%;
-  background: #FBF7EE; border: 2px solid #D67A72; transform: translate(-50%,-50%);
+  position: absolute; top: 31px; width: 11px; height: 11px; border-radius: 50%;
+  background: #FAF5E8; border: 2px solid #14382A; transform: translate(-50%,-50%);
 }
 .pv-brainpath .pv-ring {
-  position: absolute; top: 29px; width: 26px; height: 26px; border-radius: 50%;
+  position: absolute; top: 31px; width: 26px; height: 26px; border-radius: 50%;
   border: 2px solid rgba(221,161,54,0.9); transform: translate(-50%,-50%) scale(0.4);
   opacity: 0; animation: pv-ring 9s ease-in-out infinite;
 }
 .pv-brainpath .pv-label {
-  position: absolute; top: 54px; transform: translateX(-50%);
-  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase; color: #7A6B56; white-space: nowrap;
+  position: absolute; top: 44px; transform: translateX(-50%);
+  font-family: 'Space Mono', monospace; font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: #3A4A41; white-space: nowrap;
+  padding: 2px 8px; border-radius: 999px; background: rgba(250,245,232,0.9);
 }
 .pv-brainpath .pv-brain {
-  position: absolute; top: 29px; left: 14%; width: 54px; height: 44px;
-  transform: translate(-50%,-74%); animation: pv-travel 9s ease-in-out infinite;
+  position: absolute; top: -4px; left: 14%; width: 56px; height: 42px; z-index: 2;
+  transform: translateX(-50%); animation: pv-travel 9s ease-in-out infinite;
+  filter: drop-shadow(0 3px 5px rgba(164,19,60,0.35));
 }
-.pv-brainpath .pv-brain > svg:first-child { display: block; width: 100%; height: auto; overflow: visible; }
+.pv-brainpath .pv-brain > svg:first-child { display: block; width: 100%; height: 100%; overflow: visible; }
 .pv-brainpath .pv-spark {
-  position: absolute; right: -11px; top: -13px; width: 15px; height: 15px;
-  opacity: 0.85; transform: scale(0.55); transform-origin: center; animation: pv-spark 9s ease-in-out infinite;
+  position: absolute; top: -10px; right: -14px; width: 16px; height: 16px;
+  opacity: 1; transform: scale(0.8) rotate(0deg); transform-origin: center;
+  animation: pv-spark 9s ease-in-out infinite;
 }
 .pv-brainpath .pv-l1 { animation: pv-lab1 9s ease-in-out infinite; }
 .pv-brainpath .pv-l2 { animation: pv-lab2 9s ease-in-out infinite; }
 .pv-brainpath .pv-l3 { animation: pv-lab3 9s ease-in-out infinite; }
 .pv-brainpath .pv-r1 { animation-delay: 0s; }
-.pv-brainpath .pv-r2 { animation-delay: 2.7s; }
-.pv-brainpath .pv-r3 { animation-delay: 5.7s; }
+.pv-brainpath .pv-r2 { animation-delay: 3.24s; }
+.pv-brainpath .pv-r3 { animation-delay: 6.48s; }
 @keyframes pv-travel {
-  0%, 14% { left: 14%; opacity: 1; }
-  30%, 47% { left: 50%; opacity: 1; }
-  63%, 82% { left: 86%; opacity: 1; }
-  90% { left: 86%; opacity: 0; }
-  93% { left: 14%; opacity: 0; }
-  100% { left: 14%; opacity: 1; }
+  0% { left: 14%; opacity: 1; transform: translateX(-50%) translateY(0) rotate(-2deg) scale(1); }
+  7% { left: 14%; opacity: 1; transform: translateX(-50%) translateY(0) rotate(0deg) scale(1.08); }
+  14% { left: 14%; opacity: 1; transform: translateX(-50%) translateY(0) rotate(2deg) scale(1); }
+  25% { left: 32%; opacity: 1; transform: translateX(-50%) translateY(-4px) rotate(-3deg) scale(1); }
+  36% { left: 50%; opacity: 1; transform: translateX(-50%) translateY(0) rotate(-2deg) scale(1); }
+  43% { left: 50%; opacity: 1; transform: translateX(-50%) translateY(0) rotate(0deg) scale(1.08); }
+  50% { left: 50%; opacity: 1; transform: translateX(-50%) translateY(0) rotate(2deg) scale(1); }
+  61% { left: 68%; opacity: 1; transform: translateX(-50%) translateY(-4px) rotate(3deg) scale(1); }
+  72% { left: 86%; opacity: 1; transform: translateX(-50%) translateY(0) rotate(-2deg) scale(1); }
+  79% { left: 86%; opacity: 1; transform: translateX(-50%) translateY(0) rotate(0deg) scale(1.08); }
+  88% { left: 86%; opacity: 1; transform: translateX(-50%) translateY(0) rotate(2deg) scale(1); }
+  93% { left: 86%; opacity: 0; transform: translateX(-50%) translateY(0) rotate(2deg) scale(1); }
+  94% { left: 14%; opacity: 0; transform: translateX(-50%) translateY(0) rotate(-2deg) scale(1); }
+  100% { left: 14%; opacity: 1; transform: translateX(-50%) translateY(0) rotate(-2deg) scale(1); }
 }
 @keyframes pv-spark {
-  0% { opacity: 0.85; transform: scale(0.55) rotate(0deg); }
-  4%, 11% { opacity: 1; transform: scale(1.15) rotate(20deg); }
-  16%, 27% { opacity: 0.85; transform: scale(0.55) rotate(0deg); }
-  34%, 44% { opacity: 1; transform: scale(1.15) rotate(20deg); }
-  50%, 60% { opacity: 0.85; transform: scale(0.55) rotate(0deg); }
-  67%, 79% { opacity: 1; transform: scale(1.15) rotate(20deg); }
-  85% { opacity: 0.85; transform: scale(0.55) rotate(0deg); }
-  90%, 93% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-  100% { opacity: 0.85; transform: scale(0.55) rotate(0deg); }
+  0%, 14% { opacity: 1; transform: scale(0.8) rotate(0deg); }
+  7% { opacity: 1; transform: scale(1.3) rotate(24deg); }
+  20%, 30% { opacity: 1; transform: scale(0.65) rotate(-8deg); }
+  36%, 50% { opacity: 1; transform: scale(0.8) rotate(0deg); }
+  43% { opacity: 1; transform: scale(1.3) rotate(24deg); }
+  56%, 66% { opacity: 1; transform: scale(0.65) rotate(-8deg); }
+  72%, 88% { opacity: 1; transform: scale(0.8) rotate(0deg); }
+  79% { opacity: 1; transform: scale(1.3) rotate(24deg); }
+  93%, 96% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  100% { opacity: 1; transform: scale(0.8) rotate(0deg); }
 }
 @keyframes pv-ring {
   0% { opacity: 0; transform: translate(-50%,-50%) scale(0.4); }
   5% { opacity: 0.9; }
   14%, 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.25); }
 }
-@keyframes pv-lab1 { 0%, 14% { color: #14382A; } 20%, 94% { color: #7A6B56; } 100% { color: #14382A; } }
-@keyframes pv-lab2 { 0%, 26% { color: #7A6B56; } 32%, 47% { color: #14382A; } 53%, 100% { color: #7A6B56; } }
-@keyframes pv-lab3 { 0%, 59% { color: #7A6B56; } 65%, 82% { color: #14382A; } 88%, 100% { color: #7A6B56; } }
+@keyframes pv-lab1 { 0%, 14% { color: #14382A; } 20%, 94% { color: #3A4A41; } 100% { color: #14382A; } }
+@keyframes pv-lab2 { 0%, 30% { color: #3A4A41; } 36%, 50% { color: #14382A; } 56%, 100% { color: #3A4A41; } }
+@keyframes pv-lab3 { 0%, 66% { color: #3A4A41; } 72%, 88% { color: #14382A; } 94%, 100% { color: #3A4A41; } }
 @media (prefers-reduced-motion: reduce) {
-  .pv-brainpath .pv-brain { animation: none; left: 50%; }
-  .pv-brainpath .pv-spark, .pv-brainpath .pv-ring { animation: none; opacity: 0; }
+  .pv-brainpath .pv-brain { animation: none; left: 50%; transform: translateX(-50%); }
+  .pv-brainpath .pv-spark { animation: none; opacity: 1; transform: scale(0.8) rotate(0deg); }
+  .pv-brainpath .pv-ring { animation: none; opacity: 0; }
   .pv-brainpath .pv-label { animation: none; color: #14382A; }
 }
 
