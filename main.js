@@ -230,3 +230,67 @@
       }, { rootMargin: '-30% 0px -60% 0px' });
       sections.forEach(function (s) { navObserver.observe(s); });
     })();
+
+
+/* Dec 23, 2026 approved homepage additions: count-up numbers that replay
+   when scrolled back into view, the before/after slider, and divider-tab
+   highlighting. Guarded so other pages sharing main.js are unaffected. */
+(function () {
+  var counts = document.querySelectorAll('.pv-count[data-target]');
+  if (counts.length) {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function setFinal(el) { el.textContent = el.getAttribute('data-target'); }
+    if (reduced || !('IntersectionObserver' in window)) {
+      counts.forEach(setFinal);
+    } else {
+      var timers = new WeakMap();
+      function animate(el) {
+        var target = parseInt(el.getAttribute('data-target'), 10);
+        var start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / 900, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) timers.set(el, requestAnimationFrame(step));
+        }
+        timers.set(el, requestAnimationFrame(step));
+      }
+      var countObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var el = entry.target;
+          if (entry.isIntersecting) {
+            animate(el);
+          } else {
+            if (timers.has(el)) cancelAnimationFrame(timers.get(el));
+            el.textContent = '0';
+          }
+        });
+      }, { threshold: 0.4 });
+      counts.forEach(function (el) { el.textContent = '0'; countObserver.observe(el); });
+    }
+  }
+
+  var slider = document.querySelector('.pv-compare input[type="range"]');
+  if (slider) {
+    var frame = slider.closest('.pv-compare').querySelector('.pv-compare-frame');
+    function applySplit() { frame.style.setProperty('--pv-split', slider.value + '%'); }
+    slider.addEventListener('input', applySplit);
+    applySplit();
+  }
+
+  var tabs = document.querySelectorAll('.pv-tabs a[href^="#"]');
+  if (tabs.length && 'IntersectionObserver' in window) {
+    var tabObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tabs.forEach(function (a) {
+          a.classList.toggle('pv-active', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    ['work', 'methods', 'about', 'contact'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) tabObserver.observe(el);
+    });
+  }
+})();

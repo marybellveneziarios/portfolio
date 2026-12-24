@@ -12,6 +12,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
   <title>Marybell Venezia Rios | UX Engineer</title>
   <meta name="description" content="Marybell Venezia Rios is a UX Engineer and National University Digital Media Design student about to graduate in March 2027, focused on UX engineering and human-computer interaction in health tech. Portfolio includes Revive, Orange Blossom Alliance TeleClinic-Ops, and a live Weather App.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -58,7 +59,7 @@
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-notebook-ruled text-bodyColor font-sans antialiased min-h-screen selection:bg-blush selection:text-forest">
+<body class="pv-home bg-notebook-ruled text-bodyColor font-sans antialiased min-h-screen selection:bg-blush selection:text-forest">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="sticky top-0 z-40 bg-[#FAF6EF]/95 backdrop-blur-md border-b-2 border-goldenAccent/40 shadow-sm">
@@ -72,8 +73,8 @@
           </svg>
         </span>
         <span class="flex flex-col leading-tight">
-          <span class="font-serif font-bold text-xl sm:text-2xl text-forest tracking-tight">Marybell Venezia Rios</span>
-          <span class="font-serif italic text-xs sm:text-sm tracking-wide" style="color: #D67A72;">Research. Design. Engineer.</span>
+          <span class="pv-brand-name font-serif font-bold text-xl sm:text-2xl text-forest tracking-tight">Marybell Venezia Rios</span>
+          <span class="pv-brand-tag font-serif italic text-xs sm:text-sm tracking-wide" style="color: #D67A72;">Research. Design. Engineer.</span>
         </span>
       </a>
       <nav class="flex items-center gap-1 sm:gap-2">
@@ -86,6 +87,14 @@
     </div>
   </header>
 
+  <nav class="pv-tabs" aria-label="Notebook sections">
+    <a href="#work">Work</a>
+    <a href="#methods">Methods</a>
+    <a href="#about">About</a>
+    <a href="resume.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
   <main id="main" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
 
     <section class="relative pt-2 pb-6">
@@ -96,7 +105,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 rounded-lg overflow-hidden border border-[#D5C9B3] relative">
             <div class="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 spine-gradient pointer-events-none z-20"></div>
 
-            <div class="notebook-paper-ruled p-6 sm:p-8 md:p-10 relative flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#D9D0BE] min-h-[460px]">
+            <div class="pv-hero-page notebook-paper-ruled p-6 sm:p-8 md:p-10 relative flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#D9D0BE] min-h-[460px]">
               <div class="absolute left-6 top-0 bottom-0 w-[1.5px] bg-[#E78A8A]/35 pointer-events-none hidden sm:block"></div>
               <div>
                 <div class="flex items-center justify-between text-xs font-mono text-[#7A6B56] pb-3 mb-4 border-b border-[#DFD4C1]">
@@ -107,6 +116,26 @@
                   <div class="inline-block px-2.5 py-0.5 rounded-full bg-forest/10 text-forest text-xs font-mono font-bold tracking-wide uppercase border border-forest/20">Role &amp; Discipline</div>
                   <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] text-forest tracking-tight">Marybell Venezia Rios, <span class="italic text-forest">UX Engineer</span></h1>
                   <p class="text-base sm:text-lg text-bodyColor font-medium leading-relaxed pt-1">I connect researching, designing, and engineering, so technology feels clear, safe, and human.</p>
+                  <div class="pv-brainpath" aria-hidden="true">
+                    <div class="pv-track"></div>
+                    <span class="pv-ring pv-r1" style="left:14%"></span>
+                    <span class="pv-ring pv-r2" style="left:50%"></span>
+                    <span class="pv-ring pv-r3" style="left:86%"></span>
+                    <span class="pv-stop" style="left:14%"></span>
+                    <span class="pv-stop" style="left:50%"></span>
+                    <span class="pv-stop" style="left:86%"></span>
+                    <div class="pv-brain">
+                      <svg viewBox="0 0 52 40" fill="none" aria-hidden="true">
+                        <path d="M14 33 C8 33 4 28 6 23 C3 19 5 13 10 12 C11 6 18 3 23 6 C25 3 30 3 32 6 C37 3 44 7 44 12 C49 14 50 20 46 23 C48 29 43 34 38 33 C35 37 29 37 26 34 C23 37 17 37 14 33 Z" fill="#FDF1EE" stroke="#D67A72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M26 8 C25 16 27 24 26 32" stroke="#D67A72" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M14 15 C17 13 20 15 20 18 M38 15 C35 13 32 15 32 18 M13 25 C16 27 19 26 20 23 M39 25 C36 27 33 26 32 23" stroke="#D67A72" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                      </svg>
+                      <svg class="pv-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="#DDA136"/></svg>
+                    </div>
+                    <span class="pv-label pv-l1" style="left:14%">Research</span>
+                    <span class="pv-label pv-l2" style="left:50%">Design</span>
+                    <span class="pv-label pv-l3" style="left:86%">Engineer</span>
+                  </div>
                 </div>
               </div>
               <div class="my-6 p-4 sm:p-5 hand-drawn-circle">
@@ -121,7 +150,7 @@
               </div>
             </div>
 
-            <div class="notebook-paper-ruled p-6 sm:p-8 md:p-10 relative flex flex-col justify-between min-h-[460px]">
+            <div class="pv-hero-page notebook-paper-ruled p-6 sm:p-8 md:p-10 relative flex flex-col justify-between min-h-[460px]">
               <div class="absolute right-6 top-0 bottom-0 w-[1.5px] bg-[#E78A8A]/35 pointer-events-none hidden sm:block"></div>
               <div>
                 <div class="flex items-center justify-between text-xs font-mono text-[#7A6B56] pb-3 mb-4 border-b border-[#DFD4C1]">
@@ -152,6 +181,24 @@
 
           </div>
         </div>
+      </div>
+    </section>
+
+
+    <section aria-label="Currently and numbers" class="pv-now">
+      <aside class="pv-sticky">
+        <h3>Currently</h3>
+        <ul>
+          <li>Finishing my Digital Media Design degree, graduating March 2027</li>
+          <li>Exploring AI with human checkpoints</li>
+          <li>Designing health technology that feels clear, safe, and human</li>
+        </ul>
+      </aside>
+      <div class="pv-numbers">
+        <div class="pv-number"><div class="pv-count" data-target="66">66</div><div class="pv-count-label">Revive survey responses</div></div>
+        <div class="pv-number"><div class="pv-count" data-target="89">89</div><div class="pv-count-label">Revive prototype screens</div></div>
+        <div class="pv-number"><div class="pv-count" data-target="8">8</div><div class="pv-count-label">Years of behavioral care</div></div>
+        <div class="pv-number"><div class="pv-count" data-target="3">3</div><div class="pv-count-label">Documented case studies</div></div>
       </div>
     </section>
 
@@ -193,6 +240,10 @@
               <p class="text-xs text-secondaryText"><strong class="text-forest font-semibold">Research question:</strong> How can onboarding feel psychologically safe and reduce stigma for young men seeking emotional support?</p>
               <p class="text-xs text-secondaryText"><strong class="text-forest font-semibold">Methods:</strong> Survey with 66 responses and Figma prototype.</p>
             </div>
+            <div class="pv-breathe" aria-hidden="true">
+              <div class="pv-breathe-circle"></div>
+              <div class="pv-breathe-text"><span class="pv-breathe-in">breathe in</span><span class="pv-breathe-out">breathe out</span></div>
+            </div>
           </div>
           <div class="pt-4 mt-4 border-t border-cardBorder/60 flex items-center justify-between text-xs"><span class="font-mono text-secondaryText">Status: Capstone Completed</span><a href="revive.html" class="font-bold text-forest">Details &rarr;</a></div>
         </article>
@@ -223,6 +274,32 @@
               <p><strong class="text-forest font-semibold">Data Scope:</strong> I tested with test data only; I used no real patient data, and I did not build the software.</p>
               <p><strong class="text-forest font-semibold">Deliverables:</strong> I delivered prioritized findings, accessibility recommendations, and a final presentation and handover.</p>
             </div>
+            <figure class="pv-compare">
+              <div class="pv-compare-frame">
+                <div class="pv-compare-pane pv-compare-before" aria-hidden="true">
+                  <span class="pv-compare-tag pv-compare-tag-before">Before</span>
+                  <div style="margin-top:18px">
+                    <div class="pv-wire-bar dark" style="width:55%"></div>
+                    <div class="pv-wire-bar"></div>
+                    <div class="pv-wire-bar" style="width:92%"></div>
+                    <div class="pv-wire-bar rose" style="width:70%"></div>
+                    <div class="pv-wire-bar"></div>
+                    <div class="pv-wire-bar" style="width:84%"></div>
+                    <div class="pv-wire-bar" style="width:60%"></div>
+                  </div>
+                </div>
+                <div class="pv-compare-pane pv-compare-after" aria-hidden="true">
+                  <span class="pv-compare-tag pv-compare-tag-after">After</span>
+                  <div class="pv-wire-cols">
+                    <div class="pv-wire-col"><div class="pv-wire-head">INTAKE</div><div class="pv-wire-bar dark"></div><div class="pv-wire-bar"></div><div class="pv-wire-bar" style="width:65%"></div></div>
+                    <div class="pv-wire-col"><div class="pv-wire-head">ACTIVE</div><div class="pv-wire-bar gold"></div><div class="pv-wire-bar"></div><div class="pv-wire-bar" style="width:65%"></div></div>
+                    <div class="pv-wire-col"><div class="pv-wire-head">URGENT</div><div class="pv-wire-bar rose"></div><div class="pv-wire-bar dark"></div><div class="pv-wire-bar" style="width:65%"></div></div>
+                  </div>
+                </div>
+              </div>
+              <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the before and after illustrative wireframes">
+              <figcaption>Illustrative wireframes only, not prototype screens</figcaption>
+            </figure>
           </div>
           <div class="pt-4 mt-4 border-t border-cardBorder/60 flex items-center justify-between text-xs"><span class="font-mono text-secondaryText">Focus: Workflow Auditing</span><a href="orange-blossom.html" class="font-bold text-forest">Details &rarr;</a></div>
         </article>
@@ -287,9 +364,9 @@
     <section class="space-y-6 pt-4">
       <div class="border-b border-cardBorder pb-2">
         <span class="text-xs font-mono uppercase tracking-widest text-secondaryText font-semibold">Process &amp; Methodology</span>
-        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">How I Work</h2>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest"><span class="pv-hl">How I Work</span></h2>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="pv-steps grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-xl border border-cardBorder p-5 shadow-2xs relative"><div class="flex items-center gap-2 mb-3"><span class="w-6 h-6 rounded-full bg-forest text-white font-mono text-xs flex items-center justify-center font-bold">1</span><h4 class="font-serif font-bold text-xl text-forest">Discover</h4></div><p class="text-sm text-bodyColor leading-relaxed">Understand the problem, the users, and the constraints through research and conversation.</p></div>
         <div class="bg-white rounded-xl border border-cardBorder p-5 shadow-2xs relative"><div class="flex items-center gap-2 mb-3"><span class="w-6 h-6 rounded-full bg-forest text-white font-mono text-xs flex items-center justify-center font-bold">2</span><h4 class="font-serif font-bold text-xl text-forest">Design</h4></div><p class="text-sm text-bodyColor leading-relaxed">Sketch, wireframe, and prototype a clear solution.</p></div>
         <div class="bg-white rounded-xl border border-cardBorder p-5 shadow-2xs relative"><div class="flex items-center gap-2 mb-3"><span class="w-6 h-6 rounded-full bg-forest text-white font-mono text-xs flex items-center justify-center font-bold">3</span><h4 class="font-serif font-bold text-xl text-forest">Build</h4></div><p class="text-sm text-bodyColor leading-relaxed">Make a working version with clean, maintainable code.</p></div>
@@ -300,7 +377,7 @@
     <section id="methods" class="bg-white rounded-xl border border-cardBorder p-6 sm:p-8 shadow-sm">
       <div class="border-b border-cardBorder pb-3 mb-5">
         <span class="text-xs font-mono uppercase tracking-widest text-secondaryText font-semibold">Practices &amp; Technologies</span>
-        <h2 class="font-serif font-bold text-2xl text-forest">Methods and Tools</h2>
+        <h2 class="font-serif font-bold text-2xl text-forest"><span class="pv-hl">Methods and Tools</span></h2>
       </div>
       <div class="flex flex-wrap gap-2.5">
         <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-semibold text-forest">User Research</span>
@@ -316,12 +393,13 @@
         <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">GitHub</span>
         <span class="px-3.5 py-1.5 rounded-lg bg-notebookBg border border-cardBorder text-sm font-mono font-semibold text-forest">Visual Studio Code</span>
       </div>
+      <div class="pv-stamp">Accessibility checked by hand<small>Keyboard, contrast, and reduced motion</small></div>
     </section>
 
     <section id="about" class="bg-paperCream rounded-xl border border-cardBorder p-6 sm:p-8 relative overflow-hidden shadow-sm">
       <div class="max-w-3xl space-y-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/10 text-forest text-xs font-mono font-bold uppercase border border-forest/20"><span>Background &amp; Clinical Perspective</span></div>
-        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest tracking-tight">About Me</h2>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest tracking-tight"><span class="pv-hl">About Me</span></h2>
         <div class="space-y-4 text-base sm:text-lg text-bodyColor leading-relaxed font-normal">
           <p>I am a Digital Media Design student at National University, based in San Diego, California, and I am about to graduate in March 2027.</p>
           <p>I spent about eight years as a behavioral technician providing cognitive care for adults with developmental disabilities and psychiatric disorders, including autism and schizophrenia, and I previously worked as a telemetry technician.</p>
@@ -360,6 +438,7 @@
       </div>
         </div>
       </div>
+      <p class="pv-signoff">Thanks for stopping by. Marybell</p>
       <div class="pt-8 border-t border-forest/15 flex flex-col sm:flex-row items-center justify-between text-xs text-forest/70 font-mono gap-2">
         <span>&copy; 2026 Marybell Venezia Rios. UX Engineer.</span>
         <span>Humanitarian Health Tech &amp; HCI</span>
