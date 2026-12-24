@@ -631,3 +631,23 @@ body.pv-home #work article > .space-y-3\.5 { margin-bottom: 16px; }
 body.pv-home #work article > .pv-tracker-actions,
 body.pv-home #work article > .pv-card-actions { margin-top: auto; }
 body.pv-home #behavior-pattern-tracker .pv-tracker-live-note { margin-top: 0; margin-bottom: 12px; }
+
+/* Dec 24, 2026 heatmap card, mobile buttons, desktop button polish */
+@media (max-width: 767px) {
+  body.pv-home .pv-header-inner { flex-direction: column; align-items: stretch; gap: 10px; }
+  body.pv-home header .pv-brand-name { font-size: 18px; max-width: none; overflow: visible; text-overflow: clip; }
+  body.pv-home header .pv-brand-tag { font-size: 12px; }
+  body.pv-home .pv-header-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  body.pv-home .pv-header-nav a { box-sizing: border-box; height: 40px; min-height: 40px; display: flex; align-items: center; justify-content: center; padding: 0 8px; font-size: 14px; white-space: nowrap; text-align: center; }
+  body.pv-home .pv-header-statement { max-width: none; width: 100%; }
+  body.pv-home #work .pv-tracker-actions, body.pv-home #work .pv-card-actions { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 10px; }
+  body.pv-home #work .pv-tracker-links { display: flex; flex-direction: column; width: 100%; gap: 8px; }
+  body.pv-home #work .pv-tracker-links a { box-sizing: border-box; width: 100%; white-space: nowrap; }
+}
+@media (min-width: 768px) {
+  body.pv-home #work .pv-tracker-actions, body.pv-home #work .pv-card-actions { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 10px; }
+  body.pv-home #work .pv-tracker-links { display: flex; width: 100%; gap: 8px; flex-wrap: nowrap; }
+  body.pv-home #work .pv-tracker-links a { flex: 1 1 0; min-width: 0; box-sizing: border-box; white-space: nowrap; padding-left: 12px; padding-right: 12px; font-size: 15px; }
+  body.pv-home .pv-header-statement, body.pv-home .pv-header-contact { box-sizing: border-box; white-space: nowrap; }
+}
+body.pv-home .pv-play-hand { bottom: 10px; max-width: calc(100% - 56px); overflow: hidden; text-overflow: ellipsis; }
