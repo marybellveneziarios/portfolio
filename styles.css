@@ -270,7 +270,7 @@ body.pv-home { color-scheme: light only; }
   letter-spacing: 0.08em; text-transform: uppercase; color: #7A6B56; white-space: nowrap;
 }
 .pv-brainpath .pv-brain {
-  position: absolute; top: 29px; left: 14%; width: 52px; height: 42px;
+  position: absolute; top: 29px; left: 14%; width: 54px; height: 44px;
   transform: translate(-50%,-74%); animation: pv-travel 9s ease-in-out infinite;
 }
 .pv-brainpath .pv-brain > svg:first-child { display: block; width: 100%; height: auto; overflow: visible; }
