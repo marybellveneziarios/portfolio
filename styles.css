@@ -202,7 +202,7 @@
    Light-only so phone dark mode cannot black out the page. */
 :root { color-scheme: light only; }
 body.pv-home { color-scheme: light only; }
-.magnifier-clone-content .pv-tabs { display: none !important; }
+.magnifier-clone-content .pv-tabs { position: absolute !important; margin: 0; }
 
 /* Divider tabs: bottom thumb bar on phone, centered tabs on iPad portrait,
    side tabs with a reserved gutter on iPad landscape and desktop. */
@@ -217,7 +217,6 @@ body.pv-home { color-scheme: light only; }
 .pv-tabs a:nth-child(2) { background: #F5D9A8; }
 .pv-tabs a:nth-child(3) { background: #C9DCC9; }
 .pv-tabs a:nth-child(4) { background: #FBF7EE; }
-.pv-tabs a:nth-child(5) { background: #E8A9A0; }
 .pv-tabs a.pv-active { outline: 2px solid #14382A; outline-offset: -2px; }
 @media (max-width: 767px) {
   .pv-tabs { left: 0; right: 0; bottom: 0; gap: 0; }
@@ -240,9 +239,11 @@ body.pv-home { color-scheme: light only; }
   body.pv-home .pv-hero-page { padding: 26px !important; }
 }
 @media (min-width: 1024px) {
-  .pv-tabs { right: 0; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 6px; }
-  .pv-tabs a { writing-mode: vertical-rl; border-right: none; border-radius: 10px 0 0 10px; padding: 14px 7px; }
-  body.pv-home { padding-right: 44px; }
+  .pv-tabs { left: 0; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 6px; }
+  .pv-tabs a { writing-mode: vertical-rl; border-left: none; border-radius: 0 10px 10px 0; padding: 14px 7px;
+    box-shadow: 2px 0 6px rgba(20,56,42,0.12); transition: transform 0.18s ease; }
+  .pv-tabs a:hover { transform: translateX(3px); }
+  body.pv-home { padding-left: 44px; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   /* iPad landscape: case cards stay two-across until they have room for three */
