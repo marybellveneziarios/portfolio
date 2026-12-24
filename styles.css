@@ -588,9 +588,9 @@ body.pv-home .pv-play-card > p.pv-play-breath-caption { text-align: center; font
 }
 @media (prefers-reduced-motion: reduce) { body.pv-home .pv-play-circle { transition: none; } }
 
-body.pv-home .pv-project-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #FAF6EF; color: #14382A; font-weight: 700; font-size: 13px; line-height: 1.2; padding: 9px 14px; border-radius: 999px; border: 1.5px solid #14382A; box-shadow: none; text-decoration: none; text-align: center; max-width: 100%; transition: background 0.15s ease; }
-body.pv-home .pv-project-btn:hover { background: #E7EEE4; color: #14382A; }
-body.pv-home .pv-project-btn:focus-visible { outline: 3px solid #DDA136; outline-offset: 2px; }
+body.pv-home .pv-project-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #E1AD01; color: #14382A; font-weight: 700; font-size: 13px; line-height: 1.2; padding: 9px 14px; border-radius: 999px; border: 1.5px solid #14382A; box-shadow: none; text-decoration: none; text-align: center; max-width: 100%; transition: background 0.15s ease; }
+body.pv-home .pv-project-btn:hover { background: #C99600; color: #14382A; }
+body.pv-home .pv-project-btn:focus-visible { outline: 3px solid #9A6B14; outline-offset: 2px; }
 body.pv-home .pv-tracker-actions { padding-top: 16px; margin-top: 16px; border-top: 1px solid rgba(217,210,196,0.6); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; }
 body.pv-home .pv-tracker-links { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 body.pv-home .pv-tracker-live-note { margin-top: 10px; font-size: 11px; color: #3A4A41; }
