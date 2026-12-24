@@ -41,6 +41,23 @@
       document.body.appendChild(root);
 
       var clonedHeader = null;
+      var clonedTabs = null;
+
+      // The real divider tabs are fixed to the viewport edge, so inside
+      // the lens clone they must be placed at the matching document
+      // position and kept in sync while scrolling, or the magnifier
+      // would show empty space where the tabs are.
+      function syncClonedTabs() {
+        if (!clonedTabs) return;
+        var realTabs = document.querySelector('.pv-tabs');
+        if (!realTabs) return;
+        var r = realTabs.getBoundingClientRect();
+        clonedTabs.style.left = (r.left + window.scrollX) + 'px';
+        clonedTabs.style.top = (r.top + window.scrollY) + 'px';
+        clonedTabs.style.width = r.width + 'px';
+        clonedTabs.style.height = r.height + 'px';
+        clonedTabs.style.transform = 'none';
+      }
 
       function buildClone() {
         while (cloneContent.firstChild) cloneContent.removeChild(cloneContent.firstChild);
@@ -73,6 +90,8 @@
           cloneContent.appendChild(cloned);
         }
         clonedHeader = cloneContent.querySelector('header');
+        clonedTabs = cloneContent.querySelector('.pv-tabs');
+        syncClonedTabs();
         // Show the finished page inside the lens: any cloned section
         // still in its pre-fade-in state (opacity 0.18, shifted down
         // 14px) must read as fully visible and unshifted, and lazy
@@ -139,6 +158,7 @@
         var offsetY = centerY - pageY * ZOOM;
         cloneContent.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + ZOOM + ')';
         if (clonedHeader) clonedHeader.style.top = window.scrollY + 'px';
+        syncClonedTabs();
       }
       function requestUpdate() {
         if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
@@ -288,7 +308,7 @@
         });
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
-    ['work', 'methods', 'about', 'contact'].forEach(function (id) {
+    ['work', 'methods', 'about'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) tabObserver.observe(el);
     });
