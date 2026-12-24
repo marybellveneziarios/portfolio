@@ -250,28 +250,28 @@ body.pv-home { color-scheme: light only; }
 }
 
 /* Tiny brain traveling the dotted Research to Design to Engineer path */
-.pv-brainpath { position: relative; height: 74px; margin-top: 14px; width: 100%; max-width: 560px; }
+.pv-brainpath { position: relative; height: 80px; margin-top: 18px; width: 100%; max-width: 560px; }
 .pv-brainpath .pv-track {
-  position: absolute; left: 14%; right: 14%; top: 26px; height: 0;
+  position: absolute; left: 14%; right: 14%; top: 29px; height: 0;
   border-top: 3px dotted rgba(214,122,114,0.65);
 }
 .pv-brainpath .pv-stop {
-  position: absolute; top: 26px; width: 9px; height: 9px; border-radius: 50%;
+  position: absolute; top: 29px; width: 9px; height: 9px; border-radius: 50%;
   background: #FBF7EE; border: 2px solid #D67A72; transform: translate(-50%,-50%);
 }
 .pv-brainpath .pv-ring {
-  position: absolute; top: 26px; width: 26px; height: 26px; border-radius: 50%;
+  position: absolute; top: 29px; width: 26px; height: 26px; border-radius: 50%;
   border: 2px solid rgba(221,161,54,0.9); transform: translate(-50%,-50%) scale(0.4);
   opacity: 0; animation: pv-ring 9s ease-in-out infinite;
 }
 .pv-brainpath .pv-label {
-  position: absolute; top: 46px; transform: translateX(-50%);
+  position: absolute; top: 54px; transform: translateX(-50%);
   font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
   letter-spacing: 0.08em; text-transform: uppercase; color: #7A6B56; white-space: nowrap;
 }
 .pv-brainpath .pv-brain {
-  position: absolute; top: 26px; left: 14%; width: 46px; height: 36px;
-  transform: translate(-50%,-72%); animation: pv-travel 9s ease-in-out infinite;
+  position: absolute; top: 29px; left: 14%; width: 52px; height: 42px;
+  transform: translate(-50%,-74%); animation: pv-travel 9s ease-in-out infinite;
 }
 .pv-brainpath .pv-brain > svg:first-child { display: block; width: 100%; height: auto; overflow: visible; }
 .pv-brainpath .pv-spark {
