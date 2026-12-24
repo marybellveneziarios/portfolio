@@ -593,3 +593,6 @@ body.pv-home .pv-tracker-links { display: inline-flex; align-items: center; gap:
 body.pv-home .pv-tracker-live-note { margin-top: 10px; font-size: 11px; color: #3A4A41; }
 
 
+
+body.pv-home .pv-research-board-btn { background-color: #E1AD01; color: #14382A; }
+body.pv-home .pv-research-board-btn:hover, body.pv-home .pv-research-board-btn:focus-visible { background-color: #C99700; color: #14382A; }
