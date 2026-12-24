@@ -517,3 +517,5 @@ body.pv-home .pv-statement-btn-solid, body.pv-home .pv-statement-btn-outline {
 }
 body.pv-home .pv-statement-btn-solid { background: #14382A; color: #FFFFFF; box-shadow: 0 4px 12px rgba(20,56,42,0.25); }
 body.pv-home .pv-statement-btn-outline { border: 1.5px solid rgba(20,56,42,0.55); color: #14382A; background: transparent; }
+
+.pv-numbers-note { grid-column: 1 / -1; font-family: 'Caveat', cursive; font-size: 20px; font-weight: 700; color: #3A4A41; text-align: center; margin: 0; }
