@@ -345,3 +345,40 @@
     });
   }
 })();
+
+/* Revive breathing circle in the play section: start and stop. */
+(function () {
+  var btn = document.querySelector('.pv-play-breath-btn');
+  var circle = document.querySelector('.pv-play-circle');
+  if (!btn || !circle) return;
+  var timer = null;
+  var phases = [
+    { text: 'Breathe in', grow: true },
+    { text: 'Hold', grow: true },
+    { text: 'Breathe out', grow: false },
+    { text: 'Hold', grow: false }
+  ];
+  var step = 0;
+  function show() {
+    var phase = phases[step % phases.length];
+    circle.textContent = phase.text;
+    circle.classList.toggle('pv-play-in', phase.grow);
+    step += 1;
+  }
+  btn.addEventListener('click', function () {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      step = 0;
+      circle.textContent = 'Ready?';
+      circle.classList.remove('pv-play-in');
+      btn.textContent = 'Start breathing';
+      btn.setAttribute('aria-pressed', 'false');
+    } else {
+      show();
+      timer = setInterval(show, 4000);
+      btn.textContent = 'Stop breathing';
+      btn.setAttribute('aria-pressed', 'true');
+    }
+  });
+})();
