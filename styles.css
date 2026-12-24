@@ -109,6 +109,7 @@
       pointer-events: none;
     }
     .magnifier-clone-content {
+      box-sizing: border-box;
       position: absolute;
       top: 0;
       left: 0;
@@ -130,6 +131,18 @@
     .magnifier-clone-content .glide-in.is-visible {
       opacity: 1 !important;
       transform: none !important;
+    }
+    /* The play section breaks out wider than the container by centering
+       itself with left: 50% plus translateX(-50%). The glide-in reset
+       above would erase that centering inside the lens clone and shift
+       the whole section half its width to the right, so the lens showed
+       blank paper over its heading and solid color over its button.
+       Keep the breakout centering in the clone. */
+    @media (min-width: 1024px) {
+      .magnifier-clone-content .pv-play.glide-in,
+      .magnifier-clone-content .pv-play.glide-in.is-visible {
+        transform: translateX(-50%) !important;
+      }
     }
     .magnifier-clone-content header {
       position: absolute !important;

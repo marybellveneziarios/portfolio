@@ -43,6 +43,37 @@
       var clonedHeader = null;
       var clonedTabs = null;
 
+      // Interactive state (slider split, breathing phase, count-up
+      // numbers) changes after the clone is built. Copy it across on
+      // every lens update so the magnified copy matches the real page.
+      function syncDynamicState() {
+        var realFrames = document.querySelectorAll('.pv-compare-frame');
+        var copyFrames = cloneContent.querySelectorAll('.pv-compare-frame');
+        for (var fr = 0; fr < realFrames.length && fr < copyFrames.length; fr++) {
+          var split = realFrames[fr].style.getPropertyValue('--pv-split');
+          if (split) copyFrames[fr].style.setProperty('--pv-split', split);
+        }
+        var pairs = [
+          ['.pv-play-circle', function (real, copy) {
+            copy.textContent = real.textContent;
+            copy.className = real.className;
+          }],
+          ['.pv-play-breath-btn', function (real, copy) {
+            copy.textContent = real.textContent;
+          }]
+        ];
+        for (var p = 0; p < pairs.length; p++) {
+          var realEl = document.querySelector(pairs[p][0]);
+          var copyEl = cloneContent.querySelector(pairs[p][0]);
+          if (realEl && copyEl) pairs[p][1](realEl, copyEl);
+        }
+        var realCounts = document.querySelectorAll('.pv-count');
+        var copyCounts = cloneContent.querySelectorAll('.pv-count');
+        for (var c = 0; c < realCounts.length && c < copyCounts.length; c++) {
+          copyCounts[c].textContent = realCounts[c].textContent;
+        }
+      }
+
       // The real divider tabs are fixed to the viewport edge, so inside
       // the lens clone they must be placed at the matching document
       // position and kept in sync while scrolling, or the magnifier
@@ -67,6 +98,15 @@
         cloneContent.style.minWidth = width + 'px';
         cloneContent.style.height = height + 'px';
         cloneContent.style.minHeight = height + 'px';
+        // Match the real body's horizontal gutter (the 64px left padding
+        // that reserves room for the divider tabs on desktop). Without it
+        // the centered container, and the wide play section centered on
+        // it, sat tens of pixels left of their real positions in the lens.
+        var bodyStyle = window.getComputedStyle(document.body);
+        var gutterLeft = (parseFloat(bodyStyle.marginLeft) || 0) + (parseFloat(bodyStyle.paddingLeft) || 0);
+        var gutterRight = (parseFloat(bodyStyle.marginRight) || 0) + (parseFloat(bodyStyle.paddingRight) || 0);
+        cloneContent.style.paddingLeft = gutterLeft + 'px';
+        cloneContent.style.paddingRight = gutterRight + 'px';
 
         // Capture real rendered sizes before cloning. Cloned images start
         // with no height until they decode, which collapsed cloned sections
@@ -136,6 +176,9 @@
         }
         if (clonedHeader) {
           clonedHeader.style.top = window.scrollY + 'px';
+          clonedHeader.style.setProperty('left', gutterLeft + 'px', 'important');
+          clonedHeader.style.setProperty('right', 'auto', 'important');
+          clonedHeader.style.setProperty('width', (width - gutterLeft - gutterRight) + 'px', 'important');
           // The cloned header is positioned absolutely (see CSS), which takes
           // it out of the clone's flow. In the real page the sticky header
           // still occupies its height at the top of the document, so reserve
@@ -190,6 +233,7 @@
         cloneContent.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + ZOOM + ')';
         if (clonedHeader) clonedHeader.style.top = window.scrollY + 'px';
         syncClonedTabs();
+        syncDynamicState();
       }
       function requestUpdate() {
         if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
