@@ -276,7 +276,7 @@ body.pv-home { color-scheme: light only; }
 .pv-brainpath .pv-brain > svg:first-child { display: block; width: 100%; height: auto; overflow: visible; }
 .pv-brainpath .pv-spark {
   position: absolute; right: -11px; top: -13px; width: 15px; height: 15px;
-  opacity: 0; transform: scale(0.4); transform-origin: center; animation: pv-spark 9s ease-in-out infinite;
+  opacity: 0.85; transform: scale(0.55); transform-origin: center; animation: pv-spark 9s ease-in-out infinite;
 }
 .pv-brainpath .pv-l1 { animation: pv-lab1 9s ease-in-out infinite; }
 .pv-brainpath .pv-l2 { animation: pv-lab2 9s ease-in-out infinite; }
@@ -293,13 +293,15 @@ body.pv-home { color-scheme: light only; }
   100% { left: 14%; opacity: 1; }
 }
 @keyframes pv-spark {
-  0%, 3% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-  7%, 11% { opacity: 1; transform: scale(1) rotate(20deg); }
-  15%, 33% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-  38%, 43% { opacity: 1; transform: scale(1) rotate(20deg); }
-  48%, 66% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-  71%, 77% { opacity: 1; transform: scale(1) rotate(20deg); }
-  83%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  0% { opacity: 0.85; transform: scale(0.55) rotate(0deg); }
+  4%, 11% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+  16%, 27% { opacity: 0.85; transform: scale(0.55) rotate(0deg); }
+  34%, 44% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+  50%, 60% { opacity: 0.85; transform: scale(0.55) rotate(0deg); }
+  67%, 79% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+  85% { opacity: 0.85; transform: scale(0.55) rotate(0deg); }
+  90%, 93% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  100% { opacity: 0.85; transform: scale(0.55) rotate(0deg); }
 }
 @keyframes pv-ring {
   0% { opacity: 0; transform: translate(-50%,-50%) scale(0.4); }
