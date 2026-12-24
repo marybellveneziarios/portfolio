@@ -57,7 +57,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261223-spark2">
+  <link rel="stylesheet" href="styles.css?v=20261223-brain2">
 </head>
 <body class="pv-home bg-notebook-ruled text-bodyColor font-sans antialiased min-h-screen selection:bg-blush selection:text-forest">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -126,9 +126,21 @@
                     <span class="pv-stop" style="left:86%"></span>
                     <div class="pv-brain">
                       <svg viewBox="0 0 52 40" fill="none" aria-hidden="true">
-                        <path d="M14 33 C8 33 4 28 6 23 C3 19 5 13 10 12 C11 6 18 3 23 6 C25 3 30 3 32 6 C37 3 44 7 44 12 C49 14 50 20 46 23 C48 29 43 34 38 33 C35 37 29 37 26 34 C23 37 17 37 14 33 Z" fill="#FDF1EE" stroke="#D67A72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M26 8 C25 16 27 24 26 32" stroke="#D67A72" stroke-width="1.8" stroke-linecap="round"/>
-                        <path d="M14 15 C17 13 20 15 20 18 M38 15 C35 13 32 15 32 18 M13 25 C16 27 19 26 20 23 M39 25 C36 27 33 26 32 23" stroke="#D67A72" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                        <defs>
+                          <linearGradient id="pvBrainGradient" x1="5" y1="3" x2="47" y2="37" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#FF9A76"/>
+                            <stop offset="0.45" stop-color="#F65F7D"/>
+                            <stop offset="1" stop-color="#C93B72"/>
+                          </linearGradient>
+                          <clipPath id="pvBrainClip"><path d="M14 33 C9 34 4 30 6 25 C2.5 21 4.5 15 9 13.5 C9.5 8 15 4.5 20 6 C22 3.5 25 3.5 26 6 C27 3.5 30 3.5 32 6 C37 4.5 42.5 8 43 13.5 C47.5 15 49.5 21 46 25 C48 30 43 34 38 33 C35.5 37 29.5 37.5 26 34 C22.5 37.5 16.5 37 14 33 Z"/></clipPath>
+                        </defs>
+                        <path d="M14 33 C9 34 4 30 6 25 C2.5 21 4.5 15 9 13.5 C9.5 8 15 4.5 20 6 C22 3.5 25 3.5 26 6 C27 3.5 30 3.5 32 6 C37 4.5 42.5 8 43 13.5 C47.5 15 49.5 21 46 25 C48 30 43 34 38 33 C35.5 37 29.5 37.5 26 34 C22.5 37.5 16.5 37 14 33 Z" fill="url(#pvBrainGradient)" stroke="#8E2A4F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g clip-path="url(#pvBrainClip)"><ellipse cx="26" cy="34" rx="19" ry="7" fill="#7C2347" opacity="0.18"/><ellipse cx="17" cy="10" rx="11" ry="5" fill="#FFE3D3" opacity="0.34"/><ellipse cx="36" cy="9" rx="9" ry="4" fill="#FFE3D3" opacity="0.26"/></g>
+                        <path d="M26 7 C24.7 13 27.3 18 26 24 C25.2 27.5 26.8 30.5 26 33" stroke="#7C2347" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M10 14 C13 11 17 12 17 15 C17 18 14 19 12 18 M18 9 C20.2 11 20.2 14 18 16 M8.5 22 C11.5 20 14.5 21 15.5 24 C16.3 27 13.5 29.5 10.5 28 M17.5 21.5 C19.5 23.5 19.5 27 17.5 30 M13 31.5 C15 29.8 18 30 19.5 32 M20.5 25.5 C22.3 27.5 22.3 30.5 20.5 32.5" stroke="#7C2347" stroke-width="1.55" stroke-linecap="round" fill="none" opacity="0.82"/>
+                        <path d="M42 14 C39 11 35 12 35 15 C35 18 38 19 40 18 M34 9 C31.8 11 31.8 14 34 16 M43.5 22 C40.5 20 37.5 21 36.5 24 C35.7 27 38.5 29.5 41.5 28 M34.5 21.5 C32.5 23.5 32.5 27 34.5 30 M39 31.5 C37 29.8 34 30 32.5 32 M31.5 25.5 C29.7 27.5 29.7 30.5 31.5 32.5" stroke="#7C2347" stroke-width="1.55" stroke-linecap="round" fill="none" opacity="0.82"/>
+                        <path d="M12 10.5 C14.5 8 18.5 7.2 21.5 8.5 M40 10.5 C37.5 8 33.5 7.2 30.5 8.5 M10 26.5 C12 28.5 15 28.8 17 27.5 M42 26.5 C40 28.5 37 28.8 35 27.5" stroke="#FFD9C7" stroke-width="1.35" stroke-linecap="round" fill="none" opacity="0.92"/>
+                        <circle cx="14" cy="20" r="1.15" fill="#FFD166" stroke="#8E2A4F" stroke-width="0.45"/><circle cx="38" cy="20" r="1.15" fill="#FFD166" stroke="#8E2A4F" stroke-width="0.45"/><circle cx="26" cy="13" r="1" fill="#FFD166" stroke="#8E2A4F" stroke-width="0.45"/>
                       </svg>
                       <svg class="pv-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="#DDA136"/></svg>
                     </div>
