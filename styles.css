@@ -594,5 +594,5 @@ body.pv-home .pv-tracker-live-note { margin-top: 10px; font-size: 11px; color: #
 
 
 
-body.pv-home .pv-research-board-btn { background-color: #E1AD01; color: #14382A; }
-body.pv-home .pv-research-board-btn:hover, body.pv-home .pv-research-board-btn:focus-visible { background-color: #C99700; color: #14382A; }
+body.pv-home .pv-research-board-btn { background-color: #E8A838; color: #14382A; border: 2px solid #DDA136; }
+body.pv-home .pv-research-board-btn:hover, body.pv-home .pv-research-board-btn:focus-visible { background-color: #DDA136; color: #14382A; }
