@@ -624,3 +624,10 @@ body.pv-home .pv-research-close { margin-top: 14px; padding-top: 11px; border-to
 .pv-resume-cover > .pv-resume-sheet { border: 1px solid #D5C9B3; border-radius: 10px; }
 @media (min-width: 640px) { .pv-resume-cover { padding: 12px; border-radius: 20px; } }
 @media (min-width: 900px) { .pv-resume-cover { padding: 14px; } }
+
+/* Project card buttons pinned to the very bottom of every card. */
+body.pv-home #work article { justify-content: flex-start; height: 100%; }
+body.pv-home #work article > .space-y-3\.5 { margin-bottom: 16px; }
+body.pv-home #work article > .pv-tracker-actions,
+body.pv-home #work article > .pv-card-actions { margin-top: auto; }
+body.pv-home #behavior-pattern-tracker .pv-tracker-live-note { margin-top: 0; margin-bottom: 12px; }
