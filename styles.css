@@ -422,6 +422,13 @@ body.pv-home .pv-header-statement {
 }
 body.pv-home .pv-header-statement:hover { background: rgba(20,56,42,0.08); }
 body.pv-home .pv-header-statement.nav-active { background: #14382A; color: #FAF6EF; }
+/* Active header buttons on the homepage: the generic nav-active rule above
+   forces dark green text with !important, which made the Designer Statement
+   label invisible on its dark green active pill. Cream text on dark green
+   for both header buttons, homepage only. */
+body.pv-home header nav a.nav-active {
+  background: #14382A !important; color: #FAF6EF !important; border-color: #14382A !important;
+}
 @media (max-width: 767px) {
   body.pv-home .pv-header-statement {
     max-width: 74px; padding: 4px 8px; font-size: 12px; white-space: normal;
