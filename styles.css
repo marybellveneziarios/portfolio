@@ -666,3 +666,53 @@ body.pv-home .pv-brand-logo img { width: 100%; height: 100%; display: block; obj
   body.pv-home #revive .pv-tracker-links a:nth-child(2) { flex: 1.3 1 52%; }
   body.pv-home #revive .pv-tracker-links a:nth-child(3) { flex: 1 1 100%; }
 }
+
+
+/* Tracker before and after play card, copied from approved preview. */
+body.pv-home .pv-tracker-frame { --pv-split: 44%; border-color: #4E3752; background: #F7F1DE; touch-action: pan-y; }
+body.pv-home .pv-tracker-layer { position: absolute; inset: 0; padding: 16px; overflow: hidden; }
+body.pv-home .pv-tracker-before { z-index: 1; background: linear-gradient(to right, transparent 0 34px, rgba(196,90,80,.45) 34px 35.5px, transparent 35.5px), repeating-linear-gradient(to bottom, transparent 0 27px, rgba(90,130,170,.32) 27px 28px), linear-gradient(160deg, #FDFBF3 0%, #F7F1DE 70%, #F1E8D2 100%); background-position: 0 0, 0 38px, 0 0; padding: 14px 14px 12px 44px; }
+body.pv-home .pv-tracker-before::before { content: ""; position: absolute; left: 11px; top: 52px; bottom: 18px; width: 14px; background-image: radial-gradient(circle at 50% 50%, #E4DCC8 0 5px, rgba(120,105,80,.35) 5.5px 6.5px, transparent 7px); background-size: 14px 74px; background-repeat: repeat-y; }
+body.pv-home .pv-tracker-after { z-index: 2; background: linear-gradient(150deg, #F6EEF9 0%, #EFE3F5 55%, #E3D2F0 100%); clip-path: inset(0 0 0 var(--pv-split, 44%)); padding: 14px; }
+body.pv-home .pv-tracker-label { font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 10px; white-space: nowrap; position: relative; z-index: 8; }
+body.pv-home .pv-label-before { color: #6E6250; }
+body.pv-home .pv-label-after { color: #4E3752; text-align: right; }
+body.pv-home .coffee-ring { position: absolute; top: 34px; right: 16px; width: 86px; height: 86px; border-radius: 50%; border: 5px solid rgba(150,100,55,.20); border-top-color: rgba(150,100,55,.32); border-right-color: rgba(150,100,55,.10); transform: rotate(24deg) scale(1,.94); filter: blur(.4px); z-index: 1; pointer-events: none; }
+body.pv-home .coffee-ring::after { content: ""; position: absolute; right: -13px; bottom: 8px; width: 7px; height: 7px; border-radius: 50%; background: rgba(150,100,55,.25); }
+body.pv-home .abc-notes { position: absolute; inset: 44px 10px 40px 40px; z-index: 3; }
+body.pv-home .abc-note { position: absolute; padding: 9px 12px 10px; box-shadow: 0 5px 12px rgba(62,42,68,.18), 0 1px 3px rgba(62,42,68,.16); line-height: 1.22; }
+body.pv-home .abc-note p { margin: 0; }
+body.pv-home .abc-note s { text-decoration-thickness: 1.5px; text-decoration-color: rgba(160,50,50,.75); }
+body.pv-home .abc-note u { text-decoration-style: wavy; text-decoration-color: rgba(40,70,160,.7); text-underline-offset: 2px; }
+body.pv-home .scrap-main { top: 0; left: 0; width: min(63%, 380px); z-index: 3; transform: rotate(-2.4deg); background: linear-gradient(175deg,#FFFEF8,#FBF6E6); font-family: 'Caveat', cursive; font-size: clamp(20px, 2vw, 27px); font-weight: 600; color: #26355E; clip-path: polygon(0 2%,98% 0,100% 96%,96% 100%,2% 99%,0 94%); }
+body.pv-home .tape-strip { position: absolute; top: -9px; left: 38%; width: 74px; height: 18px; transform: rotate(-3deg); background: rgba(240,220,150,.55); border-left: 1px dashed rgba(160,140,90,.4); border-right: 1px dashed rgba(160,140,90,.4); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+body.pv-home .scrap-sticky { top: 37%; right: 0; width: min(52%, 290px); z-index: 5; transform: rotate(2.9deg); background: linear-gradient(170deg,#FFF3A6,#FBE98A); font-family: 'Kalam', cursive; font-size: clamp(14px, 1.4vw, 19px); color: #4A3B12; box-shadow: 0 8px 14px rgba(90,70,20,.25); }
+body.pv-home .scrap-sticky::after { content: ""; position: absolute; right: 0; bottom: 0; border-style: solid; border-width: 0 0 16px 16px; border-color: transparent transparent rgba(190,160,60,.45) transparent; }
+body.pv-home .scrap-torn { bottom: 15%; left: 2%; width: min(60%, 370px); z-index: 4; transform: rotate(1.5deg); background: linear-gradient(185deg,#FFFFFF,#F4EFE2); font-family: 'Shadows Into Light', cursive; font-size: clamp(17px, 1.7vw, 23px); color: #3D3A34; clip-path: polygon(1% 0,99% 3%,100% 92%,94% 100%,88% 95%,70% 100%,52% 96%,34% 100%,16% 95%,0 99%); }
+body.pv-home .scrap-small { bottom: 0; right: 2%; width: min(52%, 300px); z-index: 6; transform: rotate(-1.8deg); background: #FDF3EC; font-family: 'Caveat', cursive; font-size: clamp(18px, 1.8vw, 24px); font-weight: 600; color: #5B2A4A; clip-path: polygon(0 6%,97% 0,100% 88%,92% 100%,3% 97%); }
+body.pv-home .abc-note-date { font-size: .92em; font-weight: 700; opacity: .85; margin-bottom: 2px !important; }
+body.pv-home .abc-letter { font-weight: 700; }
+body.pv-home .letter-a { color: #9A6A10; } body.pv-home .letter-b { color: #6E3B8A; } body.pv-home .letter-c { color: #2E6B4F; }
+body.pv-home .note-check { color: #2E6B4F; font-weight: 700; }
+body.pv-home .margin-scribble { position: absolute; z-index: 7; font-family: 'Caveat', cursive; font-weight: 700; color: #A03A3A; pointer-events: none; white-space: nowrap; }
+body.pv-home .scribble-top { top: 38px; right: 5%; font-size: 22px; transform: rotate(3deg); }
+body.pv-home .scribble-mid { top: 58%; left: 20px; font-size: 19px; transform: rotate(-84deg); transform-origin: left center; color: #6E3B8A; }
+body.pv-home .scribble-circle { bottom: 46px; right: 34%; font-size: 23px; transform: rotate(-4deg); color: #26355E; padding: 1px 12px 3px; border: 2px solid rgba(160,50,50,.65); border-radius: 48% 52% 55% 45%/62% 58% 42% 38%; }
+body.pv-home .pv-tracker-hand { font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; transform: rotate(-1deg); }
+body.pv-home .hand-before { position: absolute; left: 46px; bottom: 8px; z-index: 7; color: #4E3752; margin: 0; }
+body.pv-home .tracker-shot { display: block; width: 100%; height: calc(100% - 58px); object-fit: contain; object-position: center; border-radius: 8px; filter: drop-shadow(0 8px 18px rgba(62,42,68,.25)); }
+body.pv-home .pv-tracker-frame .pv-play-divider { background: #4E3752; z-index: 8; }
+body.pv-home .pv-tracker-frame .pv-play-handle { background: #4E3752; color: #F6D488; border: 2px solid #F6D488; top: 50%; z-index: 9; }
+body.pv-home .pv-tracker-frame input[type="range"] { z-index: 10; }
+body.pv-home .pv-tracker-frame input[type="range"]:focus-visible { opacity: 1; outline: 3px solid #DDA136; outline-offset: -3px; }
+@media (max-width: 640px) {
+  body.pv-home .pv-tracker-before { padding-left: 38px; }
+  body.pv-home .abc-notes { inset: 42px 6px 38px 32px; }
+  body.pv-home .scrap-main { font-size: 18px; width: 72%; }
+  body.pv-home .scrap-sticky { font-size: 13px; width: 56%; top: 36%; }
+  body.pv-home .scrap-torn { font-size: 16px; width: 70%; }
+  body.pv-home .scrap-small { font-size: 16px; width: 62%; }
+  body.pv-home .scribble-top { right: 4%; font-size: 17px; }
+  body.pv-home .scribble-circle { bottom: 42px; right: 30%; font-size: 18px; }
+  body.pv-home .hand-before { left: 40px; font-size: 19px; }
+}
