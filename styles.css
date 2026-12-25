@@ -355,10 +355,10 @@ body.pv-home { color-scheme: light only; }
 }
 .pv-sticky h3 { font-family: 'Caveat', cursive; font-size: 28px; font-weight: 700; color: #14382A; margin: 0 0 8px; }
 .pv-sticky ul { margin: 0; padding-left: 18px; color: #1E2E25; font-size: 15px; line-height: 1.55; }
-.pv-numbers { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
-@media (min-width: 640px) { .pv-numbers { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.pv-numbers { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 34px 28px; }
+@media (min-width: 640px) { .pv-numbers { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 36px 30px; } .pv-number .pv-count { font-size: 2.25rem; } }
 .pv-number { background: #FFFFFF; border: 1px solid #D9D2C4; border-radius: 12px; padding: 16px 12px; text-align: center; }
-.pv-number .pv-count { font-family: 'Fraunces', Georgia, serif; font-size: 38px; font-weight: 700; color: #14382A; line-height: 1; }
+.pv-number .pv-count { font-family: 'Fraunces', Georgia, serif; font-size: 2.05rem; font-weight: 700; color: #14382A; line-height: 1; }
 .pv-number .pv-count-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #3A4A41; margin-top: 8px; }
 
 /* Highlighter swipe behind section headings */
@@ -543,7 +543,7 @@ body.pv-home .pv-play-title { font-family: 'Fraunces', Georgia, serif; font-size
 body.pv-home .pv-play-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 34px; align-items: stretch; }
 @media (min-width: 900px) { body.pv-home .pv-play-grid { grid-template-columns: 1fr 1fr; } }
 body.pv-home .pv-play-card { border: 1px solid #E3DCCB; border-radius: 18px; padding: 34px 36px 30px; box-shadow: 0 2px 10px rgba(20,56,42,0.05); display: flex; flex-direction: column; }
-body.pv-home .pv-play-card-left { background: #FFFFFF; }
+body.pv-home .pv-play-card-left { background: #FBF7EE; }
 body.pv-home .pv-play-card-right { background: #FBF7EE; }
 body.pv-home .pv-play-card h3 { font-family: 'Fraunces', Georgia, serif; font-size: 30px; font-weight: 700; line-height: 1.18; color: #14382A; margin: 0 0 14px; }
 body.pv-home .pv-play-card > p { font-size: 18px; line-height: 1.55; color: #2B3A32; margin: 0; }
@@ -726,3 +726,8 @@ body.pv-home .pv-tracker-frame input[type="range"]:focus-visible { opacity: 1; o
         margin-inline: auto;
       }
     }
+
+/* Dec 25, 2026 Spencerian signatures from approved preview */
+body.pv-home .pv-statement-signature-img { display: block; width: min(215px, 72%); height: auto; margin: 2px 0 20px -4px; transform: rotate(-1deg); transform-origin: left center; }
+footer#contact .pv-contact-signature-img { display: block; width: min(196px, 58vw); height: auto; margin: -4px auto 0; }
+@media (min-width: 640px) { footer#contact .pv-contact-signature-img { width: 224px; } }

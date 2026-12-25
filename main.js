@@ -334,7 +334,7 @@
   var counts = document.querySelectorAll('.pv-count[data-target]');
   if (counts.length) {
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function setFinal(el) { el.textContent = el.getAttribute('data-target'); }
+    function setFinal(el) { el.textContent = parseInt(el.getAttribute('data-target'), 10).toLocaleString('en-US'); }
     if (reduced || !('IntersectionObserver' in window)) {
       counts.forEach(setFinal);
     } else {
@@ -345,7 +345,7 @@
         function step(ts) {
           if (!start) start = ts;
           var p = Math.min((ts - start) / 900, 1);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
           if (p < 1) timers.set(el, requestAnimationFrame(step));
         }
         timers.set(el, requestAnimationFrame(step));
