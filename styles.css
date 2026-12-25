@@ -716,3 +716,13 @@ body.pv-home .pv-tracker-frame input[type="range"]:focus-visible { opacity: 1; o
   body.pv-home .scribble-circle { bottom: 42px; right: 30%; font-size: 18px; }
   body.pv-home .hand-before { left: 40px; font-size: 19px; }
 }
+
+
+    /* Desktop footer: social icons centered beneath Contact Me */
+    @media (min-width: 900px) {
+      footer#contact .pv-social-row {
+        width: min(100%, 340px);
+        justify-content: center;
+        margin-inline: auto;
+      }
+    }
