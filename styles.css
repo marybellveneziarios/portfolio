@@ -9,19 +9,10 @@
       html { scroll-behavior: auto; }
       .glide-in { opacity: 1; transform: none; transition: none; }
     }
-    .bg-notebook-ruled {
-      background-color: #FAF6EF;
-      background-image:
-        linear-gradient(to right, rgba(220, 100, 100, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, #E8DFCE 1px, transparent 1px);
-      background-size: 100% 100%, 100% 28px;
-      background-position: 48px 0, 0 14px;
-    }
+    .bg-notebook-ruled { background-color: #FAF6EF; }
     .notebook-paper-ruled {
       background-color: #FAF5E8;
-      background-image: linear-gradient(to bottom, #DFD4C1 1.2px, transparent 1.2px);
-      background-size: 100% 26px;
-      background-position: 0 10px;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(90,130,170,.08) 27px 28px);
     }
     .notebook-shadow {
       box-shadow:
@@ -456,7 +447,7 @@ body.pv-home .pv-statement-page {
   position: relative; border-radius: 12px; overflow: hidden;
   background:
     linear-gradient(90deg, transparent 0 54px, rgba(214,122,114,0.35) 54px 56px, transparent 56px),
-    repeating-linear-gradient(180deg, #FAF6EF 0 30px, #E7DFCE 30px 31px);
+    repeating-linear-gradient(to bottom, #FAF6EF 0 27px, rgba(90,130,170,.08) 27px 28px);
   padding: 28px 24px 34px 76px; color: #1E2E25;
 }
 @media (max-width: 767px) {
@@ -464,7 +455,7 @@ body.pv-home .pv-statement-page {
     padding: 22px 18px 28px 52px;
     background:
       linear-gradient(90deg, transparent 0 38px, rgba(214,122,114,0.35) 38px 40px, transparent 40px),
-      repeating-linear-gradient(180deg, #FAF6EF 0 30px, #E7DFCE 30px 31px);
+      repeating-linear-gradient(to bottom, #FAF6EF 0 27px, rgba(90,130,170,.08) 27px 28px);
   }
 }
 body.pv-home .pv-statement-holes {
@@ -731,3 +722,12 @@ body.pv-home .pv-tracker-frame input[type="range"]:focus-visible { opacity: 1; o
 body.pv-home .pv-statement-signature-img { display: block; width: min(215px, 72%); height: auto; margin: 2px 0 20px -4px; transform: rotate(-1deg); transform-origin: left center; }
 footer#contact .pv-contact-signature-img { display: block; width: min(196px, 58vw); height: auto; margin: -4px auto 0; }
 @media (min-width: 640px) { footer#contact .pv-contact-signature-img { width: 224px; } }
+
+/* Dec 25, 2026 selective recruiter preview */
+body.pv-home .pv-hero-status { font-size: 15px; font-weight: 700; color: #3A4A41; letter-spacing: .01em; }
+body.pv-home .pv-brainpath .pv-label { font-size: 12px; }
+body.pv-home .pv-contact-roles { font-size: 15px; font-weight: 700; color: #14382A; }
+body.pv-home .pv-social-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: #14382A; color: #fff; font-weight: 700; font-size: 15px; box-shadow: 0 4px 10px rgba(20,56,42,.18); }
+body.pv-home .pv-social-pill svg { width: 20px; height: 20px; flex: 0 0 auto; }
+body.pv-home .pv-social-pill:hover { background: #0E291E; }
+.pv-resume-sheet { background-image: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(90,130,170,.08) 27px 28px); }
