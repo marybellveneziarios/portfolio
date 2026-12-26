@@ -1,4 +1,285 @@
 (function () {
+  if (!document.body.classList.contains('pv-home')) return;
+  // Subtle preview sounds, all synthesized with WebAudio so
+  // there are no audio files to load. Nothing plays until the
+  // visitor interacts: the AudioContext is only created inside
+  // a pointer or keyboard gesture, and the brain pop and the
+  // breathing chime stay silent until that has happened. The
+  // header toggle turns every sound off or on and the choice
+  // is remembered. Volumes are kept low on purpose.
+  var STORAGE_KEY = 'mvr-portfolio-sound';
+  var enabled = true;
+  try {
+    enabled = window.localStorage.getItem(STORAGE_KEY) !== 'off';
+  } catch (err) { /* storage blocked, default to on */ }
+
+  var ctx = null;
+  var master = null;
+  var noiseBuffer = null;
+  var lastPlayed = {};
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var toggle = document.getElementById('sound-toggle');
+  var toggleText = toggle ? toggle.querySelector('.sound-toggle-text') : null;
+
+  function renderToggle() {
+    if (!toggle) return;
+    toggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    toggle.setAttribute('aria-label', enabled
+      ? 'Sound on. Turn sound off'
+      : 'Sound off. Turn sound on');
+    toggle.title = enabled ? 'Sound on' : 'Sound off';
+    if (toggleText) toggleText.textContent = enabled ? 'On' : 'Off';
+  }
+  renderToggle();
+
+  function ensureContext() {
+    if (!enabled) return null;
+    var AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return null;
+    if (!ctx) {
+      ctx = new AudioCtor();
+      master = ctx.createGain();
+      master.gain.value = 0.9;
+      if (ctx.createDynamicsCompressor) {
+        var compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.value = -24;
+        compressor.ratio.value = 8;
+        master.connect(compressor);
+        compressor.connect(ctx.destination);
+      } else {
+        master.connect(ctx.destination);
+      }
+    }
+    if (ctx.state === 'suspended' && ctx.resume) {
+      var resumed = ctx.resume();
+      if (resumed && resumed.catch) resumed.catch(function () {});
+    }
+    return ctx;
+  }
+
+  // A sound only plays when sound is on, the context already
+  // exists from an earlier gesture, and the same sound has not
+  // just played. The gap keeps fast page flipping from stacking
+  // rustles on top of each other.
+  function ready(name, minGapMs) {
+    if (!enabled || !ctx || document.hidden) return false;
+    var now = window.performance ? performance.now() : Date.now();
+    if (lastPlayed[name] && now - lastPlayed[name] < minGapMs) return false;
+    lastPlayed[name] = now;
+    if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+    return true;
+  }
+
+  function tone(opts) {
+    var start = ctx.currentTime + (opts.delay || 0);
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = opts.type || 'sine';
+    osc.frequency.setValueAtTime(opts.freq, start);
+    if (opts.endFreq) {
+      osc.frequency.exponentialRampToValueAtTime(opts.endFreq, start + opts.dur);
+    }
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(opts.gain, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + opts.dur);
+    osc.connect(gain);
+    gain.connect(master);
+    osc.start(start);
+    osc.stop(start + opts.dur + 0.05);
+  }
+
+  function getNoiseBuffer() {
+    if (noiseBuffer) return noiseBuffer;
+    var length = Math.floor(ctx.sampleRate * 1);
+    noiseBuffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    var data = noiseBuffer.getChannelData(0);
+    var last = 0;
+    for (var i = 0; i < length; i++) {
+      // Slightly smoothed noise reads as paper, not static.
+      var white = Math.random() * 2 - 1;
+      last = last * 0.55 + white * 0.45;
+      data[i] = last;
+    }
+    return noiseBuffer;
+  }
+
+  function paperNoise(opts) {
+    var start = ctx.currentTime + (opts.delay || 0);
+    var source = ctx.createBufferSource();
+    source.buffer = getNoiseBuffer();
+    source.loop = true;
+    var filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.value = 0.8;
+    filter.frequency.setValueAtTime(opts.from, start);
+    filter.frequency.exponentialRampToValueAtTime(opts.peak, start + opts.dur * 0.45);
+    filter.frequency.exponentialRampToValueAtTime(opts.to, start + opts.dur);
+    var gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(opts.gain, start + opts.dur * 0.35);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + opts.dur);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(master);
+    source.start(start, Math.random() * 0.4);
+    source.stop(start + opts.dur + 0.05);
+  }
+
+  function softThump(delay, gainValue) {
+    tone({ type: 'sine', freq: 140, endFreq: 78, delay: delay, dur: 0.2, gain: gainValue });
+  }
+
+  var sounds = {
+    // Gentle wooden button click.
+    click: function () {
+      if (!ready('click', 70)) return;
+      tone({ type: 'triangle', freq: 540, endFreq: 350, dur: 0.085, gain: 0.04 });
+      tone({ type: 'sine', freq: 1080, endFreq: 820, dur: 0.035, gain: 0.01 });
+    },
+    // One credentials page turning.
+    paper: function () {
+      if (!ready('paper', 220)) return;
+      paperNoise({ dur: 0.5, gain: 0.075, from: 800, peak: 2200, to: 900 });
+    },
+    // The forest cover swinging open, settling with a soft thump.
+    coverOpen: function () {
+      if (!ready('cover', 300)) return;
+      paperNoise({ dur: 0.75, gain: 0.065, from: 450, peak: 1300, to: 700 });
+      softThump(0.55, 0.022);
+    },
+    // The cover swinging shut and landing.
+    coverClose: function () {
+      if (!ready('cover', 300)) return;
+      paperNoise({ dur: 0.65, gain: 0.065, from: 1200, peak: 900, to: 480 });
+      softThump(0.5, 0.032);
+    },
+    // Quiet breathing chime: higher for in, middle for hold,
+    // lower for out, so the phase is clear with eyes closed.
+    chime: function (phaseIndex) {
+      if (!ready('chime', 500)) return;
+      var freq = [659.25, 523.25, 392][phaseIndex] || 523.25;
+      tone({ type: 'sine', freq: freq, dur: 1.4, gain: 0.034 });
+      tone({ type: 'sine', freq: freq * 2, dur: 0.9, gain: 0.009 });
+    },
+    // Tiny bubble pop as the brain lands on a stop. The pitch
+    // rises Research, Design, Engineering.
+    pop: function (stopIndex) {
+      if (reducedMotion.matches) return;
+      if (!ready('pop', 300)) return;
+      var base = [440, 523.25, 587.33][stopIndex] || 523.25;
+      tone({ type: 'sine', freq: base * 0.8, endFreq: base * 1.6, dur: 0.14, gain: 0.045 });
+    }
+  };
+  window.PortfolioSound = sounds;
+
+  // First interaction unlocks audio. Capture phase, so the
+  // context exists before the click handlers below run.
+  ['pointerdown', 'keydown', 'click'].forEach(function (type) {
+    document.addEventListener(type, function () { ensureContext(); }, true);
+  });
+
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      enabled = !enabled;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off');
+      } catch (err) { /* choice just will not be remembered */ }
+      renderToggle();
+      document.dispatchEvent(new CustomEvent('portfolio-sound-change'));
+      if (enabled) {
+        ensureContext();
+        sounds.click();
+      }
+    });
+  }
+
+  // Gentle click on buttons and button-style links. The
+  // credentials controls, the breathing toggle, and the sound
+  // toggle have their own sounds, so they are left out here
+  // to keep every action to one sound.
+  document.addEventListener('click', function (event) {
+    if (!enabled || !event.target || !event.target.closest) return;
+    if (event.target.closest('#magnifier-root')) return;
+    var control = event.target.closest(
+      'button, a.inline-flex, .pv-header-contact, .pv-header-statement, ' +
+      '.pv-tabs a, .credential-link, .credential-thumb, .pv-social-pill'
+    );
+    if (!control || control.disabled) return;
+    if (control.id === 'sound-toggle' || control.classList.contains('pv-play-breath-btn')) return;
+    if (control.classList.contains('skip-link')) return;
+    if (control.closest('#credentials') &&
+        (control.classList.contains('flip-btn') ||
+         control.classList.contains('flip-tab') ||
+         control.classList.contains('flip-corner') ||
+         control.classList.contains('flip-close-cover') ||
+         control.classList.contains('cred-cover-open'))) return;
+    sounds.click();
+  });
+
+  // Brain pop, timed to the 9 second travel animation. The
+  // brain peaks at Research, Design, and Engineering at 7%,
+  // 43%, and 79% of each cycle. Reading the animation clock
+  // keeps the pop on the visual peak even after the tab was
+  // hidden. It only sounds after an interaction has unlocked
+  // audio, while the hero is on screen, and never with
+  // reduced motion, where the brain does not travel at all.
+  var brain = document.querySelector('.pv-brain');
+  var brainPath = document.querySelector('.pv-brainpath');
+  var brainTimer = null;
+  var BRAIN_CYCLE_MS = 9000;
+  var BRAIN_PEAKS_MS = [630, 3870, 7110];
+
+  function brainOnScreen() {
+    if (!brainPath) return false;
+    var rect = brainPath.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight &&
+      rect.right > 0 && rect.left < window.innerWidth;
+  }
+
+  function scheduleBrainPop() {
+    if (brainTimer) { clearTimeout(brainTimer); brainTimer = null; }
+    if (!brain || reducedMotion.matches) return;
+    var cycleTime = null;
+    if (brain.getAnimations) {
+      var animations = brain.getAnimations();
+      if (animations.length && animations[0].currentTime != null) {
+        cycleTime = animations[0].currentTime % BRAIN_CYCLE_MS;
+      }
+    }
+    if (cycleTime == null) {
+      cycleTime = (window.performance ? performance.now() : Date.now()) % BRAIN_CYCLE_MS;
+    }
+    var stopIndex = 0;
+    var delay = null;
+    for (var i = 0; i < BRAIN_PEAKS_MS.length; i++) {
+      if (BRAIN_PEAKS_MS[i] > cycleTime + 40) {
+        stopIndex = i;
+        delay = BRAIN_PEAKS_MS[i] - cycleTime;
+        break;
+      }
+    }
+    if (delay == null) {
+      stopIndex = 0;
+      delay = BRAIN_CYCLE_MS - cycleTime + BRAIN_PEAKS_MS[0];
+    }
+    brainTimer = setTimeout(function () {
+      brainTimer = null;
+      if (enabled && ctx && !document.hidden &&
+          !reducedMotion.matches && brainOnScreen()) {
+        sounds.pop(stopIndex);
+      }
+      scheduleBrainPop();
+    }, delay);
+  }
+  scheduleBrainPop();
+  document.addEventListener('visibilitychange', scheduleBrainPop);
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener('change', scheduleBrainPop);
+  } else if (reducedMotion.addListener) {
+    reducedMotion.addListener(scheduleBrainPop);
+  }
+})();
+(function () {
       var finePointer = window.matchMedia('(pointer: fine)');
       var coarsePointer = window.matchMedia('(pointer: coarse)');
       var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,7 +324,7 @@
       var clonedHeader = null;
       var clonedTabs = null;
 
-      // Interactive state (slider split, breathing phase, count-up
+      // Interactive state (slider split, breathing phase, static
       // numbers) changes after the clone is built. Copy it across on
       // every lens update so the magnified copy matches the real page.
       function syncDynamicState() {
@@ -60,6 +341,13 @@
           }],
           ['.pv-play-breath-btn', function (real, copy) {
             copy.textContent = real.textContent;
+          }],
+          ['.sound-toggle', function (real, copy) {
+            copy.className = real.className;
+            copy.setAttribute('aria-pressed', real.getAttribute('aria-pressed'));
+            var realText = real.querySelector('.sound-toggle-text');
+            var copyText = copy.querySelector('.sound-toggle-text');
+            if (realText && copyText) copyText.textContent = realText.textContent;
           }]
         ];
         for (var p = 0; p < pairs.length; p++) {
@@ -310,6 +598,11 @@
         document.fonts.ready.then(function () { buildClone(); requestUpdate(); });
       }
       window.addEventListener('load', function () { buildClone(); requestUpdate(); });
+      // Keep the cloned header sound toggle showing the real state.
+      document.addEventListener('portfolio-sound-change', function () {
+        buildClone();
+        requestUpdate();
+      });
     })();
 
 /* Glide-in on scroll: sections fade and slide up gently as they arrive.
@@ -371,44 +664,9 @@
     })();
 
 
-/* Dec 23, 2026 approved homepage additions: count-up numbers that replay
-   when scrolled back into view, the before/after slider, and divider-tab
+/* Dec 23, 2026 approved homepage additions: static numbers, the before/after slider, and divider-tab
    highlighting. Guarded so other pages sharing main.js are unaffected. */
 (function () {
-  var counts = document.querySelectorAll('.pv-count[data-target]');
-  if (counts.length) {
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function setFinal(el) { el.textContent = parseInt(el.getAttribute('data-target'), 10).toLocaleString('en-US'); }
-    if (reduced || !('IntersectionObserver' in window)) {
-      counts.forEach(setFinal);
-    } else {
-      var timers = new WeakMap();
-      function animate(el) {
-        var target = parseInt(el.getAttribute('data-target'), 10);
-        var start = null;
-        function step(ts) {
-          if (!start) start = ts;
-          var p = Math.min((ts - start) / 900, 1);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
-          if (p < 1) timers.set(el, requestAnimationFrame(step));
-        }
-        timers.set(el, requestAnimationFrame(step));
-      }
-      var countObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          var el = entry.target;
-          if (entry.isIntersecting) {
-            animate(el);
-          } else {
-            if (timers.has(el)) cancelAnimationFrame(timers.get(el));
-            el.textContent = '0';
-          }
-        });
-      }, { threshold: 0.4 });
-      counts.forEach(function (el) { el.textContent = '0'; countObserver.observe(el); });
-    }
-  }
-
   var slider = document.querySelector('.pv-compare input[type="range"]');
   if (slider) {
     var frame = slider.closest('.pv-compare').querySelector('.pv-compare-frame');
@@ -449,6 +707,7 @@
   var step = 0;
   function show() {
     var phase = phases[step % phases.length];
+    if (window.PortfolioSound) window.PortfolioSound.chime([0, 1, 2, 1][step % phases.length]);
     circle.textContent = phase.text;
     circle.classList.toggle('pv-play-in', phase.grow);
     step += 1;
@@ -462,6 +721,7 @@
       circle.classList.remove('pv-play-in');
       btn.textContent = 'Start breathing';
       btn.setAttribute('aria-pressed', 'false');
+      if (window.PortfolioSound) window.PortfolioSound.click();
     } else {
       show();
       timer = setInterval(show, 4000);
@@ -506,6 +766,7 @@
     var flipHintText = credRoot.querySelector('.flip-hint-text');
     var coverState = 'closed'; // closed, open, or closing
     var coverTimer = null;
+    var coverSwapTimer = null;
     var flipCurrent = 0;
     var flipTurn = null;
     var flipRaf = null;
@@ -521,8 +782,10 @@
       flipDots.forEach(function (dot, i) {
         dot.classList.toggle('is-on', i === index);
       });
-      if (flipPrev) { flipPrev.disabled = index === 0; }
-      if (flipNext) { flipNext.disabled = index === flipPages.length - 1; }
+      // Previous and Next only work while the cover is open, so
+      // a closed or closing notebook always shows both disabled.
+      if (flipPrev) { flipPrev.disabled = coverState !== 'open' || index === 0; }
+      if (flipNext) { flipNext.disabled = coverState !== 'open' || index === flipPages.length - 1; }
       if (flipCount) {
         flipCount.textContent = 'Page ' + (index + 1) + ' of ' + flipPages.length +
           ': ' + (flipPages[index].getAttribute('data-title') || '').replace(/&rsquo;/g, '\u2019');
@@ -539,7 +802,7 @@
       var open = coverState === 'open';
       if (flipBook) {
         flipBook.setAttribute('aria-label', open
-          ? 'Credentials notebook, 8 pages. Use left and right arrow keys to turn pages.'
+          ? 'Credentials notebook, ' + flipPages.length + ' pages. Use left and right arrow keys to turn pages.'
           : 'Credentials notebook, closed cover. Activate Open notebook to reveal page 1, the Riipen certificate.');
       }
       if (coverOpenBtn) {
@@ -571,12 +834,14 @@
         return;
       }
       if (coverTimer) { clearTimeout(coverTimer); coverTimer = null; }
+      if (coverSwapTimer) { clearTimeout(coverSwapTimer); coverSwapTimer = null; }
       if (flipTurn) { finishTurn(true, false); }
       var target = typeof targetIndex === 'number' ? targetIndex : 0;
+      if (window.PortfolioSound) window.PortfolioSound.coverOpen();
       flipCurrent = target;
+      coverState = 'open';
       showFlipPage(target);
       setFlipUI(target);
-      coverState = 'open';
       flipBook.classList.remove('is-cover-closed', 'is-cover-closing');
       flipBook.classList.add('is-cover-open');
       setCoverUI();
@@ -587,11 +852,25 @@
 
     function closeCover() {
       if (coverState !== 'open') { return; }
+      if (window.PortfolioSound) window.PortfolioSound.coverClose();
       if (flipTurn) { finishTurn(true, false); }
       coverState = 'closing';
       flipBook.classList.remove('is-cover-open');
       flipBook.classList.add('is-cover-closing');
+      // Reset the footer controls, indicator, dots, and index
+      // tabs to page 1 right away, with Previous and Next both
+      // disabled, so they never disagree with the closing cover.
+      // The visible page swaps back to Riipen once the cover has
+      // swung over the book, so there is no visible jump.
+      flipCurrent = 0;
+      setFlipUI(0);
       setCoverUI();
+      coverSwapTimer = setTimeout(function () {
+        coverSwapTimer = null;
+        if (coverState === 'closing' || coverState === 'closed') {
+          showFlipPage(0);
+        }
+      }, flipReduced ? 0 : 560);
       coverTimer = setTimeout(function () {
         coverTimer = null;
         if (coverState !== 'closing') { return; }
@@ -763,6 +1042,7 @@
       next = Math.max(0, Math.min(flipPages.length - 1, next));
       if (flipTurn) { finishTurn(true, false); }
       if (next === flipCurrent) { return; }
+      if (window.PortfolioSound) window.PortfolioSound.paper();
       var forward = typeof opts.forward === 'boolean' ? opts.forward : next > flipCurrent;
       if (flipReduced) {
         flipCurrent = next;
@@ -875,6 +1155,7 @@
           drag.target = target;
           drag.started = true;
           if (!flipReduced) {
+            if (window.PortfolioSound) window.PortfolioSound.paper();
             buildTurn(flipCurrent, target, drag.forward);
             flipBook.classList.add('is-dragging');
             if (flipBook.setPointerCapture) {
