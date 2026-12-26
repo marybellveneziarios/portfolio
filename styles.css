@@ -922,3 +922,4 @@ body.pv-home .pv-social-pill:hover { background: #0E291E; }
 @media (max-width:767px){.pv-tabs a{font-size:9.5px;letter-spacing:0;padding:10px 1px calc(10px + env(safe-area-inset-bottom,0px))}}
 @media (min-width:768px) and (max-width:1023px){.pv-tabs a{flex:0 1 108px;font-size:11px;padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px))}}
 @media (min-width:1024px){.pv-tabs{gap:6px}.pv-tabs a{width:42px;min-height:clamp(90px,13vh,108px);padding:12px 0;font-size:12px}}
+.credential-thumb-small{max-width:420px}
