@@ -383,7 +383,7 @@
         });
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
-    ['work', 'methods', 'about'].forEach(function (id) {
+    ['work', 'methods', 'about', 'credentials'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) tabObserver.observe(el);
     });
@@ -425,4 +425,474 @@
       btn.setAttribute('aria-pressed', 'true');
     }
   });
+})();
+
+/* Credentials flipbook: copied from approved preview */
+(function () {
+  // Credentials flipbook: one certificate per notebook page.
+  // Turning a page builds a temporary sheet over the book. Its
+  // fold sweeps from the right edge to the spine on the left:
+  // the front shrinks behind the fold, the back of the sheet
+  // lifts toward the reader showing the certificate mirrored
+  // and faint through the paper, a shadow sweeps across the
+  // page underneath, and that next page is revealed as the
+  // sheet flips back behind the spine. Going back runs the
+  // same sheet in reverse, flipping forward onto the book.
+  // Arrows, index tabs, keyboard, swipe, and dragging the
+  // folded corner all drive it. The book starts closed under
+  // its forest front cover: clicking the cover or Open
+  // notebook swings it back to reveal Riipen, Close notebook
+  // swings it shut, and an index tab opens it straight to
+  // that page. Scoped to the real section:
+  // the magnifier clone duplicates the pages (ids stripped)
+  // and must not be wired up.
+  var credRoot = document.getElementById('credentials');
+  if (credRoot) {
+    var flipBook = credRoot.querySelector('.flip-book');
+    var flipPagesWrap = credRoot.querySelector('.flip-pages');
+    var flipPages = Array.prototype.slice.call(credRoot.querySelectorAll('.flip-page'));
+    var flipTabs = Array.prototype.slice.call(credRoot.querySelectorAll('.flip-tab'));
+    var flipDots = Array.prototype.slice.call(credRoot.querySelectorAll('.flip-dot'));
+    var flipPrev = credRoot.querySelector('.flip-prev');
+    var flipNext = credRoot.querySelector('.flip-next');
+    var flipCount = credRoot.querySelector('.flip-count');
+    var cover = credRoot.querySelector('.cred-front-cover');
+    var coverOpenBtn = credRoot.querySelector('.cred-cover-open');
+    var coverCloseBtn = credRoot.querySelector('.flip-close-cover');
+    var flipHintText = credRoot.querySelector('.flip-hint-text');
+    var coverState = 'closed'; // closed, open, or closing
+    var coverTimer = null;
+    var flipCurrent = 0;
+    var flipTurn = null;
+    var flipRaf = null;
+    var suppressClickUntil = 0;
+    var flipReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function setFlipUI(index) {
+      flipTabs.forEach(function (tab, i) {
+        tab.classList.toggle('is-active', i === index);
+        if (i === index) { tab.setAttribute('aria-current', 'true'); }
+        else { tab.removeAttribute('aria-current'); }
+      });
+      flipDots.forEach(function (dot, i) {
+        dot.classList.toggle('is-on', i === index);
+      });
+      if (flipPrev) { flipPrev.disabled = index === 0; }
+      if (flipNext) { flipNext.disabled = index === flipPages.length - 1; }
+      if (flipCount) {
+        flipCount.textContent = 'Page ' + (index + 1) + ' of ' + flipPages.length +
+          ': ' + (flipPages[index].getAttribute('data-title') || '').replace(/&rsquo;/g, '\u2019');
+      }
+    }
+
+    function showFlipPage(index) {
+      flipPages.forEach(function (p, i) {
+        p.classList.toggle('is-active', i === index);
+      });
+    }
+
+    function setCoverUI() {
+      var open = coverState === 'open';
+      if (flipBook) {
+        flipBook.setAttribute('aria-label', open
+          ? 'Credentials notebook, 8 pages. Use left and right arrow keys to turn pages.'
+          : 'Credentials notebook, closed cover. Activate Open notebook to reveal page 1, the Riipen certificate.');
+      }
+      if (coverOpenBtn) {
+        coverOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (coverCloseBtn) { coverCloseBtn.hidden = !open; }
+      if (flipHintText) {
+        flipHintText.textContent = open
+          ? 'Drag the folded corner, swipe, use arrow keys, or tap an index tab'
+          : 'Click the cover or Open notebook to begin, or tap an index tab to jump in';
+      }
+      // Pages under a closed cover stay out of the tab order.
+      if ('inert' in flipPagesWrap) { flipPagesWrap.inert = !open; }
+      if (open) { flipPagesWrap.removeAttribute('aria-hidden'); }
+      else { flipPagesWrap.setAttribute('aria-hidden', 'true'); }
+      if (cover) {
+        if ('inert' in cover) { cover.inert = open || coverState === 'closing'; }
+        if (open) { cover.setAttribute('aria-hidden', 'true'); }
+        else { cover.removeAttribute('aria-hidden'); }
+      }
+    }
+
+    // Opening always lands on Riipen, unless an index tab asked
+    // for its own page, which waits underneath as the cover
+    // swings back behind the book.
+    function openCover(targetIndex, focusBook) {
+      if (coverState === 'open') {
+        if (typeof targetIndex === 'number') { flipGoTo(targetIndex); }
+        return;
+      }
+      if (coverTimer) { clearTimeout(coverTimer); coverTimer = null; }
+      if (flipTurn) { finishTurn(true, false); }
+      var target = typeof targetIndex === 'number' ? targetIndex : 0;
+      flipCurrent = target;
+      showFlipPage(target);
+      setFlipUI(target);
+      coverState = 'open';
+      flipBook.classList.remove('is-cover-closed', 'is-cover-closing');
+      flipBook.classList.add('is-cover-open');
+      setCoverUI();
+      if (focusBook !== false && flipBook) {
+        flipBook.focus({ preventScroll: true });
+      }
+    }
+
+    function closeCover() {
+      if (coverState !== 'open') { return; }
+      if (flipTurn) { finishTurn(true, false); }
+      coverState = 'closing';
+      flipBook.classList.remove('is-cover-open');
+      flipBook.classList.add('is-cover-closing');
+      setCoverUI();
+      coverTimer = setTimeout(function () {
+        coverTimer = null;
+        if (coverState !== 'closing') { return; }
+        coverState = 'closed';
+        flipBook.classList.remove('is-cover-closing');
+        flipBook.classList.add('is-cover-closed');
+        // Reset underneath so the next open reveals Riipen and
+        // the page indicator agrees with the closed cover.
+        flipCurrent = 0;
+        showFlipPage(0);
+        setFlipUI(0);
+        setCoverUI();
+        if (coverOpenBtn) { coverOpenBtn.focus({ preventScroll: true }); }
+      }, flipReduced ? 0 : 1020);
+    }
+
+    function cloneFlipPage(page) {
+      var clone = page.cloneNode(true);
+      clone.classList.remove('is-active');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.removeAttribute('aria-label');
+      clone.removeAttribute('aria-roledescription');
+      var ids = clone.querySelectorAll('[id]');
+      Array.prototype.forEach.call(ids, function (el) { el.removeAttribute('id'); });
+      var focusables = clone.querySelectorAll('a, button, input, [tabindex]');
+      Array.prototype.forEach.call(focusables, function (el) {
+        el.setAttribute('tabindex', '-1');
+        el.setAttribute('aria-hidden', 'true');
+      });
+      var imgs = clone.querySelectorAll('img');
+      Array.prototype.forEach.call(imgs, function (img) { img.draggable = false; });
+      return clone;
+    }
+
+    function shadeDiv(cls) {
+      var div = document.createElement('div');
+      div.className = 'flip-turn-shade ' + cls;
+      div.setAttribute('aria-hidden', 'true');
+      return div;
+    }
+
+    // forward: the sheet is the page being left, the target page
+    // waits underneath. backward: the sheet is the earlier page
+    // flipping forward over the page being left.
+    function buildTurn(from, to, forward) {
+      var source = forward ? flipPages[from] : flipPages[to];
+      var under = forward ? flipPages[to] : flipPages[from];
+      showFlipPage(forward ? to : from);
+      source.classList.remove('is-active');
+
+      var overlay = document.createElement('div');
+      overlay.className = 'flip-turn';
+      overlay.setAttribute('aria-hidden', 'true');
+
+      var underShade = shadeDiv('flip-turn-under-shade');
+      var front = document.createElement('div');
+      front.className = 'flip-turn-front';
+      front.appendChild(cloneFlipPage(source));
+      var frontShade = shadeDiv('flip-turn-front-shade');
+      var flapShadow = shadeDiv('flip-turn-flap-shadow');
+      var back = document.createElement('div');
+      back.className = 'flip-turn-back';
+      back.appendChild(cloneFlipPage(source));
+      var foldLine = shadeDiv('flip-turn-fold');
+      var edgeLine = shadeDiv('flip-turn-edge');
+      var spineShade = shadeDiv('flip-turn-spine');
+
+      overlay.appendChild(underShade);
+      overlay.appendChild(front);
+      overlay.appendChild(frontShade);
+      overlay.appendChild(flapShadow);
+      overlay.appendChild(back);
+      overlay.appendChild(edgeLine);
+      overlay.appendChild(foldLine);
+      overlay.appendChild(spineShade);
+      flipPagesWrap.appendChild(overlay);
+
+      flipTurn = {
+        from: from, to: to, forward: forward,
+        t: forward ? 0 : 1,
+        overlay: overlay, front: front, back: back,
+        underShade: underShade, frontShade: frontShade,
+        flapShadow: flapShadow, foldLine: foldLine,
+        edgeLine: edgeLine, spineShade: spineShade,
+        width: flipBook.clientWidth || 1
+      };
+      renderTurn(flipTurn.t);
+      return flipTurn;
+    }
+
+    // t runs 0 (sheet flat, front showing) to 1 (sheet flipped
+    // back behind the spine, page underneath fully revealed).
+    function renderTurn(t) {
+      if (!flipTurn) { return; }
+      t = Math.max(0, Math.min(1, t));
+      flipTurn.t = t;
+      var W = flipTurn.width;
+      var fold = (1 - t) * W;
+      var lift = Math.sin(Math.PI * t);
+      // The back of the sheet bends up toward the reader most
+      // at mid-turn, so it foreshortens instead of sliding flat.
+      var angle = 58 * Math.pow(lift, 0.85);
+      var flapWidth = Math.cos(angle * Math.PI / 180) * (W - fold);
+      var freeEdge = fold - flapWidth;
+
+      flipTurn.front.style.clipPath = 'inset(0 ' + (t * 100) + '% 0 0)';
+      flipTurn.front.style.filter = 'brightness(' + (1 - 0.07 * lift) + ')';
+      flipTurn.back.style.clipPath = 'inset(0 0 0 ' + ((1 - t) * 100) + '%)';
+      flipTurn.back.style.transformOrigin = fold + 'px 50%';
+      flipTurn.back.style.transform = 'rotateY(' + angle + 'deg) scaleX(-1)';
+      flipTurn.back.style.setProperty('--fold-pct', ((1 - t) * 100) + '%');
+
+      flipTurn.underShade.style.transform = 'translateX(' + fold + 'px)';
+      flipTurn.underShade.style.opacity = lift;
+      flipTurn.frontShade.style.transform = 'translateX(' + (fold - 88) + 'px)';
+      flipTurn.frontShade.style.opacity = lift;
+      flipTurn.flapShadow.style.transform = 'translateX(' + (freeEdge + 14) + 'px)';
+      flipTurn.flapShadow.style.width = Math.max(flapWidth, 0) + 'px';
+      flipTurn.flapShadow.style.opacity = 0.85 * lift;
+      flipTurn.foldLine.style.transform = 'translateX(' + (fold - 1) + 'px)';
+      flipTurn.foldLine.style.opacity = lift;
+      flipTurn.edgeLine.style.transform = 'translateX(' + freeEdge + 'px)';
+      flipTurn.edgeLine.style.opacity = freeEdge > 2 ? lift : 0;
+      flipTurn.spineShade.style.opacity = 0.35 + 0.65 * lift;
+    }
+
+    function finishTurn(commit, focusCorner) {
+      if (flipRaf) { cancelAnimationFrame(flipRaf); flipRaf = null; }
+      if (!flipTurn) { return; }
+      flipCurrent = commit ? flipTurn.to : flipTurn.from;
+      if (flipTurn.overlay.parentNode) {
+        flipTurn.overlay.parentNode.removeChild(flipTurn.overlay);
+      }
+      flipTurn = null;
+      flipBook.classList.remove('is-dragging');
+      showFlipPage(flipCurrent);
+      setFlipUI(flipCurrent);
+      if (focusCorner) {
+        var corner = flipPages[flipCurrent].querySelector('.flip-corner');
+        if (corner) { corner.focus({ preventScroll: true }); }
+      }
+    }
+
+    function animateTurn(targetT, duration, commit, focusCorner, easeOut) {
+      if (!flipTurn) { return; }
+      var startT = flipTurn.t;
+      var startTime = null;
+      if (flipRaf) { cancelAnimationFrame(flipRaf); }
+      function step(now) {
+        if (!flipTurn) { return; }
+        if (!startTime) { startTime = now; }
+        var p = duration > 0 ? Math.min((now - startTime) / duration, 1) : 1;
+        var eased = easeOut
+          ? 1 - Math.pow(1 - p, 3)
+          : (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+        renderTurn(startT + (targetT - startT) * eased);
+        if (p < 1) {
+          flipRaf = requestAnimationFrame(step);
+        } else {
+          flipRaf = null;
+          finishTurn(commit, focusCorner);
+        }
+      }
+      flipRaf = requestAnimationFrame(step);
+    }
+
+    function flipGoTo(next, opts) {
+      opts = opts || {};
+      next = Math.max(0, Math.min(flipPages.length - 1, next));
+      if (flipTurn) { finishTurn(true, false); }
+      if (next === flipCurrent) { return; }
+      var forward = typeof opts.forward === 'boolean' ? opts.forward : next > flipCurrent;
+      if (flipReduced) {
+        flipCurrent = next;
+        showFlipPage(flipCurrent);
+        setFlipUI(flipCurrent);
+        return;
+      }
+      buildTurn(flipCurrent, next, forward);
+      setFlipUI(next);
+      animateTurn(forward ? 1 : 0, 860, true, !!opts.focusCorner, false);
+    }
+
+    // While a sheet is mid-turn, relative moves count from the
+    // page it is heading to, so fast arrow presses keep going.
+    function flipBase() { return flipTurn ? flipTurn.to : flipCurrent; }
+
+    if (cover) {
+      cover.addEventListener('click', function (event) {
+        if (coverState !== 'closed') { return; }
+        if (event.target.closest && event.target.closest('.cred-cover-open')) { return; }
+        openCover(0);
+      });
+    }
+    if (coverOpenBtn) {
+      coverOpenBtn.addEventListener('click', function () { openCover(0); });
+    }
+    if (coverCloseBtn) {
+      coverCloseBtn.addEventListener('click', closeCover);
+    }
+    if (flipPrev) {
+      flipPrev.addEventListener('click', function () {
+        if (coverState !== 'open') { openCover(0); return; }
+        flipGoTo(flipBase() - 1);
+      });
+    }
+    if (flipNext) {
+      flipNext.addEventListener('click', function () {
+        if (coverState !== 'open') { openCover(0); return; }
+        flipGoTo(flipBase() + 1);
+      });
+    }
+    flipTabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        if (coverState !== 'open') { openCover(i, false); return; }
+        flipGoTo(i);
+      });
+    });
+    credRoot.querySelectorAll('.flip-corner').forEach(function (corner) {
+      corner.addEventListener('click', function () {
+        if (coverState !== 'open') { openCover(0); return; }
+        flipGoTo(parseInt(corner.getAttribute('data-goto'), 10) || 0,
+          { forward: true, focusCorner: true });
+      });
+    });
+    credRoot.addEventListener('keydown', function (event) {
+      if (coverState !== 'open') {
+        if (event.key === 'ArrowRight' || event.key === 'Home') {
+          event.preventDefault(); openCover(0);
+        } else if ((event.key === 'Enter' || event.key === ' ') &&
+                   event.target === flipBook) {
+          event.preventDefault(); openCover(0);
+        }
+        return;
+      }
+      if (event.key === 'ArrowRight') { event.preventDefault(); flipGoTo(flipBase() + 1); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); flipGoTo(flipBase() - 1); }
+      else if (event.key === 'Home') { event.preventDefault(); flipGoTo(0); }
+      else if (event.key === 'End') { event.preventDefault(); flipGoTo(flipPages.length - 1); }
+    });
+
+    // Dragging: grab the folded corner (or either edge) and the
+    // fold follows the pointer. A drag starting mid-page turns
+    // the sheet relative to where it started, which keeps the
+    // old swipe working. Release past a third of the turn and
+    // the page completes its flip; release early and it settles
+    // back. With reduced motion there is no sheet at all and a
+    // swipe just changes the page.
+    var drag = null;
+    if (flipBook) {
+      flipBook.addEventListener('pointerdown', function (event) {
+        if (coverState !== 'open') { return; }
+        if (event.button !== undefined && event.button !== 0) { return; }
+        if (flipTurn) { finishTurn(true, false); }
+        var rect = flipBook.getBoundingClientRect();
+        var x = event.clientX - rect.left;
+        drag = {
+          startX: event.clientX,
+          startY: event.clientY,
+          pointerId: event.pointerId,
+          grab: x > rect.width - 84 ? 'right' : (x < 64 ? 'left' : 'page'),
+          started: false,
+          forward: true
+        };
+      });
+
+      flipBook.addEventListener('pointermove', function (event) {
+        if (!drag || event.pointerId !== drag.pointerId) { return; }
+        var dx = event.clientX - drag.startX;
+        var dy = event.clientY - drag.startY;
+        if (!drag.started) {
+          if (Math.abs(dx) < 10) { return; }
+          if (Math.abs(dx) < Math.abs(dy) * 1.2) { drag = null; return; }
+          drag.forward = drag.grab === 'right' ? true
+            : drag.grab === 'left' ? false : dx < 0;
+          var target = drag.forward
+            ? (flipCurrent < flipPages.length - 1 ? flipCurrent + 1
+              : (drag.grab === 'right' ? 0 : -1))
+            : flipCurrent - 1;
+          if (target < 0) { drag = null; return; }
+          drag.target = target;
+          drag.started = true;
+          if (!flipReduced) {
+            buildTurn(flipCurrent, target, drag.forward);
+            flipBook.classList.add('is-dragging');
+            if (flipBook.setPointerCapture) {
+              try { flipBook.setPointerCapture(event.pointerId); } catch (err) {}
+            }
+          }
+        }
+        if (flipReduced || !flipTurn) { return; }
+        event.preventDefault();
+        var rect = flipBook.getBoundingClientRect();
+        var t;
+        if (drag.grab !== 'page') {
+          // The fold sits under the pointer.
+          t = 1 - (event.clientX - rect.left) / rect.width;
+        } else if (drag.forward) {
+          t = -dx / (rect.width * 0.85);
+        } else {
+          t = 1 - dx / (rect.width * 0.85);
+        }
+        renderTurn(t);
+      });
+
+      function endDrag(event, cancelled) {
+        if (!drag || event.pointerId !== drag.pointerId) { return; }
+        var wasStarted = drag.started;
+        var forward = drag.forward;
+        var target = drag.target;
+        drag = null;
+        if (!wasStarted) { return; }
+        suppressClickUntil = Date.now() + 350;
+        if (flipReduced) {
+          if (!cancelled) { flipGoTo(target, { forward: forward }); }
+          return;
+        }
+        if (!flipTurn) { return; }
+        var commit = !cancelled && (forward ? flipTurn.t > 0.32 : flipTurn.t < 0.68);
+        var endT = commit ? (forward ? 1 : 0) : (forward ? 0 : 1);
+        var distance = Math.abs(endT - flipTurn.t);
+        setFlipUI(commit ? flipTurn.to : flipTurn.from);
+        animateTurn(endT, Math.max(180, 620 * distance), commit, false, true);
+      }
+      flipBook.addEventListener('pointerup', function (event) { endDrag(event, false); });
+      flipBook.addEventListener('pointercancel', function (event) { endDrag(event, true); });
+    }
+
+    // A finished drag must not also fire the link or corner
+    // button it started on.
+    credRoot.addEventListener('click', function (event) {
+      if (Date.now() < suppressClickUntil) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+
+    window.addEventListener('resize', function () {
+      if (flipTurn) {
+        flipTurn.width = flipBook.clientWidth || flipTurn.width;
+        renderTurn(flipTurn.t);
+      }
+    }, { passive: true });
+
+    setFlipUI(0);
+    setCoverUI();
+  }
 })();
