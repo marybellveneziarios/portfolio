@@ -445,17 +445,18 @@ body.pv-home .pv-statement-cover {
 @media (min-width: 640px) { body.pv-home .pv-statement-cover { padding: 16px; } }
 body.pv-home .pv-statement-page {
   position: relative; border-radius: 12px; overflow: hidden;
-  background:
+  background-color: #FAF6EF;
+  background-image:
     linear-gradient(90deg, transparent 0 54px, rgba(214,122,114,0.35) 54px 56px, transparent 56px),
-    repeating-linear-gradient(to bottom, #FAF6EF 0 27px, rgba(90,130,170,.08) 27px 28px);
+    repeating-linear-gradient(to bottom, transparent 0 27px, rgba(90,130,170,.08) 27px 28px);
   padding: 28px 24px 34px 76px; color: #1E2E25;
 }
 @media (max-width: 767px) {
   body.pv-home .pv-statement-page {
     padding: 22px 18px 28px 52px;
-    background:
+    background-image:
       linear-gradient(90deg, transparent 0 38px, rgba(214,122,114,0.35) 38px 40px, transparent 40px),
-      repeating-linear-gradient(to bottom, #FAF6EF 0 27px, rgba(90,130,170,.08) 27px 28px);
+      repeating-linear-gradient(to bottom, transparent 0 27px, rgba(90,130,170,.08) 27px 28px);
   }
 }
 body.pv-home .pv-statement-holes {
