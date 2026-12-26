@@ -212,25 +212,69 @@
 
       var lastX = -9999, lastY = -9999, visible = false, ticking = false;
 
+      var currentSize = SIZE;
+
       function update() {
         ticking = false;
         if (!visible) return;
-        root.style.left = lastX + 'px';
-        root.style.top = lastY + 'px';
+        // Divider tabs sit on the viewport edge, where a lens centered
+        // on the cursor is clipped by the screen, and at full zoom the
+        // longest vertical label is taller than the lens. Over a tab,
+        // grow the lens and fit the zoom to the tab so the whole label
+        // stays readable; everywhere else keep the usual size and zoom.
+        var hit = document.elementFromPoint(lastX, lastY);
+        var tab = hit && hit.closest ? hit.closest('.pv-tabs a') : null;
+        var size = SIZE;
+        var zoom = ZOOM;
+        if (tab) {
+          var tabRect = tab.getBoundingClientRect();
+          var tabSpan = Math.max(tabRect.width, tabRect.height);
+          size = Math.min(184, Math.max(144, tabSpan * 1.55));
+          zoom = Math.min(ZOOM, Math.max(1.15, (size - 20) / tabSpan));
+        }
+        if (size !== currentSize) {
+          currentSize = size;
+          root.style.width = size + 'px';
+          root.style.height = size + 'px';
+          var handleOffset = Math.round(size * 0.41);
+          handle.style.transform = 'translate(' + handleOffset + 'px, ' + handleOffset + 'px) rotate(-45deg)';
+        }
+        // Keep the whole lens inside the viewport. Near an edge the
+        // lens center stops at the edge margin instead of following
+        // the cursor off screen.
+        var centerLeft = Math.min(
+          Math.max(lastX, size / 2 + 2),
+          Math.max(size / 2 + 2, window.innerWidth - size / 2 - 2)
+        );
+        var centerTop = Math.min(
+          Math.max(lastY, size / 2 + 2),
+          Math.max(size / 2 + 2, window.innerHeight - size / 2 - 2)
+        );
+        root.style.left = centerLeft + 'px';
+        root.style.top = centerTop + 'px';
         var pageX = lastX + window.scrollX;
         var pageY = lastY + window.scrollY;
-        // Center of the lens viewport in its own coordinates. The viewport
-        // sits inside the lens border, so its size is the outer size minus
-        // the border on both sides; using the outer size here would push
-        // the magnified point down and to the right of center. The clone is
-        // translated so the document point under the cursor (pageX, pageY)
-        // lands exactly on this center: straight up and down, no diagonal
-        // or sideways offset, and correct at any scroll position.
-        var centerX = (viewport.clientWidth || (SIZE - 4)) / 2;
-        var centerY = (viewport.clientHeight || (SIZE - 4)) / 2;
-        var offsetX = centerX - pageX * ZOOM;
-        var offsetY = centerY - pageY * ZOOM;
-        cloneContent.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + ZOOM + ')';
+        // The focal point is where the document point under the cursor
+        // lands inside the lens. It starts at the lens center, shifts
+        // opposite any edge clamping, and is itself kept away from the
+        // lens rim so edge content, especially tab labels, is not cut
+        // by the circle. The clone is translated from this focal point,
+        // so the magnified point stays exact wherever the dot sits.
+        var viewportWidth = viewport.clientWidth || (size - 4);
+        var viewportHeight = viewport.clientHeight || (size - 4);
+        var focalX = Math.min(
+          Math.max(viewportWidth / 2 - (centerLeft - lastX), size * 0.34),
+          size * 0.66
+        );
+        var focalY = Math.min(
+          Math.max(viewportHeight / 2 - (centerTop - lastY), size * 0.34),
+          size * 0.66
+        );
+        dot.style.left = (focalX + 2) + 'px';
+        dot.style.top = (focalY + 2) + 'px';
+        var offsetX = focalX - pageX * zoom;
+        var offsetY = focalY - pageY * zoom;
+        cloneContent.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + zoom + ')';
         if (clonedHeader) clonedHeader.style.top = window.scrollY + 'px';
         syncClonedTabs();
         syncDynamicState();
