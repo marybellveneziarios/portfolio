@@ -493,6 +493,30 @@ body.pv-home .pv-statement-body p:first-child {
   font-family: 'Fraunces', Georgia, serif; font-size: clamp(21px, 3vw, 27px);
   line-height: 1.45; color: #14382A; font-weight: 600;
 }
+body.pv-home .pv-statement-subheading {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 600;
+  font-size: clamp(1.85rem, 5.2vw, 2.55rem); line-height: 1.22;
+  letter-spacing: -0.01em; color: #0E291E; max-width: 36rem;
+  margin: 2px 0 26px; text-wrap: balance;
+}
+body.pv-home .pv-statement-sub-line { display: block; }
+body.pv-home .pv-statement-highlight {
+  background-image: linear-gradient(to top, rgba(250,216,137,.9) 0 42%, transparent 42%);
+  padding: 0 .08em; margin: 0 -.08em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+body.pv-home .pv-statement-sub-beat { display: block; margin-top: .35em; font-size: .82em; color: #14382A; }
+body.pv-home .pv-statement-sub-beat em {
+  font-style: italic; color: #9C3D54;
+  background-image: linear-gradient(to top, rgba(242,196,187,.85) 0 42%, transparent 42%);
+  padding: 0 .08em; margin: 0 -.08em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+body.pv-home .pv-statement-subheading::after {
+  content: ""; display: block; width: 132px; height: 7px; margin-top: 18px;
+  background-image: radial-gradient(circle at 5px 3.5px, rgba(20,56,42,.55) 1.6px, transparent 2.2px);
+  background-size: 11px 7px; background-repeat: repeat-x;
+}
 body.pv-home .pv-statement-margin { display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 1023px) {
   body.pv-home .pv-statement-margin { flex-direction: row; flex-wrap: wrap; }
