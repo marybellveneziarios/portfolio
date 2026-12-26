@@ -923,3 +923,44 @@ body.pv-home .pv-social-pill:hover { background: #0E291E; }
 @media (min-width:768px) and (max-width:1023px){.pv-tabs a{flex:0 1 108px;font-size:11px;padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px))}}
 @media (min-width:1024px){.pv-tabs{gap:6px}.pv-tabs a{width:42px;min-height:clamp(90px,13vh,108px);padding:12px 0;font-size:12px}}
 .credential-thumb-small{max-width:420px}
+
+
+/* Dec 25, 2026 approved preview: recruiter fixes, yellow bottom
+   Contact Me, credentials summary, and sound toggle. Header
+   Contact stays forest green; only the bottom Contact Me button
+   takes the exact Methods tab yellow (#FAD889). */
+body.pv-home .pv-header-contact{background:#14382A;color:#fff;border:1.5px solid #14382A}
+body.pv-home .pv-header-contact:hover{background:#0E291E;color:#fff}
+body.pv-home .sound-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:8px 9px;border-radius:8px;border:1.5px solid rgba(185,127,22,.65);background:rgba(250,216,137,.55);color:#14382A;font:inherit;font-size:12.5px;font-weight:800;line-height:1;cursor:pointer;box-sizing:border-box}
+body.pv-home .sound-toggle:hover{background:#FAD889}
+body.pv-home .sound-toggle:focus-visible{outline:3px solid #B97F16;outline-offset:2px}
+body.pv-home .sound-toggle svg{width:17px;height:17px;flex:0 0 auto}
+body.pv-home .sound-toggle .sound-slash{display:none}
+body.pv-home .sound-toggle[aria-pressed="false"]{background:rgba(251,247,238,.85);border-color:rgba(20,56,42,.45);color:#3A4A41}
+body.pv-home .sound-toggle[aria-pressed="false"] .sound-waves{display:none}
+body.pv-home .sound-toggle[aria-pressed="false"] .sound-slash{display:block}
+@media (min-width:768px){body.pv-home .sound-toggle{font-size:.85rem;padding:9px 12px;border-radius:9px;min-height:42px}}
+@media (max-width:767px){
+  body.pv-home .pv-header-nav{grid-template-columns:auto 1.35fr 1fr}
+  body.pv-home .pv-header-nav .sound-toggle{height:40px;min-height:40px}
+  body.pv-home .pv-header-nav a{font-size:13.5px;padding:0 6px}
+}
+body.pv-home .hero-availability{display:flex;align-items:flex-start;gap:9px;margin:14px 0 0;padding:11px 14px;border:1.5px solid rgba(20,56,42,.3);border-radius:12px;background:rgba(242,196,187,.45);color:#0E291E;font-weight:700;font-size:.98rem;line-height:1.45;text-align:left}
+body.pv-home .hero-availability-dot{flex:0 0 auto;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#14382A;box-shadow:0 0 0 3px rgba(232,168,56,.65)}
+body.pv-home .footer-actions{display:flex;flex-wrap:wrap;gap:10px;width:min(100%,340px);margin-inline:auto}
+body.pv-home .footer-actions .btn{flex:1 1 140px;width:auto;box-sizing:border-box;white-space:nowrap}
+body.pv-home .footer-actions .btn-light{background:#fff;color:#14382A;border:1.5px solid rgba(20,56,42,.3);box-shadow:0 1px 3px rgba(20,56,42,.08)}
+body.pv-home .footer-actions .btn-light:hover{background:#FDF1EE}
+body.pv-home .btn-contact-yellow{background:#FAD889;color:#14382A;border:1.5px solid rgba(20,56,42,.45);box-shadow:0 6px 16px -6px rgba(185,127,22,.55);white-space:nowrap}
+body.pv-home .btn-contact-yellow:hover{background:#F5C95E;color:#14382A}
+body.pv-home .ai-checkpoint-note{margin-top:16px;max-width:38rem;font-size:.96rem;line-height:1.6;color:#1E2E25}
+body.pv-home .ai-checkpoint-note strong{color:#14382A}
+#credentials .cred-head>div:first-child{flex:1 1 340px;min-width:0}
+#credentials .cred-side{display:flex;flex-direction:column;gap:10px;flex:1.2 1 380px;max-width:540px;min-width:0}
+#credentials .cred-side .cred-hand{align-self:flex-end}
+#credentials .cred-summary{display:grid;gap:10px;padding:14px 16px;border:1.5px solid rgba(20,56,42,.3);border-radius:12px;background:rgba(251,247,238,.75)}
+#credentials .cred-summary p{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:start;font-size:.94rem;line-height:1.5;color:#1E2E25;margin:0}
+#credentials .cred-summary-label{font-family:'Space Mono',ui-monospace,monospace;font-size:.64rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-align:center;padding:4px 6px;border-radius:999px;border:1.5px solid rgba(20,56,42,.45);color:#14382A}
+#credentials .cred-summary-honors{background:#E8A838}
+#credentials .cred-summary-coursework{background:rgba(201,168,216,.45);border-color:rgba(78,55,82,.45);color:#4E3752}
+@media (max-width:560px){#credentials .cred-summary p{grid-template-columns:82px minmax(0,1fr)}}
