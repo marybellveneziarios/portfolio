@@ -988,3 +988,128 @@ body.pv-home .ai-checkpoint-note strong{color:#14382A}
 #credentials .cred-summary-honors{background:#E8A838}
 #credentials .cred-summary-coursework{background:rgba(201,168,216,.45);border-color:rgba(78,55,82,.45);color:#4E3752}
 @media (max-width:560px){#credentials .cred-summary p{grid-template-columns:82px minmax(0,1fr)}}
+
+/* Dec 26, 2026 approved preview: beginner context in Marybell voice,
+   count-up stats, mobile spacing, bottom Credentials tab fit. */
+body.pv-home .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body.pv-home .pv-hero-note{font-size:.98rem;line-height:1.6;color:#1E2E25;margin-top:12px}
+body.pv-home .pv-hero-note strong{color:#14382A}
+body.pv-home .pv-context-label{font-family:'Space Mono',ui-monospace,monospace;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A5E10;margin-bottom:4px}
+body.pv-home .pv-numbers-title{grid-column:1/-1;font-family:'Caveat',cursive;font-size:22px;font-weight:700;color:#14382A;margin:0}
+body.pv-home .pv-stat-detail{font-size:.82rem;line-height:1.45;color:#3A4A41;margin-top:5px}
+body.pv-home .pv-count{font-variant-numeric:tabular-nums}
+body.pv-home .pv-project-note{background:rgba(250,216,137,.32);border:1.5px dashed rgba(185,127,22,.55);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+body.pv-home .pv-project-note p{font-size:.94rem;line-height:1.6;color:#1E2E25;margin:0}
+body.pv-home .pv-project-note .pv-note-label{font-family:'Space Mono',ui-monospace,monospace;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A5E10}
+body.pv-home .pv-section-intro{max-width:42rem;margin-top:8px;font-size:.98rem;line-height:1.6;color:#3A4A41}
+body.pv-home .pv-glossary{margin-top:22px;background:rgba(251,247,238,.8);border:1px solid rgba(20,56,42,.25);border-radius:12px;padding:18px}
+body.pv-home .pv-glossary-title{font-family:'Fraunces',Georgia,serif;font-size:1.15rem;font-weight:700;color:#14382A;margin:0}
+body.pv-home .pv-glossary-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+body.pv-home .pv-glossary-grid dt{font-weight:800;color:#14382A;line-height:1.35}
+body.pv-home .pv-glossary-grid dd{margin:3px 0 0;font-size:.94rem;line-height:1.55;color:#1E2E25}
+@media(min-width:760px){body.pv-home .pv-glossary-grid{grid-template-columns:1fr 1fr;gap:16px 28px}}
+body.pv-home .pv-a11y-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+body.pv-home .pv-a11y-row p{flex:1 1 260px;font-size:.94rem;line-height:1.55;color:#1E2E25;margin:0}
+body.pv-home .pv-statement-context{margin:12px 0 18px;max-width:24rem;padding:12px 14px;border:1.5px dashed rgba(185,127,22,.55);border-radius:10px;background:rgba(250,216,137,.3);font-size:.95rem;line-height:1.6;color:#1E2E25}
+body.pv-home .pv-statement-role{font-size:.92rem;font-weight:700;color:#3A4A41;margin:0 0 14px}
+@media (max-width:767px){
+  html{scroll-padding-top:138px}
+  body.pv-home{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  body.pv-home main{padding-left:14px;padding-right:14px}
+  body.pv-home main>*+*{margin-top:48px!important}
+  /* Two-row header: brand and Sound on top, Designer Statement
+     and Contact share a full second row with breathing room. */
+  body.pv-home .pv-header-inner{flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 14px 12px;gap:10px 8px}
+  body.pv-home .pv-header-inner>a{flex:1 1 62%;order:1;min-width:0}
+  body.pv-home .pv-brand-logo{width:38px;height:38px}
+  body.pv-home header .pv-brand-name{font-size:15.5px;max-width:none;white-space:normal;overflow:visible}
+  body.pv-home header .pv-brand-tag{font-size:12.5px;white-space:normal}
+  body.pv-home .pv-header-nav{display:contents}
+  body.pv-home .sound-toggle{order:2;align-self:center;min-height:44px;height:44px;padding:10px 12px;font-size:13px;border-radius:9px}
+  body.pv-home .pv-header-statement{order:3;flex:1 1 calc(60% - 4px);width:auto;max-width:none}
+  body.pv-home .pv-header-contact{order:4;flex:1 1 calc(40% - 4px)}
+  body.pv-home .pv-header-nav a,body.pv-home .pv-header-statement,body.pv-home .pv-header-contact{box-sizing:border-box;min-height:46px;height:auto;display:flex;align-items:center;justify-content:center;padding:11px 14px;font-size:14px;border-radius:9px;white-space:nowrap;text-align:center}
+  /* Bottom tabs sized to labels: Credentials widest, narrow sans. */
+  .pv-tabs{gap:3px;padding:6px 5px env(safe-area-inset-bottom,0px);box-sizing:border-box}
+  .pv-tabs a{flex:1 1 0;min-width:0;min-height:44px;padding:6px 0;font-family:'Plus Jakarta Sans','Roboto Condensed','Arial Narrow',system-ui,sans-serif;font-weight:800;font-size:9px;letter-spacing:-.03em;white-space:nowrap;text-align:center;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .pv-tabs a:nth-child(1){flex-grow:.78}
+  .pv-tabs a:nth-child(2){flex-grow:1.02}
+  .pv-tabs a:nth-child(3){flex-grow:.85}
+  .pv-tabs a:nth-child(4){flex-grow:.98}
+  .pv-tabs a:nth-child(5){flex-grow:1.37}
+  body.pv-home .pv-hero-page{padding:20px 16px 18px}
+  body.pv-home .hero-availability{padding:12px 14px}
+  body.pv-home .pv-numbers{gap:30px 20px}
+  body.pv-home .pv-number{padding-top:13px}
+  body.pv-home #work article{padding:21px 16px 17px}
+  body.pv-home .pv-project-note{padding:15px 14px}
+  body.pv-home .pv-play-card{padding:20px 16px}
+  body.pv-home #methods,body.pv-home #about{padding:23px 16px}
+  body.pv-home .pv-glossary{padding:16px 14px}
+  body.pv-home .pv-statement-context{padding:13px 14px}
+  footer#contact .footer-actions{width:100%;max-width:340px;gap:10px}
+  footer#contact .footer-actions .btn{flex:1 1 0;padding:12px 10px;white-space:nowrap}
+}
+@media (max-width:479px){
+  body.pv-home .pv-steps{grid-template-columns:1fr!important;gap:12px}
+}
+@media (max-width:639px){
+  #credentials .cred-spread{padding:21px 12px 24px}
+  #credentials .cred-meta{margin-bottom:16px}
+  #credentials .cred-head{gap:14px}
+  #credentials .cred-head h2{font-size:clamp(1.5rem,6.6vw,1.78rem);line-height:1.16;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:balance}
+  #credentials .cred-intro{font-size:.98rem;line-height:1.62}
+  #credentials .cred-side{flex:1 1 100%;max-width:none;gap:8px}
+  #credentials .cred-side .cred-hand{align-self:flex-start;margin-left:2px}
+  #credentials .cred-summary{padding:15px 14px;gap:13px}
+  #credentials .cred-summary p{grid-template-columns:1fr;gap:7px}
+  #credentials .cred-summary-label{justify-self:start;padding:5px 11px;font-size:.66rem}
+  #credentials .flip-layout{gap:18px;margin-top:20px}
+  #credentials .flip-book::before{transform:translate(4px,4px)}
+  #credentials .flip-book::after{transform:translate(8px,8px)}
+  #credentials .cred-cover-front{padding:26px 34px 46px 32px}
+  #credentials .cred-cover-spine{width:20px}
+  #credentials .cred-cover-spine::after{left:13px;top:12px;bottom:12px}
+  #credentials .cred-cover-elastic{right:13px;width:10px}
+  #credentials .cred-cover-label{padding:24px 15px 23px}
+  #credentials .cred-cover-logo{width:58px;height:58px;margin-bottom:10px}
+  #credentials .cred-cover-kicker{font-size:.64rem;letter-spacing:.18em}
+  #credentials .cred-cover-title{font-size:clamp(1.42rem,7vw,2.05rem);margin-top:6px;white-space:nowrap;letter-spacing:-.01em}
+  #credentials .cred-cover-rule{margin:13px auto 11px}
+  #credentials .cred-cover-name{font-size:1.08rem;line-height:1.3;text-wrap:balance}
+  #credentials .cred-cover-discipline{font-size:.6rem;letter-spacing:.1em;line-height:1.65}
+  #credentials .cred-cover-open{width:100%;justify-content:center;min-height:50px;margin-top:18px;padding:12px;font-size:.97rem;white-space:nowrap}
+  #credentials .cred-cover-foot{left:26px;right:30px;bottom:17px;font-size:.54rem;letter-spacing:.13em;line-height:1.5}
+  #credentials .cred-cover-inside{padding:30px 38px 30px 32px}
+  #credentials .cred-inside-hand{font-size:1.65rem}
+  #credentials .flip-page{padding:20px 16px 58px 44px;gap:11px;background-image:radial-gradient(circle,#5C4C3C 0 6px,rgba(20,56,42,.3) 7px,transparent 8.5px),linear-gradient(to right,rgba(78,63,51,.2),transparent 40px),linear-gradient(to right,transparent 0 32px,rgba(196,90,80,.42) 32px 34px,transparent 34px),repeating-linear-gradient(to bottom,transparent 0 27px,rgba(90,130,170,.07) 27px 28px);background-size:36px 25%,100% 100%,100% 100%,100% 28px}
+  #credentials .flip-page-top{gap:7px 9px}
+  #credentials .flip-page-label{font-size:.72rem}
+  #credentials .flip-stamp{font-size:.6rem;padding:4px 8px}
+  #credentials .credential-thumb{margin:3px auto 5px}
+  #credentials .flip-page h3{font-size:1.36rem}
+  #credentials .flip-meta-row{gap:8px 10px}
+  #credentials .flip-date{padding:5px 10px;font-size:.72rem}
+  #credentials .credential-detail{font-size:.97rem;line-height:1.6}
+  #credentials .credential-actions{gap:9px;padding-top:8px}
+  #credentials .credential-link{min-height:46px;padding:11px 16px}
+  #credentials .credential-link-secondary{padding:10px 15px}
+  #credentials .flip-pagenum{right:58px;bottom:15px}
+  #credentials .flip-tabs{gap:15px 10px;padding-top:4px}
+  #credentials .flip-tab{padding:8px;gap:7px;border-radius:6px 11px 11px 6px}
+  #credentials .flip-tab-label{font-size:.74rem;line-height:1.35;padding:0 1px 1px}
+  #credentials .flip-controls{gap:12px 10px}
+  #credentials .flip-btn{min-height:48px;padding:11px 7px;font-size:.88rem;gap:6px;white-space:nowrap}
+  #credentials .flip-indicator{gap:7px;padding:2px 8px 0}
+  #credentials .flip-count{font-size:.74rem;line-height:1.55}
+  #credentials .flip-dots{gap:7px}
+  #credentials .flip-hint{gap:10px 14px;padding:0 6px;line-height:1.65}
+  #credentials .flip-close-cover{min-height:46px;padding:10px 20px}
+}
+@media (max-width:359px){
+  body.pv-home header .pv-brand-name{font-size:14.5px}
+  body.pv-home header .pv-brand-tag{font-size:12px}
+  body.pv-home .pv-header-statement,body.pv-home .pv-header-contact{font-size:13.5px;padding:11px 10px}
+  #credentials .cred-cover-front{padding:24px 32px 44px 30px}
+  #credentials .cred-cover-label{padding:22px 13px 21px}
+}

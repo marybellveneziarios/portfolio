@@ -1220,4 +1220,49 @@
     setFlipUI(0);
     setCoverUI();
   }
+
+    // Count-up numbers: finals stay in the HTML for screen
+    // readers and no-JS visitors. The animated copy counts up
+    // when the stats scroll into view and replays after
+    // scrolling away and back. Reduced motion shows finals.
+    var countEls = document.querySelectorAll('.pv-count[data-count]');
+    if (countEls.length && !reducedMotion.matches && 'IntersectionObserver' in window) {
+      var countState = new WeakMap();
+      var formatCount = function (n) { return n.toLocaleString('en-US'); };
+      var setFinal = function (el) {
+        var st = countState.get(el);
+        if (st && st.raf) cancelAnimationFrame(st.raf);
+        var v = el.querySelector('.pv-count-value');
+        if (v) v.textContent = formatCount(parseInt(el.getAttribute('data-count'), 10));
+        countState.set(el, { raf: 0, running: false });
+      };
+      var runCount = function (el) {
+        var target = parseInt(el.getAttribute('data-count'), 10);
+        var v = el.querySelector('.pv-count-value');
+        if (!v || isNaN(target)) return;
+        var st = countState.get(el);
+        if (st && st.running) return;
+        var start = null;
+        var step = function (ts) {
+          if (!start) start = ts;
+          var t = Math.min((ts - start) / 1400, 1);
+          var eased = 1 - Math.pow(1 - t, 3);
+          v.textContent = formatCount(Math.round(target * eased));
+          if (t < 1) {
+            countState.set(el, { raf: requestAnimationFrame(step), running: true });
+          } else {
+            v.textContent = formatCount(target);
+            countState.set(el, { raf: 0, running: false });
+          }
+        };
+        countState.set(el, { raf: requestAnimationFrame(step), running: true });
+      };
+      var countObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) runCount(entry.target);
+          else setFinal(entry.target);
+        });
+      }, { threshold: 0.35 });
+      countEls.forEach(function (el) { countObserver.observe(el); });
+    }
 })();
