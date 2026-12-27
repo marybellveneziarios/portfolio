@@ -286,7 +286,8 @@
       if (!finePointer.matches || coarsePointer.matches || reducedMotion.matches) return;
 
       var ZOOM = 1.8;
-      var SIZE = 90;
+      var SIZE = 76;
+      var LENS = 68;
 
       document.documentElement.classList.add('magnifier-enabled');
 
@@ -500,33 +501,11 @@
 
       var lastX = -9999, lastY = -9999, visible = false, ticking = false;
 
-      var currentSize = SIZE;
-
       function update() {
         ticking = false;
         if (!visible) return;
-        // Divider tabs sit on the viewport edge, where a lens centered
-        // on the cursor is clipped by the screen, and at full zoom the
-        // longest vertical label is taller than the lens. Over a tab,
-        // grow the lens and fit the zoom to the tab so the whole label
-        // stays readable; everywhere else keep the usual size and zoom.
-        var hit = document.elementFromPoint(lastX, lastY);
-        var tab = hit && hit.closest ? hit.closest('.pv-tabs a') : null;
         var size = SIZE;
         var zoom = ZOOM;
-        if (tab) {
-          var tabRect = tab.getBoundingClientRect();
-          var tabSpan = Math.max(tabRect.width, tabRect.height);
-          size = Math.min(184, Math.max(144, tabSpan * 1.55));
-          zoom = Math.min(ZOOM, Math.max(1.15, (size - 20) / tabSpan));
-        }
-        if (size !== currentSize) {
-          currentSize = size;
-          root.style.width = size + 'px';
-          root.style.height = size + 'px';
-          var handleOffset = Math.round(size * 0.41);
-          handle.style.transform = 'translate(' + handleOffset + 'px, ' + handleOffset + 'px) rotate(-45deg)';
-        }
         // Keep the whole lens inside the viewport. Near an edge the
         // lens center stops at the edge margin instead of following
         // the cursor off screen.
@@ -558,8 +537,8 @@
           Math.max(viewportHeight / 2 - (centerTop - lastY), size * 0.34),
           size * 0.66
         );
-        dot.style.left = (focalX + 2) + 'px';
-        dot.style.top = (focalY + 2) + 'px';
+        dot.style.left = (focalX + 5.5) + 'px';
+        dot.style.top = (focalY + 5.5) + 'px';
         var offsetX = focalX - pageX * zoom;
         var offsetY = focalY - pageY * zoom;
         cloneContent.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + zoom + ')';
@@ -577,6 +556,36 @@
         visible = false;
         root.classList.remove('is-visible');
       }
+
+      // The lens magnifies the narrow left tabs past their real edge, so
+      // a click aimed at the enlarged label can land in the gutter beside
+      // the tab. Forward clicks in that magnified strip to the tab they
+      // point at, splitting each gap at its midpoint. Real links and
+      // buttons, and anything past the strip, keep their normal target.
+      function magnifiedTabAt(x, y) {
+        if (window.innerWidth < 1024 || x < 0 || x > 65) return null;
+        var tabs = document.querySelectorAll('.pv-tabs a');
+        if (!tabs.length) return null;
+        var rects = [];
+        for (var i = 0; i < tabs.length; i++) rects.push(tabs[i].getBoundingClientRect());
+        if (y < rects[0].top || y > rects[rects.length - 1].bottom) return null;
+        for (var j = 0; j < tabs.length; j++) {
+          var top = j === 0 ? rects[j].top : (rects[j - 1].bottom + rects[j].top) / 2;
+          var bottom = j === tabs.length - 1 ? rects[j].bottom : (rects[j].bottom + rects[j + 1].top) / 2;
+          if (y >= top && y < bottom) return tabs[j];
+          if (j === tabs.length - 1 && y === bottom) return tabs[j];
+        }
+        return null;
+      }
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var target = e.target;
+        if (target && target.closest && target.closest('.pv-tabs a, a, button, input, textarea, select, [role="button"]')) return;
+        var tab = magnifiedTabAt(e.clientX, e.clientY);
+        if (!tab) return;
+        e.preventDefault();
+        tab.click();
+      });
 
       document.addEventListener('mousemove', function (e) {
         lastX = e.clientX; lastY = e.clientY;
