@@ -1190,3 +1190,28 @@ body.pv-home #work article>.pv-card-actions{margin-top:auto}
     width:100%;
   }
 }
+
+/* Clear simple approved preview mapping, Dec 26 2026 */
+body.pv-home .pv-sticky-updated{font-family:'Space Mono',ui-monospace,monospace;font-size:.68rem;margin-top:10px;color:#5B4A2F}
+body.pv-home .pv-hero-right-footer{margin-top:22px}
+body.pv-home .pv-abc-visual{margin-top:18px}
+body.pv-home .pv-abc-heading{display:flex;justify-content:space-between;gap:12px;font-family:'Space Mono',ui-monospace,monospace;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7A5C7E;margin-bottom:10px}
+body.pv-home .pv-abc-card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:rgba(255,255,255,.72);border:1.5px solid #D9D2C4;border-radius:12px;padding:16px}
+body.pv-home .pv-abc-letter{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#3A2A3E;color:#F7EAF8;font-family:'Fraunces',Georgia,serif;font-size:1.35rem;font-weight:700}
+body.pv-home .pv-abc-card p{margin:0;font-size:.96rem;line-height:1.55;color:#1E2E25;overflow-wrap:normal;word-break:normal}
+body.pv-home .pv-abc-card .pv-abc-label{font-family:'Space Mono',ui-monospace,monospace;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A5E10;margin-bottom:3px}
+body.pv-home .pv-abc-arrow{text-align:center;color:#8E6E93;font-weight:700;line-height:1;padding:5px 0}
+body.pv-home #work .pv-case-card{height:100%}
+body.pv-home #work .pv-case-card>.space-y-3\.5{flex:1;display:flex;flex-direction:column}
+body.pv-home .pv-case-summary{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;padding:4px 2px 2px}
+body.pv-home .pv-case-summary p{margin:0;font-size:.94rem;line-height:1.6;color:#1E2E25}
+body.pv-home .pv-weather-points{margin:0;padding-left:1.15rem}
+body.pv-home .pv-weather-points li{margin:2px 0}
+@media (min-width:768px){
+  body.pv-home .pv-hero-right{padding-left:56px !important}
+  body.pv-home #work .pv-case-card figure{flex:none}
+}
+@media (max-width:767px){
+  body.pv-home .pv-abc-card{grid-template-columns:38px minmax(0,1fr);gap:11px;padding:14px}
+  body.pv-home .pv-abc-letter{width:38px;height:38px}
+}
