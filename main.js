@@ -1267,3 +1267,25 @@
       countEls.forEach(function (el) { countObserver.observe(el); });
     }
 })();
+
+(function () {
+  var highlights = document.querySelectorAll('.pv-hero-highlight');
+  if (!highlights.length) return;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+    highlights.forEach(function (highlight) {
+      highlight.classList.add('is-highlighted');
+    });
+    return;
+  }
+  var highlightObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-highlighted');
+      highlightObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.45 });
+  highlights.forEach(function (highlight) {
+    highlightObserver.observe(highlight);
+  });
+})();
