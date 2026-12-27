@@ -379,6 +379,37 @@
         clonedTabs.style.transform = 'none';
       }
 
+      // Real loaded fonts can make the longest vertical tab label longer
+      // than the 68px lens even when a fallback-font estimate fits.
+      // Measure each cloned label after layout and compress only along
+      // its vertical reading axis so the magnified word stays within
+      // 56px, leaving margin inside the circular lens.
+      function fitClonedTabLabels() {
+        if (!clonedTabs) return;
+        var previousTransform = cloneContent.style.transform;
+        cloneContent.style.transform = 'none';
+        var links = clonedTabs.querySelectorAll('a');
+        for (var i = 0; i < links.length; i++) {
+          var label = links[i].querySelector('.magnifier-tab-label');
+          if (!label) {
+            label = document.createElement('span');
+            label.className = 'magnifier-tab-label';
+            label.textContent = links[i].textContent.trim();
+            links[i].textContent = '';
+            links[i].appendChild(label);
+          }
+          label.style.transform = 'none';
+          var range = document.createRange();
+          range.selectNodeContents(label);
+          var rect = range.getBoundingClientRect();
+          var unscaledLength = Math.max(rect.height, label.offsetHeight || 0);
+          var scaledLength = unscaledLength * ZOOM;
+          var fit = scaledLength > 56 ? 56 / scaledLength : 1;
+          label.style.transform = fit < 1 ? 'scaleY(' + fit.toFixed(4) + ')' : 'none';
+        }
+        cloneContent.style.transform = previousTransform;
+      }
+
       function buildClone() {
         while (cloneContent.firstChild) cloneContent.removeChild(cloneContent.firstChild);
         var width = document.body.offsetWidth || document.documentElement.clientWidth;
@@ -438,6 +469,7 @@
         clonedHeader = cloneContent.querySelector('header');
         clonedTabs = cloneContent.querySelector('.pv-tabs');
         syncClonedTabs();
+        fitClonedTabLabels();
         // Show the finished page inside the lens: any cloned section
         // still in its pre-fade-in state (opacity 0.18, shifted down
         // 14px) must read as fully visible and unshifted, and lazy
@@ -537,6 +569,26 @@
           Math.max(viewportHeight / 2 - (centerTop - lastY), size * 0.34),
           size * 0.66
         );
+        // In the magnified tab strip, center the intended tab label in
+        // the lens in the same frame. This prevents fast hover or a
+        // cursor near a tab edge from leaving part of the word outside
+        // the circle, while clicks keep their existing forwarding.
+        var hoveredTab = magnifiedTabAt(lastX, lastY);
+        if (hoveredTab && clonedTabs) {
+          var realTabLinks = document.querySelectorAll('.pv-tabs a');
+          var clonedTabLinks = clonedTabs.querySelectorAll('a');
+          for (var ti = 0; ti < realTabLinks.length; ti++) {
+            if (realTabLinks[ti] === hoveredTab && clonedTabLinks[ti]) {
+              pageX = (parseFloat(clonedTabs.style.left) || 0) +
+                clonedTabLinks[ti].offsetLeft + clonedTabLinks[ti].offsetWidth / 2;
+              pageY = (parseFloat(clonedTabs.style.top) || 0) +
+                clonedTabLinks[ti].offsetTop + clonedTabLinks[ti].offsetHeight / 2;
+              focalX = viewportWidth / 2;
+              focalY = viewportHeight / 2;
+              break;
+            }
+          }
+        }
         dot.style.left = (focalX + 5.5) + 'px';
         dot.style.top = (focalY + 5.5) + 'px';
         var offsetX = focalX - pageX * zoom;
