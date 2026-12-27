@@ -595,31 +595,116 @@
         return null;
       }
       var pressPoint = null;
-      function rememberPress(e) {
-        if (e.button !== undefined && e.button !== 0) return;
+      var lastPointerDownAt = -1000;
+      var lastPointerUpAt = -1000;
+      var suppressClick = null;
+      var activatingTab = false;
+      var tabLinks = document.querySelectorAll('.pv-tabs a');
+      for (var t = 0; t < tabLinks.length; t++) {
+        tabLinks[t].draggable = false;
+        tabLinks[t].addEventListener('dragstart', function (e) { e.preventDefault(); });
+      }
+      function closestFrom(e, selector) {
+        var target = e.target;
+        return target && target.closest ? target.closest(selector) : null;
+      }
+      function hasModifier(e) {
+        return e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+      }
+      function beginPress(e, isPointer) {
+        var now = window.performance && window.performance.now ? window.performance.now() : Date.now();
+        if (isPointer) lastPointerDownAt = now;
+        else if (now - lastPointerDownAt < 1000) return;
+        if ((e.button !== undefined && e.button !== 0) || hasModifier(e)) {
+          pressPoint = { x: e.clientX, y: e.clientY, pointerId: e.pointerId, tab: null, blocked: true };
+          return;
+        }
+        var pressedTab = closestFrom(e, '.pv-tabs a');
+        var realControl = closestFrom(e, 'a, button, input, textarea, select, summary, label, [role="button"]');
         pressPoint = {
           x: e.clientX,
           y: e.clientY,
-          tab: magnifiedTabAt(e.clientX, e.clientY)
+          pointerId: e.pointerId,
+          tab: pressedTab || magnifiedTabAt(e.clientX, e.clientY),
+          blocked: !!(realControl && !pressedTab)
         };
       }
-      document.addEventListener('pointerdown', rememberPress, true);
-      document.addEventListener('mousedown', rememberPress, true);
-      document.addEventListener('click', function (e) {
-        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        var target = e.target;
-        if (target && target.closest && target.closest('a, button, input, textarea, select, summary, label, [role="button"]')) { pressPoint = null; return; }
-        var tab = magnifiedTabAt(e.clientX, e.clientY);
-        if (pressPoint) {
-          var drift = Math.hypot(e.clientX - pressPoint.x, e.clientY - pressPoint.y);
-          if (!tab && pressPoint.tab && drift <= SIZE) tab = pressPoint.tab;
-          if (!pressPoint.tab && drift > 12) tab = null;
-        }
+      function activateTab(tab, e) {
+        suppressClick = {
+          x: e.clientX,
+          y: e.clientY,
+          tab: tab,
+          until: Date.now() + 700
+        };
+        activatingTab = true;
+        try { tab.click(); } finally { activatingTab = false; }
+      }
+      function finishPress(e, isPointer) {
+        var now = window.performance && window.performance.now ? window.performance.now() : Date.now();
+        if (isPointer) lastPointerUpAt = now;
+        else if (now - lastPointerUpAt < 1000) return;
+        if (!pressPoint) return;
+        var press = pressPoint;
         pressPoint = null;
+        if (press.pointerId !== undefined && e.pointerId !== undefined && press.pointerId !== e.pointerId) return;
+        var releaseTab = closestFrom(e, '.pv-tabs a');
+        var realControl = closestFrom(e, 'a, button, input, textarea, select, summary, label, [role="button"]');
+        if (realControl && !releaseTab) return;
+        if (press.blocked || (e.button !== undefined && e.button !== 0) || hasModifier(e)) {
+          suppressClick = { x: e.clientX, y: e.clientY, tab: null, until: Date.now() + 700 };
+          return;
+        }
+        suppressClick = { x: e.clientX, y: e.clientY, tab: press.tab, until: Date.now() + 700 };
+        var drift = Math.hypot(e.clientX - press.x, e.clientY - press.y);
+        var tab = null;
+        if (press.tab && (magnifiedTabAt(e.clientX, e.clientY) === press.tab || drift <= SIZE)) {
+          tab = press.tab;
+        } else if (!press.tab && drift <= 12) {
+          tab = magnifiedTabAt(e.clientX, e.clientY);
+        }
         if (!tab) return;
         e.preventDefault();
         e.stopPropagation();
-        tab.click();
+        activateTab(tab, e);
+      }
+      document.addEventListener('pointerdown', function (e) { beginPress(e, true); }, true);
+      document.addEventListener('mousedown', function (e) { beginPress(e, false); }, true);
+      document.addEventListener('pointerup', function (e) { finishPress(e, true); }, true);
+      document.addEventListener('mouseup', function (e) { finishPress(e, false); }, true);
+      document.addEventListener('pointercancel', function () { pressPoint = null; }, true);
+      window.addEventListener('blur', function () { pressPoint = null; });
+      document.addEventListener('click', function (e) {
+        if (activatingTab) return;
+        if (suppressClick && e.detail !== 0 && Date.now() <= suppressClick.until) {
+          var clickTab = closestFrom(e, '.pv-tabs a');
+          var nearRelease = Math.hypot(e.clientX - suppressClick.x, e.clientY - suppressClick.y) <= SIZE;
+          if (clickTab === suppressClick.tab || nearRelease) {
+            suppressClick = null;
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+        }
+        suppressClick = null;
+        if (e.defaultPrevented || e.button !== 0 || hasModifier(e)) return;
+        var targetTab = closestFrom(e, '.pv-tabs a');
+        var target = e.target;
+        if (target && target.closest && target.closest('a, button, input, textarea, select, summary, label, [role="button"]') && !targetTab) {
+          pressPoint = null;
+          return;
+        }
+        var tab = magnifiedTabAt(e.clientX, e.clientY);
+        if (pressPoint) {
+          var drift = Math.hypot(e.clientX - pressPoint.x, e.clientY - pressPoint.y);
+          if (pressPoint.blocked) tab = null;
+          else if (pressPoint.tab && (tab === pressPoint.tab || drift <= SIZE)) tab = pressPoint.tab;
+          else if (!pressPoint.tab && drift > 12) tab = null;
+        }
+        pressPoint = null;
+        if (!tab || tab === targetTab) return;
+        e.preventDefault();
+        e.stopPropagation();
+        activateTab(tab, e);
       }, true);
       syncTabHitWidth();
 
