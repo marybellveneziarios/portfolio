@@ -1424,3 +1424,23 @@ body.pv-home .magnifier-clone-content .pv-hero-highlight{background-size:100% 72
     transform:rotate(-1deg);
   }
 }
+
+/* More Coding Work cards, Dec 27 2026 */
+body.pv-home .pv-mini-card { display: flex; flex-direction: column; border: 1.5px solid #9DBE8F; box-shadow: 0 2px 10px rgba(20,56,42,0.08); }
+body.pv-home .pv-mini-coffee { background: linear-gradient(160deg, #F3C6C0 0%, #FCE0C8 100%); border-color: #D8A48F; }
+body.pv-home .pv-mini-weather { background: linear-gradient(160deg, #D3D0F2 0%, #C2E2F2 100%); border-color: #9AA3D8; }
+body.pv-home .pv-mini-theme { background: linear-gradient(160deg, #CDEBD3 0%, #F3E2AC 100%); border-color: #9DBE8F; }
+body.pv-home .pv-mini-pill { background: #FFF8E8; color: #3A4A41; border: 1px solid rgba(20,56,42,0.25); }
+body.pv-home .pv-mini-title { display: flex; align-items: center; gap: 10px; }
+body.pv-home .pv-mini-icon { width: 40px; height: 40px; flex: 0 0 40px; }
+body.pv-home .pv-mini-card > p { margin-bottom: 14px; }
+body.pv-home .pv-mini-open { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; box-sizing: border-box; padding: 9px 16px; border: 2px solid #14382A; border-radius: 10px; background: #14382A; color: #FFFFFF; font-size: 15px; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 #0E291E, 0 6px 14px rgba(20,56,42,0.18); transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease; }
+body.pv-home .pv-mini-open .pv-mini-arrow { transition: transform 0.15s ease; }
+body.pv-home .pv-mini-open:hover { background: #0E291E; transform: translateY(-2px); box-shadow: 0 5px 0 #0A1F16, 0 10px 18px rgba(20,56,42,0.22); }
+body.pv-home .pv-mini-open:hover .pv-mini-arrow { transform: translateX(3px); }
+body.pv-home .pv-mini-open:active { transform: translateY(1px); box-shadow: 0 1px 0 #0A1F16, 0 3px 8px rgba(20,56,42,0.18); }
+body.pv-home .pv-mini-open:focus-visible { outline: 3px solid #DDA136; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  body.pv-home .pv-mini-open, body.pv-home .pv-mini-open .pv-mini-arrow { transition: none; }
+  body.pv-home .pv-mini-open:hover, body.pv-home .pv-mini-open:active, body.pv-home .pv-mini-open:hover .pv-mini-arrow { transform: none; }
+}
