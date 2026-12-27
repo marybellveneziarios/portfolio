@@ -247,7 +247,8 @@ body.pv-home { color-scheme: light only; }
     width: 52px; min-height: 132px; padding: 20px 0; font-size: 13px; letter-spacing: 0.06em;
     display: flex; align-items: center; justify-content: center; box-sizing: border-box;
     box-shadow: 3px 0 8px rgba(20,56,42,0.16); transition: transform 0.18s ease; }
-  .pv-tabs a:hover { transform: translateX(3px); }
+  .pv-tabs a:hover { transform: translateX(6px); }
+  .pv-tabs a:active { transform: translateX(3px); }
   body.pv-home { padding-left: 64px; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -1443,4 +1444,12 @@ body.pv-home .pv-mini-open:focus-visible { outline: 3px solid #DDA136; outline-o
 @media (prefers-reduced-motion: reduce) {
   body.pv-home .pv-mini-open, body.pv-home .pv-mini-open .pv-mini-arrow { transition: none; }
   body.pv-home .pv-mini-open:hover, body.pv-home .pv-mini-open:active, body.pv-home .pv-mini-open:hover .pv-mini-arrow { transform: none; }
+}
+
+/* Magnified tab clicks: extend each left tab hit area across the gutter
+   to match the visible magnified copy, as in the approved preview. */
+@media (min-width:1024px){
+  .pv-tabs a{position:relative}
+  .pv-tabs a::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--tab-hit-width,70px);pointer-events:auto}
+  .magnifier-clone-content .pv-tabs a::after{pointer-events:none !important}
 }
