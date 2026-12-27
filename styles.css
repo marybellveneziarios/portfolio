@@ -1491,9 +1491,16 @@ body.pv-home .pv-compare input[type="range"]:focus-visible,
 }
 .magnifier-clone-content .pv-tabs a{
   font-family:'Plus Jakarta Sans','Roboto Condensed','Arial Narrow',system-ui,sans-serif !important;
-  font-size:5.6px !important;
-  font-weight:800 !important;
-  letter-spacing:0 !important;
+  font-size:5.2px !important;
+  font-weight:700 !important;
+  letter-spacing:-.02em !important;
+  line-height:1 !important;
+  white-space:nowrap !important;
+}
+.magnifier-clone-content .pv-tabs .magnifier-tab-label{
+  display:inline-block;
+  transform-origin:center center;
+  white-space:nowrap;
 }
 @media (min-width:640px) and (max-width:1023px){
   body.pv-home .pv-header-inner{flex-wrap:wrap}
