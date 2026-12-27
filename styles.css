@@ -1453,3 +1453,72 @@ body.pv-home .pv-mini-open:focus-visible { outline: 3px solid #DDA136; outline-o
   .pv-tabs a::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--tab-hit-width,70px);pointer-events:auto}
   .magnifier-clone-content .pv-tabs a::after{pointer-events:none !important}
 }
+
+
+/* Full accessibility set from approved preview v166, mapped to live pv-home structure. */
+html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body.pv-home header .pv-brand-tag{color:#A63D36 !important}
+body.pv-home header .pv-brand-name,
+body.pv-home header .pv-brand-tag{white-space:normal;overflow:visible;text-overflow:clip;max-width:none}
+body.pv-home .sound-toggle,
+body.pv-home .pv-header-statement,
+body.pv-home .pv-header-contact{min-height:44px}
+body.pv-home .pv-tabs a{min-height:44px}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+.flip-book:focus-visible,
+.flip-corner:focus-visible,
+.cred-cover-open:focus-visible,
+body.pv-home .sound-toggle:focus-visible,
+body.pv-home .pv-mini-open:focus-visible,
+body.pv-home .pv-research-board-btn:focus-visible{
+  outline:3px solid #14382A !important;
+  outline-offset:2px;
+  box-shadow:0 0 0 6px #FAD889 !important;
+}
+.skip-link:focus-visible{left:16px;top:16px;outline:3px solid #14382A !important;outline-offset:2px;box-shadow:0 0 0 6px #FAD889 !important}
+body.pv-home .pv-tracker-frame input[type="range"]:focus-visible,
+body.pv-home .pv-compare input[type="range"]:focus-visible,
+.flip-corner:focus-visible{
+  outline:3px solid #14382A !important;
+  outline-offset:-3px;
+  box-shadow:inset 0 0 0 6px #FAD889 !important;
+}
+.magnifier-clone-content .pv-tabs a{
+  font-family:'Plus Jakarta Sans','Roboto Condensed','Arial Narrow',system-ui,sans-serif !important;
+  font-size:5.6px !important;
+  font-weight:800 !important;
+  letter-spacing:0 !important;
+}
+@media (min-width:640px) and (max-width:1023px){
+  body.pv-home .pv-header-inner{flex-wrap:wrap}
+  body.pv-home .pv-header-inner>a{flex:1 1 55%;min-width:0}
+  body.pv-home .pv-header-nav{flex:1 1 320px;flex-wrap:wrap;justify-content:flex-end}
+}
+@media (min-width:1024px){
+  .pv-tabs{height:min(580px,calc(100vh - 24px));max-height:calc(100vh - 24px)}
+  .pv-tabs a{flex:1 1 0;min-height:0}
+  .pv-tabs a:focus-visible{transform:translateX(6px)}
+}
+@media (min-width:1024px) and (max-height:600px){
+  .pv-tabs{gap:4px}
+  .pv-tabs a{font-size:11px;padding:8px 0}
+}
+@media (min-width:1024px) and (max-height:500px){
+  .pv-tabs a{font-size:10.5px;padding:6px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto !important}
+  #magnifier-root{display:none !important}
+  html.magnifier-enabled,html.magnifier-enabled *{cursor:auto !important}
+  body.pv-home .pv-brainpath .pv-brain{animation:none !important;left:50%}
+  body.pv-home .pv-play-circle{transition:none !important}
+  body.pv-home .pv-play-circle.pv-play-in{transform:none !important}
+  .pv-tabs a{transition:none !important}
+  .pv-tabs a:hover,.pv-tabs a:active,.pv-tabs a:focus-visible{transform:none !important}
+}

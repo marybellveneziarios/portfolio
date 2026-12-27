@@ -788,7 +788,7 @@
           document.querySelectorAll('header nav a, header a').forEach(function (a) {
             var h = a.getAttribute('href') || '';
             a.classList.toggle('nav-active', h === id || h === 'index.html' + id);
-            if (h === id || h === 'index.html' + id) a.setAttribute('aria-current', 'true');
+            if (h === id || h === 'index.html' + id) a.setAttribute('aria-current', 'location');
             else a.removeAttribute('aria-current');
           });
         });
@@ -814,7 +814,10 @@
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         tabs.forEach(function (a) {
-          a.classList.toggle('pv-active', a.getAttribute('href') === '#' + entry.target.id);
+          var current = a.getAttribute('href') === '#' + entry.target.id;
+          a.classList.toggle('pv-active', current);
+          if (current) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
         });
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
@@ -1421,4 +1424,21 @@
   highlights.forEach(function (highlight) {
     highlightObserver.observe(highlight);
   });
+})();
+
+
+/* Accessibility preview: skip link moves focus into main content. */
+(function () {
+  var skip = document.querySelector('.skip-link');
+  var main = document.getElementById('main');
+  if (!skip || !main) return;
+  if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest || !event.target.closest('.skip-link')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    main.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    history.pushState(null, '', '#main');
+    window.setTimeout(function () { main.focus({ preventScroll: true }); }, 0);
+  }, true);
 })();
