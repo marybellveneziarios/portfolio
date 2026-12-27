@@ -558,39 +558,78 @@
       }
 
       // The lens magnifies the narrow left tabs past their real edge, so
-      // a click aimed at the enlarged label can land in the gutter beside
-      // the tab. Forward clicks in that magnified strip to the tab they
-      // point at, splitting each gap at its midpoint. Real links and
-      // buttons, and anything past the strip, keep their normal target.
+      // a click aimed at the enlarged label can land beside, above, or
+      // below the tab while the glass overlaps it. Forward those clicks
+      // to the tab they point at, splitting each gap at its midpoint.
+      // Real links and buttons, and anything past the strip, keep their
+      // normal target. This mirrors the approved preview behavior.
+      function tabStripRight() {
+        var page = document.querySelector('main');
+        var left = 64;
+        var pad = 0;
+        if (page) {
+          left = page.getBoundingClientRect().left;
+          pad = parseFloat(window.getComputedStyle(page).paddingLeft) || 0;
+        }
+        return Math.min(96, Math.max(76, left + pad - 8));
+      }
+      function syncTabHitWidth() {
+        document.documentElement.style.setProperty(
+          '--tab-hit-width', Math.max(70, tabStripRight() - 6) + 'px'
+        );
+      }
       function magnifiedTabAt(x, y) {
-        if (window.innerWidth < 1024 || x < 0 || x > 65) return null;
+        if (window.innerWidth < 1024 || x < 0 || x > tabStripRight()) return null;
         var tabs = document.querySelectorAll('.pv-tabs a');
         if (!tabs.length) return null;
         var rects = [];
         for (var i = 0; i < tabs.length; i++) rects.push(tabs[i].getBoundingClientRect());
-        if (y < rects[0].top || y > rects[rects.length - 1].bottom) return null;
+        var reach = SIZE / 2;
+        if (y < rects[0].top - reach || y > rects[rects.length - 1].bottom + reach) return null;
         for (var j = 0; j < tabs.length; j++) {
-          var top = j === 0 ? rects[j].top : (rects[j - 1].bottom + rects[j].top) / 2;
-          var bottom = j === tabs.length - 1 ? rects[j].bottom : (rects[j].bottom + rects[j + 1].top) / 2;
+          var top = j === 0 ? rects[j].top - reach : (rects[j - 1].bottom + rects[j].top) / 2;
+          var bottom = j === tabs.length - 1 ? rects[j].bottom + reach : (rects[j].bottom + rects[j + 1].top) / 2;
           if (y >= top && y < bottom) return tabs[j];
           if (j === tabs.length - 1 && y === bottom) return tabs[j];
         }
         return null;
       }
+      var pressPoint = null;
+      function rememberPress(e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        pressPoint = {
+          x: e.clientX,
+          y: e.clientY,
+          tab: magnifiedTabAt(e.clientX, e.clientY)
+        };
+      }
+      document.addEventListener('pointerdown', rememberPress, true);
+      document.addEventListener('mousedown', rememberPress, true);
       document.addEventListener('click', function (e) {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var target = e.target;
-        if (target && target.closest && target.closest('.pv-tabs a, a, button, input, textarea, select, [role="button"]')) return;
+        if (target && target.closest && target.closest('a, button, input, textarea, select, summary, label, [role="button"]')) { pressPoint = null; return; }
         var tab = magnifiedTabAt(e.clientX, e.clientY);
+        if (pressPoint) {
+          var drift = Math.hypot(e.clientX - pressPoint.x, e.clientY - pressPoint.y);
+          if (!tab && pressPoint.tab && drift <= SIZE) tab = pressPoint.tab;
+          if (!pressPoint.tab && drift > 12) tab = null;
+        }
+        pressPoint = null;
         if (!tab) return;
         e.preventDefault();
+        e.stopPropagation();
         tab.click();
-      });
+      }, true);
+      syncTabHitWidth();
 
+      var cloneSyncTimer = null;
       document.addEventListener('mousemove', function (e) {
         lastX = e.clientX; lastY = e.clientY;
         show();
         requestUpdate();
+        if (cloneSyncTimer) window.clearTimeout(cloneSyncTimer);
+        cloneSyncTimer = window.setTimeout(requestUpdate, 320);
       }, { passive: true });
       document.addEventListener('mouseleave', hide, { passive: true });
       document.documentElement.addEventListener('mouseleave', hide, { passive: true });
