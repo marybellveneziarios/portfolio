@@ -58,7 +58,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261226-clear1">
+  <link rel="stylesheet" href="styles.css?v=20261226-hero-spacing1">
 </head>
 <body class="pv-home bg-notebook-ruled text-bodyColor font-sans antialiased min-h-screen selection:bg-blush selection:text-forest">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -96,25 +96,28 @@
 
     <section class="relative pt-2 pb-6">
       <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-4/5 h-44 bg-gradient-to-b from-[#FAD889]/30 via-transparent to-transparent blur-3xl pointer-events-none rounded-full"></div>
-      <div class="relative mx-auto rounded-2xl p-2.5 sm:p-4 bg-[#6A5A4A]/80 notebook-shadow border-4 border-[#4E3F33]">
-        <div class="rounded-xl overflow-hidden bg-[#2D241D] p-1.5 sm:p-2.5 shadow-2xl relative">
+      <div class="pv-hero-cover relative mx-auto rounded-2xl p-2.5 sm:p-4 bg-[#6A5A4A]/80 notebook-shadow border-4 border-[#4E3F33]">
+        <div class="pv-hero-inner rounded-xl overflow-hidden bg-[#2D241D] p-1.5 sm:p-2.5 shadow-2xl relative">
           <div class="absolute top-0 right-16 w-4 h-9 bg-blush shadow-md rounded-b-sm border-x border-b border-forest/20 z-30 transform -rotate-1 hidden sm:block"></div>
-          <div class="grid grid-cols-1 md:grid-cols-2 rounded-lg overflow-hidden border border-[#D5C9B3] relative">
-            <div class="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 spine-gradient pointer-events-none z-20"></div>
+          <div class="pv-hero-grid grid grid-cols-1 md:grid-cols-2 rounded-lg overflow-hidden border border-[#D5C9B3] relative">
+            <div class="pv-hero-spine hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 spine-gradient pointer-events-none z-20"></div>
 
-            <div class="pv-hero-page notebook-paper-ruled p-6 sm:p-8 md:p-10 relative flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#D9D0BE] min-h-[460px]">
+            <div class="pv-hero-page pv-hero-left notebook-paper-ruled p-6 sm:p-8 md:p-10 relative flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#D9D0BE] min-h-[460px]">
               <div class="absolute left-6 top-0 bottom-0 w-[1.5px] bg-[#E78A8A]/35 pointer-events-none hidden sm:block"></div>
-              <div>
-                <div class="flex items-center justify-between text-xs font-mono text-[#7A6B56] pb-3 mb-4 border-b border-[#DFD4C1]">
+              <div class="pv-hero-left-main">
+                <div class="pv-hero-meta flex items-center justify-between text-xs font-mono text-[#7A6B56] pb-3 mb-4 border-b border-[#DFD4C1]">
                   <span class="flex items-center gap-1.5 tracking-wider uppercase"><span class="w-2 h-2 rounded-full bg-forest"></span> Field notebook // Dec 2026</span>
                   <span class="font-hand text-base text-forest font-bold tracking-wide">p. 01</span>
                 </div>
-                <div class="space-y-4">
-                  <div class="inline-block px-2.5 py-0.5 rounded-full bg-forest/10 text-forest text-xs font-mono font-bold tracking-wide uppercase border border-forest/20">Role &amp; Discipline</div>
-                  <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] text-forest tracking-tight">Marybell Venezia Rios, <span class="italic text-forest">UX Engineer</span></h1>
-              <p class="pv-hero-status">UX engineering student</p>
-                  <p class="text-base sm:text-lg text-bodyColor font-medium leading-relaxed pt-1">I connect research, design, and engineering so health technology feels clear, safe, and human.</p>
-                  <p class="hero-availability"><span class="hero-availability-dot" aria-hidden="true"></span><span>Looking for UX engineering internships and entry-level health tech roles, graduating March 2027, San Diego.</span></p>
+                <div class="pv-hero-left-flow space-y-4">
+                  <div class="pv-hero-pill inline-block px-2.5 py-0.5 rounded-full bg-forest/10 text-forest text-xs font-mono font-bold tracking-wide uppercase border border-forest/20">Role &amp; Discipline</div>
+                  <div class="pv-hero-heading">
+                    <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] text-forest tracking-tight">Marybell Venezia Rios, <span class="italic text-forest">UX Engineer</span></h1>
+                    <div class="pv-hero-status-lede">
+                      <p class="pv-hero-status">UX engineering student</p>
+                      <p class="pv-hero-tagline text-base sm:text-lg text-bodyColor font-medium leading-relaxed pt-1">I connect research, design, and engineering so health technology feels clear, safe, and human.</p>
+                    </div>
+                  </div>
                   <div class="pv-brainpath" aria-hidden="true">
                     <div class="pv-track"></div>
                     <span class="pv-ring pv-r1" style="left:14%"></span>
@@ -156,15 +159,16 @@
                     <span class="pv-label pv-l2" style="left:50%">Design</span>
                     <span class="pv-label pv-l3" style="left:86%">Engineering</span>
                   </div>
+                  <p class="hero-availability"><span class="hero-availability-dot" aria-hidden="true"></span><span>Looking for UX engineering internships and entry-level health tech roles, graduating March 2027, San Diego.</span></p>
                 </div>
               </div>
-              <div class="my-6 p-4 sm:p-5 hand-drawn-circle">
+              <div class="pv-research-question my-6 p-4 sm:p-5 hand-drawn-circle">
                 <div class="flex items-center gap-2 mb-1.5">
                   <span class="font-hand font-bold text-lg text-forest tracking-wide">Key Research Question</span>
                 </div>
                 <p class="text-sm sm:text-base font-serif italic text-forestDark font-semibold leading-relaxed">"How can health technology feel safer and easier to use, especially when people are stressed, busy, or new to the system?"</p>
               </div>
-              <div class="pt-3 border-t border-[#DFD4C1] flex items-center justify-between text-xs text-secondaryText">
+              <div class="pv-hero-foot pt-3 border-t border-[#DFD4C1] flex items-center justify-between text-xs text-secondaryText">
                 <span class="font-mono text-[11px] text-[#7A6B56]">Focus: Human-Computer Interaction</span>
                 <span class="font-hand text-sm text-forest font-semibold">Humanitarian Health Tech</span>
               </div>
@@ -172,18 +176,18 @@
 
             <div class="pv-hero-page pv-hero-right notebook-paper-ruled p-6 sm:p-8 md:p-10 relative flex flex-col justify-between min-h-[460px]">
               <div class="absolute right-6 top-0 bottom-0 w-[1.5px] bg-[#E78A8A]/35 pointer-events-none hidden sm:block"></div>
-              <div>
-                <div class="flex items-center justify-between text-xs font-mono text-[#7A6B56] pb-3 mb-4 border-b border-[#DFD4C1]">
+              <div class="pv-hero-right-main">
+                <div class="pv-hero-meta flex items-center justify-between text-xs font-mono text-[#7A6B56] pb-3 mb-4 border-b border-[#DFD4C1]">
                   <span class="tracking-wider uppercase text-forest font-semibold">Current log // Case study 01</span>
                   <span class="font-hand text-base text-forest font-bold tracking-wide">p. 02</span>
                 </div>
-                <div class="space-y-4">
-                  <div class="flex items-center gap-2">
+                <div class="pv-hero-right-flow space-y-4">
+                  <div class="pv-hero-tagrow flex items-center gap-2">
                     <span class="px-2 py-0.5 rounded bg-[#3A2A3E] text-[#E9D8EC] font-mono text-xs font-bold uppercase border border-[#8E6E93]/50">Python + Flask + AI</span>
                     <span class="text-xs font-mono text-secondaryText">Newest Project</span>
                   </div>
-                  <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest tracking-tight">Behavioral Pattern Tracker, with an AI summary tool</h2>
-                  <div class="p-3.5 bg-paperCream/90 rounded-lg border border-cardBorder shadow-xs">
+                  <h2 class="pv-hero-case-title font-serif font-bold text-2xl sm:text-3xl text-forest tracking-tight">Behavioral Pattern Tracker, with an AI summary tool</h2>
+                  <div class="pv-start-here p-3.5 bg-paperCream/90 rounded-lg border border-cardBorder shadow-xs">
                     <p class="pv-context-label">Start Here</p>
                     <p class="text-sm text-bodyColor leading-relaxed font-medium">For years, my ABC behavior notes lived in handwritten notebooks. One hard afternoon was easy to remember. A pattern across weeks hid in piles of pages, so I built this personal log in Python, and an AI summary tool was implemented in it to make those patterns easier to see.</p>
                   </div>
@@ -197,8 +201,8 @@
                   </div>
                 </div>
               </div>
+              <p class="pv-abc-handnote font-hand text-base text-forest font-bold">One note tells a story. A week of notes can show a pattern.</p>
               <div class="pv-hero-right-footer">
-                <p class="font-hand text-base text-forest font-bold">One note tells a story. A week of notes can show a pattern.</p>
                 <div class="pt-3 border-t border-[#DFD4C1] flex items-center justify-between flex-wrap gap-3">
                   <a href="#behavior-pattern-tracker" class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-forest text-white font-semibold text-base shadow-md"><span>Read the Tracker Case Study</span><span aria-hidden="true">&rarr;</span></a>
                   <span class="px-2 py-0.5 rounded bg-[#3A2A3E] text-[#E9D8EC] font-mono text-xs font-bold uppercase border border-[#8E6E93]/50">Python + Flask + AI</span>
@@ -763,6 +767,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261226-clear1"></script>
+  <script src="main.js?v=20261226-hero-spacing1"></script>
 </body>
 </html>
