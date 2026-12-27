@@ -355,8 +355,8 @@
           var copyEl = cloneContent.querySelector(pairs[p][0]);
           if (realEl && copyEl) pairs[p][1](realEl, copyEl);
         }
-        var realCounts = document.querySelectorAll('.pv-count');
-        var copyCounts = cloneContent.querySelectorAll('.pv-count');
+        var realCounts = document.querySelectorAll('.pv-count .pv-count-value');
+        var copyCounts = cloneContent.querySelectorAll('.pv-count .pv-count-value');
         for (var c = 0; c < realCounts.length && c < copyCounts.length; c++) {
           copyCounts[c].textContent = realCounts[c].textContent;
         }
@@ -1226,7 +1226,8 @@
     // when the stats scroll into view and replays after
     // scrolling away and back. Reduced motion shows finals.
     var countEls = document.querySelectorAll('.pv-count[data-count]');
-    if (countEls.length && !reducedMotion.matches && 'IntersectionObserver' in window) {
+    var countReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (countEls.length && !countReducedMotion.matches && 'IntersectionObserver' in window) {
       var countState = new WeakMap();
       var formatCount = function (n) { return n.toLocaleString('en-US'); };
       var setFinal = function (el) {
